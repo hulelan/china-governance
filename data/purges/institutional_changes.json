@@ -1,0 +1,990 @@
+{
+ "meta": {
+  "purpose": "Event list for the purges-and-restructuring test (docs/research/purges-and-restructuring.md, definitions in section 1.4). Two parts: `plans` (S1, comprehensive reform plans, tagged to systems automatically from the plan text held in the corpus by `system_keywords` x `structural_verbs`; the derived events are written to `derived_plan_events` by the script) and `targeted` (S2, hand-listed, each with evidence).",
+  "built_by": "scripts/rnd/purges/build_restructuring_test.py",
+  "span": "2010-01 to 2026-11",
+  "date_rule": "Month of the official act. For S1, the month of the plan's publication. Where the corpus holds only a retrospective text, the quote supports the event and the month is marked recalled in `date_basis`.",
+  "screening_log": [
+   "Corpus title sweep (central documents by doc_identity.admin_level_doc, 2010-2026, structural verb x central body name): 95 titles. Qualifying and not already listed: none except 信息支援部队 (2024-04, listed) and 国家数据集团 (2026-10, an SOE founded by SASAC; outside the SOE system as defined, which is SASAC itself and the energy groups, so not listed). 2010-2012 gov rows in the sweep are historical State Council documents carrying wrong dates (e.g. 国务院关于成立国务院法制局的通知) and were not used.",
+   "Corpus body sweep (调整组建 / 成立大会 / 不再保留 / 转隶 / 领导指挥体制 / 组建中央 / 组建国家 / 机构改革方案, documents dated 2023-04 onward): no structural change after the 2023 plan other than its own implementation (三定 adjustments, PBOC branch reorganisation 2023-08, both follow-ons and merged into the 2023 plan) and 信息支援部队 (2024-04). In particular, no PLA, PAP or CMC reorganisation is recorded in the corpus between 2024-05 and 2026-11.",
+   "Excluded as not structural by the section 1.4 rule: 中央军委改革工作会议 (2015-11, a work conference that deployed the reform; the first structural act is 2015-12-31); 中国共产党政法工作条例 (2019-01, a regulation creating no body); the October 2014 decision's implementing acts (第一、二巡回法庭 2015-01, 第三至六 2016-12), merged into the decision; 中国铁路总公司 (2013-03), merged into the 2013 plan."
+  ],
+  "keyword_revisions": [
+   "2026-11-30, before any result was computed: S1 tagging moved from sentence to clause level (keyword and verb must share a clause split on ，：), because sentence level tagged 2023 UF and POLLEG from the plan's preamble.",
+   "2026-11-30, same reason: 依法治国 removed from the POLLEG keywords; it matched the 2023 plan's statement of principles (坚持全面依法治国的原则) rather than any political-legal body."
+  ]
+ },
+ "structural_verbs": [
+  "组建",
+  "撤销",
+  "不再保留",
+  "划入",
+  "划归",
+  "整合",
+  "合并",
+  "转隶",
+  "调整",
+  "设立",
+  "成立",
+  "改为",
+  "优化",
+  "重新组建",
+  "职责"
+ ],
+ "system_keywords": {
+  "MIL": [
+   "中央军委",
+   "军队",
+   "武警",
+   "海警",
+   "退役军人",
+   "国防"
+  ],
+  "POLLEG": [
+   "政法",
+   "公安",
+   "维稳",
+   "防范和处理邪教",
+   "边防",
+   "移民管理",
+   "法院",
+   "检察",
+   "司法部",
+   "国家安全",
+   "信访"
+  ],
+  "DISC": [
+   "监察委员会",
+   "纪律检查",
+   "监察部",
+   "预防腐败"
+  ],
+  "UF": [
+   "统战",
+   "统一战线",
+   "宗教",
+   "侨务",
+   "民族事务",
+   "政协"
+  ],
+  "FOREIGN": [
+   "外事",
+   "外交",
+   "国际发展合作",
+   "对外联络"
+  ],
+  "SC_ADMIN": [
+   "国家行政学院",
+   "国务院办公厅",
+   "国务院研究室",
+   "机关事务管理局",
+   "国务院参事室"
+  ],
+  "AGRI": [
+   "农业农村部",
+   "农业部",
+   "乡村振兴",
+   "扶贫开发",
+   "农村工作"
+  ],
+  "SOE": [
+   "国有资产监督管理",
+   "国资委",
+   "能源局",
+   "电力监管",
+   "石油"
+  ],
+  "EMERG": [
+   "安全生产监督管理",
+   "应急管理",
+   "消防",
+   "防汛抗旱",
+   "减灾"
+  ],
+  "INDUSTRY": [
+   "工业和信息化",
+   "国防科技工业"
+  ],
+  "FIN": [
+   "银行保险监督",
+   "银行业监督",
+   "保险监督",
+   "证券监督管理",
+   "金融监督管理",
+   "金融委员会",
+   "金融稳定发展",
+   "金融工作委员会"
+  ],
+  "TRANSPORT": [
+   "铁道部",
+   "铁路",
+   "交通运输部",
+   "民用航空",
+   "邮政"
+  ],
+  "EDU": [
+   "教育部",
+   "科学技术部",
+   "科技部"
+  ]
+ },
+ "prov_keyword": "地方机构改革",
+ "plans": [
+  {
+   "id": "plan-2013",
+   "date": "2013-03",
+   "name": "国务院机构改革和职能转变方案",
+   "doc_ids": [
+    900111162,
+    900042689
+   ],
+   "note": "The corpus holds no full text of the 2013 plan, only the 中央编办 press conference (900111162) and the 中国铁路总公司 reply (900042689). Its energy-administration change (电监会 merged into 国家能源局) and the 国家海洋局 / 海警 change therefore cannot be tagged from the corpus [recalled]."
+  },
+  {
+   "id": "plan-2018",
+   "date": "2018-03",
+   "name": "深化党和国家机构改革方案",
+   "doc_ids": [
+    900164761
+   ]
+  },
+  {
+   "id": "plan-2023",
+   "date": "2023-03",
+   "name": "党和国家机构改革方案",
+   "doc_ids": [
+    12651280,
+    12704761
+   ],
+   "note": "The two held copies are 5,379 and 5,699 characters; whether either is the complete plan is not checked."
+  }
+ ],
+ "targeted": [
+  {
+   "id": "mil-2014-03-lsg",
+   "date": "2014-03",
+   "systems": [
+    "MIL"
+   ],
+   "change": "中央军委深化国防和军队改革领导小组 established.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900234538,
+     "quote": "2014年3月，中央军委成立深化国防和军队改革领导小组及相关工作机构",
+     "verified": true,
+     "doc_date": "2022-03-25",
+     "site": "rmlt"
+    }
+   ],
+   "date_basis": "corpus (retrospective, 2022); a second retrospective (900076558) dates the CMC decision to 2014-02",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2015-12-services",
+   "date": "2015-12",
+   "systems": [
+    "MIL"
+   ],
+   "change": "陆军领导机构, 火箭军 (renamed from 第二炮兵) and 战略支援部队 established (31 Dec 2015).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900223428,
+     "quote": "2015年12月31日，习主席亲自决策将第二炮兵更名为火箭军",
+     "verified": true,
+     "doc_date": "2026-06-26",
+     "site": "studytimes"
+    }
+   ],
+   "date_basis": "corpus (retrospective, 2026)",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2016-01-organs",
+   "date": "2016-01",
+   "systems": [
+    "MIL"
+   ],
+   "change": "Four general departments replaced by 15 CMC organs.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900244797,
+     "quote": "调整组建新的战区、军兵种和军委机关职能部门",
+     "verified": true,
+     "doc_date": "2022-08-11",
+     "site": "gmrb_theory"
+    }
+   ],
+   "date_basis": "month recalled (11 Jan 2016); the corpus quote is undated",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2016-02-theatres",
+   "date": "2016-02",
+   "systems": [
+    "MIL"
+   ],
+   "change": "Five theatre commands established.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900089585,
+     "quote": "2016年，五大战区成立",
+     "verified": true,
+     "doc_date": "2026-08-05",
+     "site": "stdaily"
+    }
+   ],
+   "date_basis": "year from corpus, month recalled (1 Feb 2016)",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2016-09-jlsf",
+   "date": "2016-09",
+   "systems": [
+    "MIL"
+   ],
+   "change": "Joint Logistic Support Force established.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900234538,
+     "quote": "组建战略支援部队、联勤保障部队",
+     "verified": true,
+     "doc_date": "2022-03-25",
+     "site": "rmlt"
+    }
+   ],
+   "date_basis": "month recalled (13 Sep 2016); the corpus quote is undated",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2017-04-corps",
+   "date": "2017-04",
+   "systems": [
+    "MIL"
+   ],
+   "change": "84 newly adjusted corps-level units (incl. 13 group armies) formed.",
+   "evidence": [
+    {
+     "label": "not in corpus",
+     "note": "recalled (18 Apr 2017); no corpus document found"
+    }
+   ],
+   "date_basis": "recalled",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2017-07-academies",
+   "date": "2017-07",
+   "systems": [
+    "MIL"
+   ],
+   "change": "军事科学院, 国防大学, 国防科技大学 re-formed.",
+   "evidence": [
+    {
+     "label": "not in corpus",
+     "note": "recalled (19 Jul 2017); no corpus document found"
+    }
+   ],
+   "date_basis": "recalled",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2018-01-pap",
+   "date": "2018-01",
+   "systems": [
+    "MIL"
+   ],
+   "change": "PAP leadership and command system adjusted: placed under the Party Centre and CMC alone (effective 1 Jan 2018).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900234538,
+     "quote": "调整武警部队领导指挥体制",
+     "verified": true,
+     "doc_date": "2022-03-25",
+     "site": "rmlt"
+    }
+   ],
+   "date_basis": "month recalled; the corpus quote is undated, and the 2018 plan (900164761) refers to the decision as already taken",
+   "source": "S2"
+  },
+  {
+   "id": "mil-2024-04-isf",
+   "date": "2024-04",
+   "systems": [
+    "MIL"
+   ],
+   "change": "Information Support Force established; Strategic Support Force dissolved (military aerospace and cyberspace forces become separate arms).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900268297,
+     "quote": "中国人民解放军信息支援部队成立大会在北京八一大楼隆重举行",
+     "verified": true,
+     "doc_date": "2024-04-19",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "corpus (contemporaneous, 2024-04-19)",
+   "source": "S2"
+  },
+  {
+   "id": "polleg-2013-11-nsc",
+   "date": "2013-11",
+   "systems": [
+    "POLLEG"
+   ],
+   "change": "Third Plenum decision to set up the National Security Commission (formed by the Politburo in January 2014 [recalled]).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900093348,
+     "quote": "设立国家安全委员会，完善国家安全体制和国家安全战略，确保国家安全。",
+     "verified": true,
+     "doc_date": "2013-11-12",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "corpus (contemporaneous, 2013-11-12)",
+   "source": "S2"
+  },
+  {
+   "id": "polleg-2014-10-courts",
+   "date": "2014-10",
+   "systems": [
+    "POLLEG"
+   ],
+   "change": "Fourth Plenum decision: SPC circuit tribunals and cross-regional courts (implemented 2015-01 and 2016-12, merged here).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164898,
+     "quote": "最高人民法院设立巡回法庭，审理跨行政区域重大行政和民商事案件。",
+     "verified": true,
+     "doc_date": "2014-10-28",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "corpus (contemporaneous, 2014-10-28)",
+   "source": "S2"
+  },
+  {
+   "id": "disc-2016-11-pilot",
+   "date": "2016-11",
+   "systems": [
+    "DISC"
+   ],
+   "change": "Supervision-commission pilot in Beijing, Shanxi and Zhejiang.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900110621,
+     "quote": "开展国家监察体制改革试点方案",
+     "verified": true,
+     "doc_date": "2016-11-08",
+     "site": "bj"
+    }
+   ],
+   "date_basis": "corpus (contemporaneous)",
+   "source": "S2"
+  },
+  {
+   "id": "uf-2015-09-lsg",
+   "date": "2015-09",
+   "systems": [
+    "UF"
+   ],
+   "change": "Central united-front work leading small group established by the trial united-front regulations.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164867,
+     "quote": "中央成立统一战线工作领导小组，办公室设在中央统战部",
+     "verified": true,
+     "doc_date": "2015-09-22",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "corpus (contemporaneous, 2015-09-22)",
+   "source": "S2"
+  },
+  {
+   "id": "fin-2017-07-fsdc",
+   "date": "2017-07",
+   "systems": [
+    "FIN"
+   ],
+   "change": "State Council Financial Stability and Development Committee decided (National Financial Work Conference).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900180690,
+     "quote": "2017年7月召开的第五次全国金融工作会议，决定设立国务院金融稳定发展委员会",
+     "verified": true,
+     "doc_date": "2018-12-05",
+     "site": "pbc"
+    }
+   ],
+   "date_basis": "corpus (retrospective, 2018)",
+   "source": "S2"
+  },
+  {
+   "id": "agri-2021-02-nrra",
+   "date": "2021-02",
+   "systems": [
+    "AGRI"
+   ],
+   "change": "National Rural Revitalization Administration established (from the poverty-alleviation office).",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900234419,
+     "quote": "2021年2月国家乡村振兴局正式成立后",
+     "verified": true,
+     "doc_date": "2022-01-24",
+     "site": "rmlt"
+    }
+   ],
+   "date_basis": "corpus (retrospective, 2022)",
+   "source": "S2"
+  },
+  {
+   "id": "soe-2015-07-spic",
+   "date": "2015-07",
+   "systems": [
+    "SOE"
+   ],
+   "change": "State Power Investment Corporation formed (中电投 merged with 国核技).",
+   "evidence": [
+    {
+     "label": "not in corpus",
+     "note": "recalled; no corpus document found"
+    }
+   ],
+   "date_basis": "recalled",
+   "source": "S2"
+  },
+  {
+   "id": "soe-2017-08-chn-energy",
+   "date": "2017-08",
+   "systems": [
+    "SOE"
+   ],
+   "change": "China Energy Investment Corporation formed (神华 merged with 国电).",
+   "evidence": [
+    {
+     "label": "not in corpus",
+     "note": "recalled; no corpus document found"
+    }
+   ],
+   "date_basis": "recalled",
+   "source": "S2"
+  },
+  {
+   "id": "soe-2019-12-pipechina",
+   "date": "2019-12",
+   "systems": [
+    "SOE"
+   ],
+   "change": "PipeChina established, taking the trunk pipelines out of CNPC, Sinopec and CNOOC.",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900219731,
+     "quote": "2019年12月9日，国家石油天然气管网集团有限公司（以下简称“国家管网集团”）正式挂牌成立。",
+     "verified": true,
+     "doc_date": "2022-10-16",
+     "site": "qiushi"
+    }
+   ],
+   "date_basis": "corpus (retrospective, 2022)",
+   "source": "S2"
+  }
+ ],
+ "derived_plan_events": [
+  {
+   "id": "plan-2013/TRANSPORT",
+   "date": "2013-03",
+   "systems": [
+    "TRANSPORT"
+   ],
+   "source": "S1",
+   "change": "国务院机构改革和职能转变方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900111162,
+     "quote": "组建了铁路总公司，",
+     "verified": true,
+     "doc_date": "2013-03-12",
+     "site": "bj"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/AGRI",
+   "date": "2018-03",
+   "systems": [
+    "AGRI"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "农业部的草原资源调查和确权登记管理职责，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/DISC",
+   "date": "2018-03",
+   "systems": [
+    "DISC"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（一）组建国家监察委员会。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/EDU",
+   "date": "2018-03",
+   "systems": [
+    "EDU"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（三十一）重新组建科学技术部。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/EMERG",
+   "date": "2018-03",
+   "systems": [
+    "EMERG"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "国家安全生产监督管理总局的职业安全健康监督管理职责整合，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/FIN",
+   "date": "2018-03",
+   "systems": [
+    "FIN"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（三十七）组建中国银行保险监督管理委员会。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/FOREIGN",
+   "date": "2018-03",
+   "systems": [
+    "FOREIGN"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（四）中央全面深化改革领导小组、中央网络安全和信息化领导小组、中央财经领导小组、中央外事工作领导小组改为委员会。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/INDUSTRY",
+   "date": "2018-03",
+   "systems": [
+    "INDUSTRY"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "将国家计算机网络与信息安全管理中心由工业和信息化部管理调整为由中央网络安全和信息化委员会办公室管理。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/MIL",
+   "date": "2018-03",
+   "systems": [
+    "MIL"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（二十九）组建退役军人事务部。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/POLLEG",
+   "date": "2018-03",
+   "systems": [
+    "POLLEG"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "最高人民检察院查处贪污贿赂、失职渎职以及预防职务犯罪等反腐败相关职责整合，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/PROV",
+   "date": "2018-03",
+   "systems": [
+    "PROV"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "八、深化地方机构改革",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/SC_ADMIN",
+   "date": "2018-03",
+   "systems": [
+    "SC_ADMIN"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（七）组建新的中央党校（国家行政学院）。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/SOE",
+   "date": "2018-03",
+   "systems": [
+    "SOE"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "将国家发展和改革委员会的重大项目稽察、财政部的中央预算执行情况和其他财政收支情况的监督检查、国务院国有资产监督管理委员会的国有企业领导干部经济责任审计和国有重点大型企业监事会的职责划入审计署，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/TRANSPORT",
+   "date": "2018-03",
+   "systems": [
+    "TRANSPORT"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "将农业部的渔船检验和监督管理职责划入交通运输部。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/UF",
+   "date": "2018-03",
+   "systems": [
+    "UF"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "中央统战部在民族工作方面的主要职责是，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/AGRI",
+   "date": "2023-03",
+   "systems": [
+    "AGRI"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "将科学技术部的组织拟订科技促进农业农村发展规划和政策、指导农村科技进步职责划入农业农村部。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/EDU",
+   "date": "2023-03",
+   "systems": [
+    "EDU"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "中央科技委员会办事机构职责由重组后的科学技术部整体承担。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/FIN",
+   "date": "2023-03",
+   "systems": [
+    "FIN"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "（一）组建中央金融委员会。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/INDUSTRY",
+   "date": "2023-03",
+   "systems": [
+    "INDUSTRY"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "指导科技服务业、技术市场、科技中介组织发展等职责划入工业和信息化部。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/POLLEG",
+   "date": "2023-03",
+   "systems": [
+    "POLLEG"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "国家信访局由国务院办公厅管理的国家局调整为国务院直属机构。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/PROV",
+   "date": "2023-03",
+   "systems": [
+    "PROV"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "地方机构改革由省级党委统一领导，",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/SC_ADMIN",
+   "date": "2023-03",
+   "systems": [
+    "SC_ADMIN"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "国家信访局由国务院办公厅管理的国家局调整为国务院直属机构。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/SOE",
+   "date": "2023-03",
+   "systems": [
+    "SOE"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "划入中央和国家机关工作委员会、国务院国有资产监督管理委员会党委归口承担的全国性行业协会商会党的建设职责，",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/UF",
+   "date": "2023-03",
+   "systems": [
+    "UF"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "（十八）优化全国政协界别设置。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  }
+ ]
+}

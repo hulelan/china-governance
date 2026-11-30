@@ -127,3 +127,30 @@ reverse direction; dropping the five fallback dates; dropping 薄熙来.
   National Security Commission). Each is one case and is reported as a case, not as evidence of H1.
 
 Anything learned after this commit is appended below as a dated revision. Nothing above is edited.
+
+## Revision 1, 2026-11-30: event list built (before any result was computed)
+
+Recorded here because section 1 is not edited.
+
+- **S1 tagging moved from sentence to clause level.** Run on the plan texts, the sentence rule
+  tagged the 2023 plan to UF and POLLEG through its preamble (a sentence naming 全国政协机构 and
+  依法治国 beside the verb 优化). Keyword and verb must now share a clause (split on ，and ：),
+  and 依法治国 is dropped from the POLLEG keywords. Both changes were made after reading the
+  derived quotes and before any fall was matched. The 25 derived plan events and their quotes
+  are in `institutional_changes.json` → `derived_plan_events` [corpus].
+- **Two judgments under the 1.4 rule**, stated so they can be disputed: the November 2015 CMC
+  reform work conference is excluded (it deployed the reform; the first structural act is the
+  31 December 2015 creation of the army command, Rocket Force and Strategic Support Force), and
+  the October 2014 decision is counted once for POLLEG with its circuit-court implementation
+  (2015-01, 2016-12) merged into it.
+- **What the corpus can and cannot date.** 19 targeted events: 14 carry a verified corpus quote,
+  of which 4 are contemporaneous and 10 retrospective; 4 retrospective quotes are undated and
+  their months are [recalled]; 4 events have no corpus document at all (the April 2017 corps
+  reorganisation, the July 2017 academies, the 2015 and 2017 energy SOE mergers) and are
+  [recalled]. The 2013 plan is held only as a press conference and one reply, so its energy and
+  coast-guard changes cannot be tagged [recalled]. A sensitivity run uses corpus-verified events only.
+- **The sweeps found nothing after April 2024.** A title sweep of 78,555 central documents and a
+  body sweep of eight structural phrases found no PLA, PAP or CMC reorganisation between 2024-05
+  and 2026-11, and no central structural change of any listed system after the 2023 plan's
+  implementation, apart from an SOE founding (国家数据集团, 2026-10) outside the SOE system as
+  defined [corpus, absence within the corpus only; the corpus is not a census of military news].

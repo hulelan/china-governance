@@ -28,74 +28,719 @@
   "censoring": "A person enters a forward window of W months only if fall month + W <= as_of month (2026-11). Persons whose only available date is a 2026-10 plenum fallback can enter no window and are listed under excluded_date_unknown."
  },
  "T1_T2_systems": {
-  "周永康": {"system": "POLLEG", "basis": "retired; last line post 中央政法委书记"},
-  "薄熙来": {"system": "PROV:cq", "basis": "重庆市委书记; fell before the 18th Congress, flagged and reported with and without"},
-  "徐才厚": {"system": "MIL", "basis": "retired CMC vice-chair"},
-  "郭伯雄": {"system": "MIL", "basis": "retired CMC vice-chair"},
-  "令计划": {"system": "UF", "basis": "全国政协副主席、中央统战部部长"},
-  "苏荣": {"system": "UF", "basis": "全国政协副主席"},
-  "孙政才": {"system": "PROV:cq", "basis": "重庆市委书记"},
-  "杨晶": {"system": "SC_ADMIN", "basis": "国务委员兼国务院秘书长"},
-  "秦刚": {"system": "FOREIGN", "basis": "国务委员兼外交部部长"},
-  "李尚福": {"system": "MIL", "basis": "国防部长、中央军委委员"},
-  "魏凤和": {"system": "MIL", "basis": "retired defense minister"},
-  "何卫东": {"system": "MIL", "basis": "中央军委副主席"},
-  "马兴瑞": {"system": "AGRI", "basis": "中央农村工作领导小组副组长 (post held at the fall)"},
-  "张又侠": {"system": "MIL", "basis": "中央军委副主席"},
-  "陈吉宁": {"system": "PROV:sh", "basis": "上海市委书记"},
-  "房峰辉": {"system": "MIL", "basis": "CMC member"},
-  "张阳": {"system": "MIL", "basis": "CMC member"},
-  "苗华": {"system": "MIL", "basis": "CMC member"},
-  "刘振立": {"system": "MIL", "basis": "CMC member"}
+  "周永康": {
+   "system": "POLLEG",
+   "basis": "retired; last line post 中央政法委书记"
+  },
+  "薄熙来": {
+   "system": "PROV:cq",
+   "basis": "重庆市委书记; fell before the 18th Congress, flagged and reported with and without"
+  },
+  "徐才厚": {
+   "system": "MIL",
+   "basis": "retired CMC vice-chair"
+  },
+  "郭伯雄": {
+   "system": "MIL",
+   "basis": "retired CMC vice-chair"
+  },
+  "令计划": {
+   "system": "UF",
+   "basis": "全国政协副主席、中央统战部部长"
+  },
+  "苏荣": {
+   "system": "UF",
+   "basis": "全国政协副主席"
+  },
+  "孙政才": {
+   "system": "PROV:cq",
+   "basis": "重庆市委书记"
+  },
+  "杨晶": {
+   "system": "SC_ADMIN",
+   "basis": "国务委员兼国务院秘书长"
+  },
+  "秦刚": {
+   "system": "FOREIGN",
+   "basis": "国务委员兼外交部部长"
+  },
+  "李尚福": {
+   "system": "MIL",
+   "basis": "国防部长、中央军委委员"
+  },
+  "魏凤和": {
+   "system": "MIL",
+   "basis": "retired defense minister"
+  },
+  "何卫东": {
+   "system": "MIL",
+   "basis": "中央军委副主席"
+  },
+  "马兴瑞": {
+   "system": "AGRI",
+   "basis": "中央农村工作领导小组副组长 (post held at the fall)"
+  },
+  "张又侠": {
+   "system": "MIL",
+   "basis": "中央军委副主席"
+  },
+  "陈吉宁": {
+   "system": "PROV:sh",
+   "basis": "上海市委书记"
+  },
+  "房峰辉": {
+   "system": "MIL",
+   "basis": "CMC member"
+  },
+  "张阳": {
+   "system": "MIL",
+   "basis": "CMC member"
+  },
+  "苗华": {
+   "system": "MIL",
+   "basis": "CMC member"
+  },
+  "刘振立": {
+   "system": "MIL",
+   "basis": "CMC member"
+  }
  },
  "T3": [
-  {"name": "李东生", "plenum": "18-4", "system": "POLLEG", "post": "公安部副部长", "date": "2013-12-20", "date_evidence": {"label": "not in corpus", "note": "recalled"}},
-  {"name": "蒋洁敏", "plenum": "18-4", "system": "SOE", "post": "国务院国资委主任", "date": "2013-09-01", "date_evidence": {"label": "officials.db", "quote": "2013年9月1日，据中央纪委监察部网站消息，国务院国资委主任、党委副书记蒋洁敏涉嫌严重违纪，接受组织调查。"}},
-  {"name": "杨金山", "plenum": "18-4", "system": "MIL", "post": "成都军区副司令员", "date": "2014-10-23", "date_basis": "plenum fallback", "date_evidence": {"label": "officials.db", "quote": "2014年10月，中共十八届四中全会审议并通过中共中央军事委员会纪律检查委员会关于杨金山严重违纪问题审查报告"}},
-  {"name": "王永春", "plenum": "18-4", "system": "SOE", "post": "中国石油天然气集团公司副总经理", "date": "2013-08-26", "date_evidence": {"label": "officials.db", "quote": "2013年8月26日，据中央纪委监察部网站消息，中国石油天然气集团公司副总经理兼大庆油田有限责任公司总经理王永春涉嫌严重违纪，接受组织调查。"}},
-  {"name": "李春城", "plenum": "18-4", "system": "PROV:sc", "post": "四川省委副书记", "date": "2012-12-06", "date_evidence": {"label": "officials.db", "quote": "2012年12月06日，据中央纪委有关负责人证实，四川省委副书记李春城涉嫌严重违纪，接受组织调查。"}},
-  {"name": "万庆良", "plenum": "18-4", "system": "PROV:gd", "post": "广州市委书记", "date": "2014-06-27", "date_evidence": {"label": "not in corpus", "note": "recalled"}},
-  {"name": "周本顺", "plenum": "18-5", "system": "PROV:he", "post": "河北省委书记", "date": "2015-07-24", "date_evidence": {"label": "officials.db", "quote": "2015年7月24日，据中央纪委监察部网站消息，河北省委书记、省人大常委会主任周本顺涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "杨栋梁", "plenum": "18-5", "system": "EMERG", "post": "国家安全生产监督管理总局局长", "date": "2015-08-18", "date_evidence": {"label": "officials.db", "quote": "2015年8月18日，据中央纪委监察部网站消息，国家安全生产监督管理总局局长、党组书记杨栋梁涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "朱明国", "plenum": "18-5", "system": "PROV:gd", "post": "广东省政协主席", "date": "2014-11-28", "date_evidence": {"label": "officials.db", "quote": "2014年11月28日，据中央纪委监察部网站消息，广东省政协主席朱明国涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "王敏", "plenum": "18-5", "system": "PROV:sd", "post": "山东省委常委、济南市委书记", "date": "2014-12-18", "date_evidence": {"label": "officials.db", "quote": "2014年12月18日，据中央纪委监察部网站消息，山东省委常委、济南市委书记王敏涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "陈川平", "plenum": "18-5", "system": "PROV:sx", "post": "山西省委常委、太原市委书记", "date": "2014-08-23", "date_evidence": {"label": "not in corpus", "note": "recalled"}},
-  {"name": "仇和", "plenum": "18-5", "system": "PROV:yn", "post": "云南省委副书记", "date": "2015-03-15", "date_evidence": {"label": "officials.db", "quote": "2015年3月15日，据中央纪委监察部网站消息，云南省委副书记仇和涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "杨卫泽", "plenum": "18-5", "system": "PROV:js", "post": "江苏省委常委、南京市委书记", "date": "2015-01-04", "date_evidence": {"label": "officials.db", "quote": "2015年1月4日，据中央纪委监察部网站消息，江苏省委常委、南京市委书记杨卫泽涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "潘逸阳", "plenum": "18-5", "system": "PROV:nm", "post": "内蒙古自治区政府副主席", "date": "2014-09-17", "date_evidence": {"label": "officials.db", "quote": "2014年9月17日，据中央纪委监察部网站消息，内蒙古自治区党委常委、自治区政府副主席潘逸阳涉嫌严重违纪违法，接受组织调查。"}},
-  {"name": "余远辉", "plenum": "18-5", "system": "PROV:gx", "post": "南宁市委书记", "date": "2015-10-29", "date_basis": "plenum fallback", "date_evidence": {"label": "corpus", "doc_id": 12760523, "quote": "潘逸阳、余远辉开除党籍的处分"}},
-  {"name": "王珉", "plenum": "18-6", "system": "PROV:ln", "post": "辽宁省委书记 to 2015, then 全国人大教科文卫委员会副主任委员 (sinecure rule)", "date": "2016-03-04", "date_evidence": {"label": "not in corpus", "note": "recalled"}},
-  {"name": "吕锡文", "plenum": "18-6", "system": "PROV:bj", "post": "北京市委副书记", "date": "2015-11-11", "date_evidence": {"label": "officials.db", "quote": "2015年11月11日，据中央纪委监察部网站消息，北京市委副书记吕锡文涉嫌严重违纪，接受组织调查。"}},
-  {"name": "范长秘", "plenum": "18-6", "system": "MIL", "post": "兰州军区副政委", "date": "2014-12", "date_evidence": {"label": "officials.db", "quote": "2014年12月，兰州军区副政委范长秘因涉嫌违法犯罪，军事检察机关对其立案侦查。"}},
-  {"name": "牛志忠", "plenum": "18-6", "system": "MIL", "post": "武警部队副司令员", "date": "2016-10-27", "date_basis": "plenum fallback", "date_evidence": {"label": "corpus", "doc_id": 900266936, "quote": "审议并通过了中共中央军事委员会关于范长秘、牛志忠严重违纪问题的审查报告"}},
-  {"name": "李玉超", "plenum": "20-3", "system": "MIL", "post": "火箭军司令员", "date": "2023-12-29", "date_evidence": {"label": "officials.db", "quote": "2023年12月29日，全国人民代表大会常务委员会公告：火箭军军人代表大会决定罢免李玉超的第十四届全国人民代表大会代表职务。"}},
-  {"name": "孙金明", "plenum": "20-3", "system": "MIL", "post": "military (reviewed by the CMC)", "date": "2024-07-18", "date_basis": "plenum fallback", "date_evidence": {"label": "corpus", "doc_id": 12726515, "quote": "全会审议并通过了中共中央军事委员会关于李尚福、李玉超、孙金明严重违纪违法问题的审查报告"}},
-  {"name": "唐仁健", "plenum": "20-4", "system": "AGRI", "post": "农业农村部部长", "date": "2024-05-18", "date_evidence": {"label": "officials.db", "quote": "2024年5月18日，据中央纪委国家监委消息：农业农村部党组书记、部长唐仁健涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "金湘军", "plenum": "20-4", "system": "PROV:sx", "post": "山西省长", "date": "2025-04-12", "date_evidence": {"label": "officials.db", "quote": "2025年4月12日，据中央纪委国家监委网站消息，山西省委副书记、省长金湘军涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "何宏军", "plenum": "20-4", "system": "MIL", "post": "军委政治工作部常务副主任", "date": "2025-10-17", "date_evidence": {"label": "corpus", "doc_id": 900266955, "quote": "军委政治工作部原常务副主任何宏军"}},
-  {"name": "王秀斌", "plenum": "20-4", "system": "MIL", "post": "军委联合作战指挥中心常务副主任", "date": "2025-10-17", "date_evidence": {"label": "corpus", "doc_id": 900266955, "quote": "军委联合作战指挥中心原常务副主任王秀斌"}},
-  {"name": "林向阳", "plenum": "20-4", "system": "MIL", "post": "东部战区司令员", "date": "2025-10-17", "date_evidence": {"label": "corpus", "doc_id": 900266955, "quote": "东部战区原司令员林向阳"}},
-  {"name": "秦树桐", "plenum": "20-4", "system": "MIL", "post": "陆军政委", "date": "2025-10-17", "date_evidence": {"label": "corpus", "doc_id": 900266955, "quote": "陆军原政委秦树桐"}},
-  {"name": "袁华智", "plenum": "20-4", "system": "MIL", "post": "海军政委", "date": "2025-10-17", "date_evidence": {"label": "corpus", "doc_id": 900266955, "quote": "海军原政委袁华智"}},
-  {"name": "王春宁", "plenum": "20-4", "system": "MIL", "post": "武警部队司令员", "date": "2025-10-17", "date_evidence": {"label": "corpus", "doc_id": 900266955, "quote": "武警部队原司令员王春宁9人立案审查调查"}},
-  {"name": "张凤中", "plenum": "20-4", "system": "MIL", "post": "military (reviewed by the CMC)", "date": "2025-10-23", "date_basis": "plenum fallback", "date_evidence": {"label": "corpus", "doc_id": 900266947, "quote": "王春宁、张凤中严重违纪违法问题的审查报告"}},
-  {"name": "李石松", "plenum": "20-4", "system": "PROV:yn", "post": "云南省副省长", "date": "2024-06-25", "date_evidence": {"label": "officials.db", "quote": "2024年6月25日，据中央纪委国家监委网站消息：云南省委常委，省政府党组副书记、副省长李石松涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "杨发森", "plenum": "20-4", "system": "PROV:qh", "post": "青海省委政法委书记", "date": "2024-10-14", "date_evidence": {"label": "officials.db", "quote": "2024年10月14日，据中央纪委国家监委消息，青海省委常委、政法委书记杨发森涉嫌严重违纪违法，主动投案，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "朱芝松", "plenum": "20-4", "system": "PROV:sh", "post": "上海市委常委、浦东新区区委书记", "date": "2024-11-27", "date_evidence": {"label": "officials.db", "quote": "2024年11月27日，据中央纪委国家监委网站消息，上海市委常委、浦东新区区委书记朱芝松涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "蓝天立", "plenum": "20-5", "system": "PROV:gx", "post": "广西壮族自治区政府主席", "date": "2025-05-16", "date_evidence": {"label": "officials.db", "quote": "2025年5月16日，据中央纪委国家监委网站消息：广西壮族自治区党委副书记，自治区政府主席蓝天立涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "王莉霞", "plenum": "20-5", "system": "PROV:nm", "post": "内蒙古自治区政府主席", "date": "2025-08-22", "date_evidence": {"label": "officials.db", "quote": "2025年8月22日，据中央纪委国家监委网站消息：内蒙古自治区党委副书记，自治区政府主席王莉霞涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "金壮龙", "plenum": "20-5", "system": "INDUSTRY", "post": "工业和信息化部部长", "date": "2025-02-28", "date_evidence": {"label": "officials.db", "quote": "2025年2月28日下午，中央组织部有关负责同志出席工业和信息化部领导干部会议，宣布中央决定：免去金壮龙同志的工业和信息化部党组书记职务。"}},
-  {"name": "易会满", "plenum": "20-5", "system": "FIN", "post": "全国政协经济委员会副主任 (sinecure; 证监会主席 to 2024-02)", "date": "2025-09-06", "date_evidence": {"label": "corpus", "doc_id": 900025516, "quote": "易会满被查"}},
-  {"name": "王祥喜", "plenum": "20-5", "system": "EMERG", "post": "应急管理部部长", "date": "2026-01-31", "date_evidence": {"label": "officials.db", "quote": "2026年1月31日，据中央纪委国家监委消息，应急管理部党委书记、部长王祥喜涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "孙绍骋", "plenum": "20-5", "system": "PROV:nm", "post": "全国人大社会建设委员会副主任委员 (sinecure; 内蒙古自治区党委书记 to 2025)", "date": "2026-01-29", "date_evidence": {"label": "corpus", "doc_id": 900276792, "quote": "孙绍骋接受审查调查"}},
-  {"name": "费东斌", "plenum": "20-5", "system": "TRANSPORT", "post": "国家铁路局局长", "date": "2025-06-12", "date_evidence": {"label": "officials.db", "quote": "2025年6月12日，据中央纪委国家监委消息，交通运输部党组成员，国家铁路局党组书记、局长费东斌涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "吴胜华", "plenum": "20-5", "system": "PROV:gz", "post": "贵州省委常委、毕节市委书记", "date": "2025-07-24", "date_evidence": {"label": "officials.db", "quote": "2025年7月24日，据中央纪委国家监委网站消息，贵州省委常委、毕节市委书记吴胜华涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。"}},
-  {"name": "金东寒", "plenum": "20-5", "system": "EDU", "post": "天津大学校长", "date": "2025-01-16", "date_evidence": {"label": "officials.db", "quote": "2025年1月16日，国务院免去金东寒的天津大学校长职务。", "note": "removal from post; whether it was the start of the case or a retirement is not stated"}},
-  {"name": "方红卫", "plenum": "20-5", "system": "PROV:sn", "post": "陕西省委常委、西安市委书记", "date": "2025-11-07", "date_evidence": {"label": "corpus", "doc_id": 900037303, "quote": "陕西省委常委、西安市委书记方红卫被查"}},
-  {"name": "王仁华", "plenum": "20-5", "system": "MIL", "post": "中央军委政法委书记", "date": "2025-12-27", "date_evidence": {"label": "corpus", "doc_id": 900266938, "quote": "曾任中央军委政法委书记的王仁华", "note": "hk01, admin_level foreign_media; reports the NPC Standing Committee notice of that day"}},
-  {"name": "王鹏", "plenum": "20-5", "system": "MIL", "post": "中央军委训练管理部部长", "date": "2025-12-27", "date_evidence": {"label": "corpus", "doc_id": 900266938, "quote": "曾任中央军委训练管理部部长的王鹏", "note": "hk01, foreign_media"}},
-  {"name": "张红兵", "plenum": "20-5", "system": "MIL", "post": "武警部队政治委员", "date": "2025-12-27", "date_evidence": {"label": "corpus", "doc_id": 900266938, "quote": "曾任武警部队政治委员的张红兵", "note": "hk01, foreign_media"}},
-  {"name": "李桥铭", "plenum": "20-5", "system": "MIL", "post": "army (陆军军人代表大会)", "date": "2026-02-26", "date_evidence": {"label": "officials.db", "quote": "2026年2月26日，全国人民代表大会常务委员会公告：陆军军人代表大会决定罢免李桥铭的第十四届全国人民代表大会代表职务。"}}
+  {
+   "name": "李东生",
+   "plenum": "18-4",
+   "system": "POLLEG",
+   "post": "公安部副部长",
+   "date": "2013-12-20",
+   "date_evidence": {
+    "label": "not in corpus",
+    "note": "recalled"
+   }
+  },
+  {
+   "name": "蒋洁敏",
+   "plenum": "18-4",
+   "system": "SOE",
+   "post": "国务院国资委主任",
+   "date": "2013-09-01",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2013年9月1日，据中央纪委监察部网站消息，国务院国资委主任、党委副书记蒋洁敏涉嫌严重违纪，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "杨金山",
+   "plenum": "18-4",
+   "system": "MIL",
+   "post": "成都军区副司令员",
+   "date": "2014-10-23",
+   "date_basis": "plenum fallback",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2014年10月，中共十八届四中全会审议并通过中共中央军事委员会纪律检查委员会关于杨金山严重违纪问题审查报告",
+    "verified": true
+   }
+  },
+  {
+   "name": "王永春",
+   "plenum": "18-4",
+   "system": "SOE",
+   "post": "中国石油天然气集团公司副总经理",
+   "date": "2013-08-26",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2013年8月26日，据中央纪委监察部网站消息，中国石油天然气集团公司副总经理兼大庆油田有限责任公司总经理王永春涉嫌严重违纪，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "李春城",
+   "plenum": "18-4",
+   "system": "PROV:sc",
+   "post": "四川省委副书记",
+   "date": "2012-12-06",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2012年12月06日，据中央纪委有关负责人证实，四川省委副书记李春城涉嫌严重违纪，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "万庆良",
+   "plenum": "18-4",
+   "system": "PROV:gd",
+   "post": "广州市委书记",
+   "date": "2014-06-27",
+   "date_evidence": {
+    "label": "not in corpus",
+    "note": "recalled"
+   }
+  },
+  {
+   "name": "周本顺",
+   "plenum": "18-5",
+   "system": "PROV:he",
+   "post": "河北省委书记",
+   "date": "2015-07-24",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2015年7月24日，据中央纪委监察部网站消息，河北省委书记、省人大常委会主任周本顺涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "杨栋梁",
+   "plenum": "18-5",
+   "system": "EMERG",
+   "post": "国家安全生产监督管理总局局长",
+   "date": "2015-08-18",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2015年8月18日，据中央纪委监察部网站消息，国家安全生产监督管理总局局长、党组书记杨栋梁涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "朱明国",
+   "plenum": "18-5",
+   "system": "PROV:gd",
+   "post": "广东省政协主席",
+   "date": "2014-11-28",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2014年11月28日，据中央纪委监察部网站消息，广东省政协主席朱明国涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "王敏",
+   "plenum": "18-5",
+   "system": "PROV:sd",
+   "post": "山东省委常委、济南市委书记",
+   "date": "2014-12-18",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2014年12月18日，据中央纪委监察部网站消息，山东省委常委、济南市委书记王敏涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "陈川平",
+   "plenum": "18-5",
+   "system": "PROV:sx",
+   "post": "山西省委常委、太原市委书记",
+   "date": "2014-08-23",
+   "date_evidence": {
+    "label": "not in corpus",
+    "note": "recalled"
+   }
+  },
+  {
+   "name": "仇和",
+   "plenum": "18-5",
+   "system": "PROV:yn",
+   "post": "云南省委副书记",
+   "date": "2015-03-15",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2015年3月15日，据中央纪委监察部网站消息，云南省委副书记仇和涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "杨卫泽",
+   "plenum": "18-5",
+   "system": "PROV:js",
+   "post": "江苏省委常委、南京市委书记",
+   "date": "2015-01-04",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2015年1月4日，据中央纪委监察部网站消息，江苏省委常委、南京市委书记杨卫泽涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "潘逸阳",
+   "plenum": "18-5",
+   "system": "PROV:nm",
+   "post": "内蒙古自治区政府副主席",
+   "date": "2014-09-17",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2014年9月17日，据中央纪委监察部网站消息，内蒙古自治区党委常委、自治区政府副主席潘逸阳涉嫌严重违纪违法，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "余远辉",
+   "plenum": "18-5",
+   "system": "PROV:gx",
+   "post": "南宁市委书记",
+   "date": "2015-10-29",
+   "date_basis": "plenum fallback",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 12760523,
+    "quote": "潘逸阳、余远辉开除党籍的处分",
+    "verified": true,
+    "doc_date": "2015-10-30",
+    "site": "cac"
+   }
+  },
+  {
+   "name": "王珉",
+   "plenum": "18-6",
+   "system": "PROV:ln",
+   "post": "辽宁省委书记 to 2015, then 全国人大教科文卫委员会副主任委员 (sinecure rule)",
+   "date": "2016-03-04",
+   "date_evidence": {
+    "label": "not in corpus",
+    "note": "recalled"
+   }
+  },
+  {
+   "name": "吕锡文",
+   "plenum": "18-6",
+   "system": "PROV:bj",
+   "post": "北京市委副书记",
+   "date": "2015-11-11",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2015年11月11日，据中央纪委监察部网站消息，北京市委副书记吕锡文涉嫌严重违纪，接受组织调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "范长秘",
+   "plenum": "18-6",
+   "system": "MIL",
+   "post": "兰州军区副政委",
+   "date": "2014-12",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2014年12月，兰州军区副政委范长秘因涉嫌违法犯罪，军事检察机关对其立案侦查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "牛志忠",
+   "plenum": "18-6",
+   "system": "MIL",
+   "post": "武警部队副司令员",
+   "date": "2016-10-27",
+   "date_basis": "plenum fallback",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266936,
+    "quote": "审议并通过了中共中央军事委员会关于范长秘、牛志忠严重违纪问题的审查报告",
+    "verified": true,
+    "doc_date": "2016-10-27",
+    "site": "cdt"
+   }
+  },
+  {
+   "name": "李玉超",
+   "plenum": "20-3",
+   "system": "MIL",
+   "post": "火箭军司令员",
+   "date": "2023-12-29",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2023年12月29日，全国人民代表大会常务委员会公告：火箭军军人代表大会决定罢免李玉超的第十四届全国人民代表大会代表职务。",
+    "verified": true
+   }
+  },
+  {
+   "name": "孙金明",
+   "plenum": "20-3",
+   "system": "MIL",
+   "post": "military (reviewed by the CMC)",
+   "date": "2024-07-18",
+   "date_basis": "plenum fallback",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 12726515,
+    "quote": "全会审议并通过了中共中央军事委员会关于李尚福、李玉超、孙金明严重违纪违法问题的审查报告",
+    "verified": true,
+    "doc_date": "2024-07-18",
+    "site": "stdaily"
+   }
+  },
+  {
+   "name": "唐仁健",
+   "plenum": "20-4",
+   "system": "AGRI",
+   "post": "农业农村部部长",
+   "date": "2024-05-18",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2024年5月18日，据中央纪委国家监委消息：农业农村部党组书记、部长唐仁健涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "金湘军",
+   "plenum": "20-4",
+   "system": "PROV:sx",
+   "post": "山西省长",
+   "date": "2025-04-12",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年4月12日，据中央纪委国家监委网站消息，山西省委副书记、省长金湘军涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "何宏军",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "军委政治工作部常务副主任",
+   "date": "2025-10-17",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266955,
+    "quote": "军委政治工作部原常务副主任何宏军",
+    "verified": true,
+    "doc_date": "2025-10-17",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "王秀斌",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "军委联合作战指挥中心常务副主任",
+   "date": "2025-10-17",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266955,
+    "quote": "军委联合作战指挥中心原常务副主任王秀斌",
+    "verified": true,
+    "doc_date": "2025-10-17",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "林向阳",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "东部战区司令员",
+   "date": "2025-10-17",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266955,
+    "quote": "东部战区原司令员林向阳",
+    "verified": true,
+    "doc_date": "2025-10-17",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "秦树桐",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "陆军政委",
+   "date": "2025-10-17",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266955,
+    "quote": "陆军原政委秦树桐",
+    "verified": true,
+    "doc_date": "2025-10-17",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "袁华智",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "海军政委",
+   "date": "2025-10-17",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266955,
+    "quote": "海军原政委袁华智",
+    "verified": true,
+    "doc_date": "2025-10-17",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "王春宁",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "武警部队司令员",
+   "date": "2025-10-17",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266955,
+    "quote": "武警部队原司令员王春宁9人立案审查调查",
+    "verified": true,
+    "doc_date": "2025-10-17",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "张凤中",
+   "plenum": "20-4",
+   "system": "MIL",
+   "post": "military (reviewed by the CMC)",
+   "date": "2025-10-23",
+   "date_basis": "plenum fallback",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266947,
+    "quote": "王春宁、张凤中严重违纪违法问题的审查报告",
+    "verified": true,
+    "doc_date": "2025-10-23",
+    "site": "dangyuan"
+   }
+  },
+  {
+   "name": "李石松",
+   "plenum": "20-4",
+   "system": "PROV:yn",
+   "post": "云南省副省长",
+   "date": "2024-06-25",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2024年6月25日，据中央纪委国家监委网站消息：云南省委常委，省政府党组副书记、副省长李石松涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "杨发森",
+   "plenum": "20-4",
+   "system": "PROV:qh",
+   "post": "青海省委政法委书记",
+   "date": "2024-10-14",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2024年10月14日，据中央纪委国家监委消息，青海省委常委、政法委书记杨发森涉嫌严重违纪违法，主动投案，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "朱芝松",
+   "plenum": "20-4",
+   "system": "PROV:sh",
+   "post": "上海市委常委、浦东新区区委书记",
+   "date": "2024-11-27",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2024年11月27日，据中央纪委国家监委网站消息，上海市委常委、浦东新区区委书记朱芝松涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "蓝天立",
+   "plenum": "20-5",
+   "system": "PROV:gx",
+   "post": "广西壮族自治区政府主席",
+   "date": "2025-05-16",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年5月16日，据中央纪委国家监委网站消息：广西壮族自治区党委副书记，自治区政府主席蓝天立涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "王莉霞",
+   "plenum": "20-5",
+   "system": "PROV:nm",
+   "post": "内蒙古自治区政府主席",
+   "date": "2025-08-22",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年8月22日，据中央纪委国家监委网站消息：内蒙古自治区党委副书记，自治区政府主席王莉霞涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "金壮龙",
+   "plenum": "20-5",
+   "system": "INDUSTRY",
+   "post": "工业和信息化部部长",
+   "date": "2025-02-28",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年2月28日下午，中央组织部有关负责同志出席工业和信息化部领导干部会议，宣布中央决定：免去金壮龙同志的工业和信息化部党组书记职务。",
+    "verified": true
+   }
+  },
+  {
+   "name": "易会满",
+   "plenum": "20-5",
+   "system": "FIN",
+   "post": "全国政协经济委员会副主任 (sinecure; 证监会主席 to 2024-02)",
+   "date": "2025-09-06",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900025516,
+    "quote": "易会满被查",
+    "verified": true,
+    "doc_date": "2025-09-06",
+    "site": "guancha"
+   }
+  },
+  {
+   "name": "王祥喜",
+   "plenum": "20-5",
+   "system": "EMERG",
+   "post": "应急管理部部长",
+   "date": "2026-01-31",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2026年1月31日，据中央纪委国家监委消息，应急管理部党委书记、部长王祥喜涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "孙绍骋",
+   "plenum": "20-5",
+   "system": "PROV:nm",
+   "post": "全国人大社会建设委员会副主任委员 (sinecure; 内蒙古自治区党委书记 to 2025)",
+   "date": "2026-01-29",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900276792,
+    "quote": "孙绍骋接受审查调查",
+    "verified": true,
+    "doc_date": "2026-01-30",
+    "site": "xinhua"
+   }
+  },
+  {
+   "name": "费东斌",
+   "plenum": "20-5",
+   "system": "TRANSPORT",
+   "post": "国家铁路局局长",
+   "date": "2025-06-12",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年6月12日，据中央纪委国家监委消息，交通运输部党组成员，国家铁路局党组书记、局长费东斌涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "吴胜华",
+   "plenum": "20-5",
+   "system": "PROV:gz",
+   "post": "贵州省委常委、毕节市委书记",
+   "date": "2025-07-24",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年7月24日，据中央纪委国家监委网站消息，贵州省委常委、毕节市委书记吴胜华涉嫌严重违纪违法，接受中央纪委国家监委纪律审查和监察调查。",
+    "verified": true
+   }
+  },
+  {
+   "name": "金东寒",
+   "plenum": "20-5",
+   "system": "EDU",
+   "post": "天津大学校长",
+   "date": "2025-01-16",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2025年1月16日，国务院免去金东寒的天津大学校长职务。",
+    "note": "removal from post; whether it was the start of the case or a retirement is not stated",
+    "verified": true
+   }
+  },
+  {
+   "name": "方红卫",
+   "plenum": "20-5",
+   "system": "PROV:sn",
+   "post": "陕西省委常委、西安市委书记",
+   "date": "2025-11-07",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900037303,
+    "quote": "陕西省委常委、西安市委书记方红卫被查",
+    "verified": true,
+    "doc_date": "2025-11-07",
+    "site": "guancha"
+   }
+  },
+  {
+   "name": "王仁华",
+   "plenum": "20-5",
+   "system": "MIL",
+   "post": "中央军委政法委书记",
+   "date": "2025-12-27",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266938,
+    "quote": "曾任中央军委政法委书记的王仁华",
+    "note": "hk01, admin_level foreign_media; reports the NPC Standing Committee notice of that day",
+    "verified": true,
+    "doc_date": "2025-12-27",
+    "site": "hk01"
+   }
+  },
+  {
+   "name": "王鹏",
+   "plenum": "20-5",
+   "system": "MIL",
+   "post": "中央军委训练管理部部长",
+   "date": "2025-12-27",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266938,
+    "quote": "曾任中央军委训练管理部部长的王鹏",
+    "note": "hk01, foreign_media",
+    "verified": true,
+    "doc_date": "2025-12-27",
+    "site": "hk01"
+   }
+  },
+  {
+   "name": "张红兵",
+   "plenum": "20-5",
+   "system": "MIL",
+   "post": "武警部队政治委员",
+   "date": "2025-12-27",
+   "date_evidence": {
+    "label": "corpus",
+    "doc_id": 900266938,
+    "quote": "曾任武警部队政治委员的张红兵",
+    "note": "hk01, foreign_media",
+    "verified": true,
+    "doc_date": "2025-12-27",
+    "site": "hk01"
+   }
+  },
+  {
+   "name": "李桥铭",
+   "plenum": "20-5",
+   "system": "MIL",
+   "post": "army (陆军军人代表大会)",
+   "date": "2026-02-26",
+   "date_evidence": {
+    "label": "officials.db",
+    "quote": "2026年2月26日，全国人民代表大会常务委员会公告：陆军军人代表大会决定罢免李桥铭的第十四届全国人民代表大会代表职务。",
+    "verified": true
+   }
+  }
  ],
- "excluded_date_unknown": ["刘建超", "雷凡培", "余剑锋", "袁洁", "张忠阳", "温刚", "刘青松", "黄铭", "李伟", "汪海江", "张林", "刘发庆", "杨诚", "钟绍军", "赵晓哲", "方永祥", "李云泽"]
+ "excluded_date_unknown": [
+  "刘建超",
+  "雷凡培",
+  "余剑锋",
+  "袁洁",
+  "张忠阳",
+  "温刚",
+  "刘青松",
+  "黄铭",
+  "李伟",
+  "汪海江",
+  "张林",
+  "刘发庆",
+  "杨诚",
+  "钟绍军",
+  "赵晓哲",
+  "方永祥",
+  "李云泽"
+ ]
 }
