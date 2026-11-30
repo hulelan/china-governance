@@ -392,9 +392,19 @@ python3 -m crawlers.nda                         # National Data Administration (
 python3 -m crawlers.sic                         # State Information Center (1,117 docs)
 python3 -m crawlers.ipc_court                   # Supreme Court IP Tribunal (~75 recent, --deep for full 5k)
 python3 -m crawlers.spp                          # Supreme People's Procuratorate 最高检 (法律法规库, ~40 docs)
-python3 -m crawlers.csrc                         # Securities regulator 证监会 (政策法规库, ~150 docs)
-python3 -m crawlers.chinatax                     # Tax admin 税务总局 政策法规库 (~9,900 docs; C3VK cookie + JSON API)
+python3 -m crawlers.csrc                         # Securities regulator 证监会 (政策法规库, ~150 docs) + its column SECTIONS at 2 pages
+python3 -m crawlers.csrc --section jczf --max-pages 19 --db X.db   # 稽查执法 whole column (~340); `xwfbh` = 新闻发布会 (closed 2024)
+python3 -m crawlers.chinatax                     # Tax admin 税务总局 政策法规库 (~9,900 docs; C3VK cookie + JSON API) + NEWS_CHANNELS at 2 pages
 python3 -m crawlers.chinatax --max-docs 500      # Bounded backfill chunk
+python3 -m crawlers.chinatax --news sabg --max-pages 58 --db X.db  # 税案通报 whole column (~1,160); `xwfbh` = 新闻发布会 (4 pages)
+python3 -m crawlers.npc_flcaw                    # 全国人大 法律草案征求意见 (JSON API): open drafts + newest closed page, nightly
+python3 -m crawlers.npc_flcaw --all --db X.db    # every closed draft (~400, 2008-): 草案说明 as body, comment counts in relation
+# Section-discovery top 20 (2026-11-30, docs/working/section-triage-2026-11.md): samr `xzcfjd`
+# 行政处罚决定, govcms sections for mwr/mara/mct/mem/moj/ncha/safe/sasac/mfa/npc_dbgz.
+# Two govcms parser changes came with it: `_list_articles` retries a ZERO-row page
+# entity-unescaped with single-quoted hrefs normalized (ncha's Hanweb recordset), and the
+# body containers gained mct `gsj_htmlcon_bot` and mwr `gknb_content` (UPPERCASE <P>).
+# Pinned in tests/test_discovered_sections.py.
 python3 -m crawlers.ccdi --probe                 # 中央纪委国家监委 CCDI: PROBE ONLY. BLOCKED 2026-11-25 from droplet AND Mac: every path (robots.txt too) is HTTP 200 + ~750-byte Wangsu seccaptcha.haplat.net slider page, infoString decodes to typ=blacklist. Not bypassed on purpose; needs a non-blacklisted vantage. Its 审查调查 notices arrive meanwhile via dangyuan (12371) / Xinhua reposts.
 python3 -m crawlers.pbc                          # People's Bank of China 央行 条法司 (规范性文件+部门规章; 541 docs, 1993–)
 python3 -m crawlers.pbc --probe                  # enumerate the section lists, write NOTHING (reachability check)

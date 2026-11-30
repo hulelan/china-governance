@@ -191,8 +191,66 @@ mofcom / miit / ndrc / mee press items are the parallel agent's and left out):
 | sasac | 新闻发布 | http://www.sasac.gov.cn/n2588025/index.html |
 | mfa | 条约文件 | https://www.mfa.gov.cn/web/ziliao_674904/tytj_674911/ |
 
-None of these was probed with `probe_section.py`: they are listed, not verified. Each needs
-the probe (rows, held, body lengths) before it goes into a crawler.
+None of these was probed with `probe_section.py` when listed. They were probed and acted on
+the same day; see §6a.
+
+## 6a. The top 20, probed and acted on (2026-11-30)
+
+Every row was probed from the droplet with `scripts/rnd/discovery/probe_section.py` against
+the live DB (read-only), or with the owning crawler's own parser where govcms cannot read the
+list. Backfills went to one scratch DB per section under `/mnt/cg_work/discovered/` from a
+separate checkout, with `SKIP_RAW_HTML=1` (merge_db.py remaps ids but copies
+`raw_html_path`, so saved HTML would have become dangling pointers). Nothing was written to
+`documents.db`; the lead merges. Parsing pinned in `tests/test_discovered_sections.py`.
+
+| site | column | probe: rows / held / bodies | verdict | scratch DB: rows (with body) |
+|---|---|---|---|---|
+| csrc | 稽查执法 c100200 | 18 per page x 19 / 0 / 4 chars via govcms, 239-493 via the new extractor | **added** (`csrc.SECTIONS jczf`) | csrc_jczf.db: 340 (340), 2006-2026 |
+| csrc | 新闻发布会 c100029 | 18 x 19 / 5 / 4.5-13.5k | **added** (`xwfbh`; closed series, newest 2024-04-12) | csrc_xwfbh.db: 327 (327), 2013-2024 |
+| csrc | 证监会要闻 c100028 | 12 pages, newest 2021-12-10; live list is script-loaded, 23/24 of its rows held | rejected (stale) | - |
+| samr | 行政处罚决定 | 58 / 0 / 130-470 (notice; 决定书 is a PDF attachment) | **added** (`samr.SECTIONS xzcfjd`) | samr_xzcfjd.db: 58 (58). The whole column, not ~1,000 |
+| chinatax | 税案通报 | 20 per page x 58 / 0 / 1.9-2.8k | **added** (`chinatax.NEWS_CHANNELS sabg`) | chinatax_sabg.db: 400 (400), newest 20 pages, 2024-05 to 2026-10 |
+| chinatax | 新闻发布会 | 4 pages / 0 / 9-13k | **added** (`xwfbh`) | chinatax_xwfbh.db: 63 (63), the whole column |
+| npc_dbgz | 法律草案征求意见 | govcms 0 rows (jQuery shell); JSON API 5 open + 394 closed | **added** (new `crawlers/npc_flcaw.py`) | npc_flcaw.db: 399 (233). No 草案说明 in the API before 2019: 0 of 159 pre-2019 drafts carry one, 233 of 240 since |
+| npc_dbgz | 执法检查 c722 | 30 / 0 / 314-1.7k | **added** (govcms section) | 329 (329), 2022-2026 |
+| npc_dbgz | 新闻发布会 c12834 | 0 rows: external 直播 links + /wszb/ mini-sites | rejected → YAML `missing` | - |
+| moj | 行政法规 | 130 B page is a JS redirect to the xzfg.moj.gov.cn search app (not a WAF stub) | rejected → YAML `missing`; replaced by 部门规章 | - |
+| moj | 部门规章 /flfggz/flfggzbmgz/ | 12 / 2 / 3.3-7.5k | **added** (base_url → https) | 112 (109), 2018-2026 |
+| moj | 立法意见征集, 要闻 | 12/12 and 11/12 held under /pub/sfbgw/ | already working, kept | - |
+| mwr | 行政法规和法规性文件 / 通知公示 / 政策解读 / 水利要闻 | 23 / 25 / 9 / 25, all 0 held | **added**, dead xzfg + slzx/slyw removed | 23 (23) / 264 (263) / 117 (117) / 275 (274) |
+| mara | 通知公告 / 规章库 | 20 / 5 and 16 / 0 | **added** | 20 (20) / 147 (147) |
+| nhsa | col104 | 45 / **45** held | already crawled by `trs` | - |
+| cac | 政策法规 tree | HTML lists 0 (script); JsonList A093703 aggregates A09370301-07, every row held | already crawled | - |
+| safe | 政策法规解读 | 20 / 0 / 542-2.3k | **added** | 20 (20) |
+| mct | zwgk 信息公开 503/507 | 15 / 3 / 0-42 until the body container fix, then 88-362 | **added** (absolute-URL section) | 15 (15) |
+| mct | /whzx/ggtz/ (configured) | 0 rows | YAML `broken`, unchanged | - |
+| mem | 行政执法公示 | 5 / 1 / 1-5k | **added** (a list page, not a case register) | 5 (4) |
+| ncha | 政策解读 col1961 / 部门规章 col2406 / 规范性文件 col2407 | 0 rows until the unescape retry; then 60 / 10 / 56, 0 held | **added**, dead col2318 / col2096 removed | 60 (54) / 10 (10) / 56 (56). col1961 holds 131; Hanweb paging is dataproxy, so index_N reached page 1 only |
+| sasac | 新闻发布 n2588119 | 33 / 3 / 750-950 | **added** (a news column, not transcripts) | 33 (31) |
+| mfa | 条约文件 | tytj_674911 is an 810 B JS redirect; tyfg_674913 lists 59 / 19 held | **added** | govcms_mfa_tyfg_674913.db: 424 (422), 1952-2026 (83 with body before the News_Body_Txt_A fix) |
+
+Scratch DB paths are `/mnt/cg_work/discovered/<name>`; govcms ones are
+`govcms_<site>_<section-slug>.db`.
+
+**Parser changes this needed (all regression-pinned):**
+
+* `govcms._list_articles` retries a ZERO-row page entity-unescaped, with single-quoted
+  hrefs normalized. ncha prints its Hanweb recordset as `&lt;a href=&quot;…` and col1961
+  single-quotes the href. Pages that parsed before are untouched (test asserts equality with
+  `_list_articles_raw`). The YAML's `al` row names other Hanweb `/col/colN/` lists that parse
+  to 0 rows (js_jtyst, js_nynct, …); this retry may recover some of them. Unchecked.
+* `govcms._BODY_CONTAINERS` + mct `gsj_htmlcon_bot` (its `id="Zoom"` is only the attachment
+  list), mwr `gknb_content` and mfa `News_Body_Txt_A` (last in the list). The latter two hold
+  UPPERCASE `<P>`, which the case-sensitive `<p>`-scoring fallback cannot see: 14 of 23 mwr
+  statute rows and 341 of 424 mfa treaty rows were bodiless before. **Already-held rows have
+  the same defect:** 19 mwr `/zwgk/gknr/` rows and 15 mfa rows in `documents.db` are bodiless;
+  `backfill_from_html.py` can recover those whose raw HTML exists.
+* csrc column articles: `_column_body_of` reads `div.detail-news`.
+* chinatax www answers the C3VK shell under load (first run: 17 of 20 bodiless, page 2
+  empty), so the news walker goes through `_Session`.
+
+**Scheduling.** Every site was already in `daily_sync.sh`; the bare `csrc` and `chinatax`
+runs now also walk their new columns to 2 pages. One new line: `npc_flcaw` (300 s cap).
 
 ## 7. Open
 

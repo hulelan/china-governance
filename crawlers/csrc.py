@@ -8,9 +8,17 @@ extract per-article: title from `<title>` (minus the "_中国证券监督管理�
 suffix), date from a 发布日期/成文日期 label (falling back to the first date on
 the page), 文号 where present, and body from the `class="content"` region.
 
+Columns (added 2026-11-30, docs/working/section-triage-2026-11.md): 稽查执法 (c100200,
+~340 enforcement notices, 18 per page) and 新闻发布会 (c100029, ~330 transcripts). They are `common_list.shtml` / `common_list_N.shtml` pages with a
+`<span class="date">` per row, and their articles use a DIFFERENT template from the
+zcfgk pages: the body is `<div class="detail-news">` and the header says `日期：`,
+not `发布日期`, so `_body_of` (anchored on 发布日期) read the page chrome and the
+section probe returned 4 characters. `_column_body_of` reads the detail-news div.
+
 Usage:
-    python -m crawlers.csrc
+    python -m crawlers.csrc                         # zcfgk + every column, nightly depth
     python -m crawlers.csrc --list-only
+    python -m crawlers.csrc --section jczf --max-pages 19 --db X.db   # whole 稽查执法 column
 """
 import argparse
 import html as H
@@ -28,6 +36,20 @@ CFG = {"name": "China Securities Regulatory Commission (证监会)",
 INDEX_URLS = [
     "http://www.csrc.gov.cn/csrc/xxgk/zcfgk/index.shtml",
 ]
+# key -> (column id, label). Column pages are fetched over https: the http host only
+# 301s there, and the http hop timed out from Python on the droplet (2026-11-30).
+SECTIONS = {
+    "jczf": ("c100200", "稽查执法"),
+    "xwfbh": ("c100029", "新闻发布会"),   # newest row 2024-04-12: a closed series, walked once
+}
+# NOT added: 证监会要闻 c100028/common_list.shtml (12 pages) stops at 2021-12-10; the live
+# 要闻 on /csrc/xwfb/ loads from common_xq_list by script, and 23 of 24 of its rows are held.
+NIGHTLY_PAGES = 2
+_COL_ROW_RE = re.compile(
+    r'<a\s+href="(/csrc/c\d+/c[0-9a-z]+/content\.shtml)"[^>]*>(.*?)</a>\s*'
+    r'<span class="date">\s*(\d{4}-\d{2}-\d{2})', re.S)
+_PAGER_RE = re.compile(r"createPageHTML\('page_div',\s*(\d+),")
+_DETAIL_RE = re.compile(r'<div class="detail-news">(.*?)(?:<div\s+id="files"|$)', re.S)
 # CSRC throttles bursts: after a rapid backfill it serves the section index
 # (~208 KB, bare "证监会" <title>) instead of the article. We use browser headers +
 # a polite delay; throttled responses resolve to a _SKIP_TITLES title, so they are
@@ -69,6 +91,85 @@ def _body_of(html):
           for p in re.findall(r"<p[^>]*>(.*?)</p>", region, re.S)]
     ps = [p for p in ps if len(p) >= 10 and not _NOISE_RE.search(p)]
     return "\n".join(ps)
+
+
+def _column_url(col, page):
+    """Page 1 is common_list.shtml, page N is common_list_N.shtml."""
+    tail = "common_list.shtml" if page <= 1 else f"common_list_{page}.shtml"
+    return f"https://www.csrc.gov.cn/csrc/{col}/{tail}"
+
+
+def _parse_column(html):
+    """-> ([{url, title, date}], total_pages). Pure; pinned in tests."""
+    rows = [{"url": "https://www.csrc.gov.cn" + m.group(1),
+             "title": H.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip(),
+             "date": m.group(3)} for m in _COL_ROW_RE.finditer(html)]
+    pm = _PAGER_RE.search(html)
+    return rows, int(pm.group(1)) if pm else 1
+
+
+def _column_body_of(html):
+    """Body of a column article: the detail-news div, <br> and </p> as line breaks."""
+    m = _DETAIL_RE.search(html)
+    if not m:
+        return _body_of(html)
+    region = m.group(1)[:200_000]
+    t = re.sub(r"<br\s*/?>|</p>", "\n", region)
+    t = H.unescape(re.sub(r"<[^>]+>", "", t)).replace(" ", " ").replace("\xa0", " ")
+    return "\n".join(ln.strip() for ln in t.split("\n") if ln.strip())
+
+
+def crawl_section(conn, key, max_pages=NIGHTLY_PAGES, fetch_bodies=True):
+    """Walk one column newest-first; stop after a page with no new rows."""
+    col, label = SECTIONS[key]
+    store_site(conn, SITE_KEY, CFG)
+    stored, page, total = 0, 1, 1
+    while page <= min(max_pages, total):
+        try:
+            rows, total = _parse_column(fetch(_column_url(col, page), headers=_HEADERS))
+        except Exception as e:
+            log.warning(f"[{SITE_KEY}:{key}] page {page}: {e}")
+            break
+        if not rows:
+            # an empty parse is a template change, not "fully held" (CLAUDE.md trap 2)
+            log.warning(f"[{SITE_KEY}:{key}] page {page} parsed to 0 rows")
+            break
+        new = 0
+        for r in rows:
+            if conn.execute("SELECT 1 FROM documents WHERE url IN (?, ?) AND url != ''",
+                            (r["url"], r["url"].replace("https://", "http://"))).fetchone():
+                continue
+            new += 1
+            doc_id = next_id(conn)
+            body, raw, nm = "", "", None
+            if fetch_bodies:
+                try:
+                    art = fetch(r["url"], headers=_HEADERS)
+                except Exception as e:
+                    log.warning(f"  article {r['url']}: {e}")
+                    continue
+                if _title_of(art) in _SKIP_TITLES:   # throttled: the index is served instead
+                    log.warning(f"  throttled on {r['url']}; skipping")
+                    continue
+                body = _column_body_of(art)
+                nm = _DOCNUM_RE.search(body)
+                raw = save_raw_html(SITE_KEY, doc_id, art)
+                time.sleep(_DELAY)
+            store_document(conn, SITE_KEY, {
+                "id": doc_id, "title": r["title"],
+                "document_number": nm.group(1) if nm else "",
+                "date_published": r["date"], "body_text_cn": body, "url": r["url"],
+                "classify_main_name": label, "raw_html_path": raw,
+                "admin_level": "central",
+            })
+            stored += 1
+        conn.commit()
+        log.info(f"[{SITE_KEY}:{key}] page {page}/{total}: {len(rows)} rows, {new} new")
+        if new == 0:
+            break
+        page += 1
+    log.info(f"[{SITE_KEY}:{key}] done: {stored} new docs")
+    return stored
 
 
 def crawl(conn, fetch_bodies=True):
@@ -121,10 +222,18 @@ def crawl(conn, fetch_bodies=True):
 def main():
     ap = argparse.ArgumentParser(description="中国证监会 (CSRC) crawler")
     ap.add_argument("--list-only", action="store_true")
+    ap.add_argument("--section", choices=list(SECTIONS), help="one column only (skips zcfgk)")
+    ap.add_argument("--max-pages", type=int, default=NIGHTLY_PAGES,
+                    help=f"column pages to walk (default {NIGHTLY_PAGES}; 稽查执法 has 19)")
     ap.add_argument("--db")
     args = ap.parse_args()
     conn = init_db(args.db) if args.db else init_db()
-    crawl(conn, fetch_bodies=not args.list_only)
+    if args.section:
+        crawl_section(conn, args.section, args.max_pages, fetch_bodies=not args.list_only)
+    else:
+        crawl(conn, fetch_bodies=not args.list_only)
+        for key in SECTIONS:
+            crawl_section(conn, key, args.max_pages, fetch_bodies=not args.list_only)
     show_stats(conn)
 
 

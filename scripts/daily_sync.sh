@@ -268,6 +268,9 @@ run_crawler "govcms (feedback group)" python3 -m crawlers.govcms --group feedbac
 # cities and districts weekly (press columns publish a few items a month).
 run_crawler_t 900 "press (provinces + big cities)" python3 -m crawlers.press --tier 1,2
 run_weekly_t 5 900 "press (depts, cities, districts)" python3 -m crawlers.press --tier 3,4,5
+# 全国人大 法律草案征求意见 (added 2026-11-30): a JSON API, open drafts + the newest page of
+# closed ones, with comment counts. ~6 requests on a held night.
+run_crawler_t 300 "npc_flcaw (draft-law comment record)" python3 -m crawlers.npc_flcaw
 
 for crawler in beijing shanghai jiangsu suzhou heilongjiang; do
     run_crawler "$crawler" python3 -m crawlers.$crawler
