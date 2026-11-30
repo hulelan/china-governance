@@ -478,7 +478,14 @@ python3 -m crawlers.finmedia --site ithome --no-filter --probe         # measure
 #  * A <p>-density body has no notion of WHERE a paragraph sits. yicai bodies ended with
 #    five OTHER articles' summaries, tmtpost's with the 快讯 ticker, chinanews' with the photo
 #    rail, sina's with its site map. `body_cut` (start/end markers on the RAW html) fixes
-#    new rows; the ~2,400 yicai and ~400 tmtpost rows already held are NOT repaired.
+#    new rows. REPAIRED 2026-11-30 by scripts/rnd/backfill/repair_finmedia_bodies.py
+#    (functional selection: a stored line not printed inside the cut container is foreign;
+#    audit finmedia_body_repairs, --revert): yicai 1,304 of 1,357 detected (not ~2,400),
+#    tmtpost 397, chinanews 4; sina 0 (crawled after the cut). docs/working/finmedia-body-repair.md.
+#  * body_cut ITSELF dropped chinanews' closing paragraph on 171 of 474 pages: its end marker
+#    left the last <p> unclosed. cut_html now appends </p>; 242 rows restored.
+#  * NOT fixed: finmedia._lines (the long-line fallback) has doubled backslashes in raw
+#    strings, so `[ \\t]` turns every letter t into a space ("Unsloth Desktop" -> "Unslo h Desk op").
 #  * tc609's <meta name="PubDate"> is the CMS regeneration time (an article of 2026-01-07
 #    carries 2026-07-09). Only the page's own 发布时间 is read; a page without one stores ''.
 #    ingest_urls now parses a registry site by that site's rules and never falls through to
