@@ -350,3 +350,12 @@ itself is not held. Where an upgraded event removes the person (investigation, r
 post, demotion, expulsion, plenum confirmation, sentence), its `establishes_removal` was set,
 following the file's convention that the flag sits on corpus-backed removal events. The headline
 numbers in section 1 above are as first written; this table supersedes them.
+
+## Revision 2026-11-30: timing test superseded
+
+The section 5 timing paragraph is superseded by `purges-and-restructuring.md`, which matches each
+fall only to restructuring of the person's own system, against a per-system base rate, with a
+reverse-direction control and the CC-expellee tier added (66 persons). Pooled, the answer is still
+null (11 of 56 against 14.3 expected at 12 months [inferred]); the 副国级+ tier alone shows 9 of 11
+followed within 24 months against 5.1 expected, not significant on the clustering-robust null
+[inferred].
