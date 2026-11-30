@@ -284,11 +284,21 @@ def collect(package: str = "crawlers", modules: list | None = None) -> dict:
             except Exception as exc:          # a crawler that cannot import is a finding
                 errors[m.name] = f"{type(exc).__name__}: {exc}"[:200]
 
-    def add(site_key, cfg, modname, sections, source):
+    def add(site_key, cfg, modname, sections, source, borrowed=False):
+        # borrowed: a module that crawls extra sections INTO sites other crawlers own
+        # (crawlers.press, BORROWS_SITES = True). Its sections are declared on the site,
+        # but it never becomes the site's module (the schedule is read from the owner)
+        # and it does not turn an owner with no section structure into one that has one.
         s = sites.setdefault(site_key, {
             "site_key": site_key, "name": "", "base_url": "", "admin_level": "",
             "module": modname, "group": None, "tier": None, "sections": [],
+            "own_sections": 0, "borrowed_only": borrowed,
         })
+        if s["borrowed_only"] and not borrowed:     # the owner arrives after the borrower
+            s.update({"module": modname, "name": "", "base_url": "", "admin_level": "",
+                      "group": None, "tier": None, "borrowed_only": False})
+        if not borrowed:
+            s["own_sections"] += len(sections)
         s["name"] = s["name"] or str(cfg.get("name", ""))
         s["base_url"] = s["base_url"] or str(cfg.get("base_url", ""))
         s["admin_level"] = s["admin_level"] or str(cfg.get("admin_level", ""))
@@ -299,6 +309,7 @@ def collect(package: str = "crawlers", modules: list | None = None) -> dict:
     for mod in modules:
         modname = mod.__name__.rsplit(".", 1)[-1]
         attrs = {a: getattr(mod, a) for a in dir(mod) if a.isupper()}
+        borrows = attrs.get("BORROWS_SITES") is True
         site_key = attrs.get("SITE_KEY") if isinstance(attrs.get("SITE_KEY"), str) else None
         registries = {a: v for a, v in attrs.items()
                       if _REGISTRY_RE.match(a) and isinstance(v, dict) and v
@@ -316,8 +327,8 @@ def collect(package: str = "crawlers", modules: list | None = None) -> dict:
                 merged = dict(inner)
                 for k in ("group", "tier"):
                     merged.setdefault(k, cfg.get(k))
-                add(sk, merged, modname, secs, rname)
-        if site_key and site_key not in sites:
+                add(sk, merged, modname, secs, rname, borrowed=borrows)
+        if site_key and (site_key not in sites or sites[site_key]["borrowed_only"]):
             cfg = _site_cfg(mod)
             secs = []
             for a, v in sorted(attrs.items()):
@@ -326,7 +337,7 @@ def collect(package: str = "crawlers", modules: list | None = None) -> dict:
             add(site_key, cfg, modname, secs, "SITE_KEY")
 
     for s in sites.values():
-        s["structure"] = "sections" if s["sections"] else "unknown"
+        s["structure"] = "sections" if s["own_sections"] else "unknown"
     if errors:
         sites["__import_errors__"] = errors      # type: ignore[assignment]
     return sites
@@ -648,14 +659,16 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
             rows.append(r)
 
         row("site", "", base["site_name"], sa,
-            match=("sections" if s and s["sections"] else "unknown" if s else "no crawler"))
+            match=("sections" if s and s.get("structure") == "sections" else "unknown" if s else "no crawler"))
         if s is None:
             row("unknown", "", "no crawler module declares this site "
                 "(ingested by URL, merged, or its crawler was removed)", _Agg(), staleness="n/a")
-        elif not s["sections"]:
+        elif s.get("structure") != "sections":
             row("unknown", "", "sections unknown: the crawler exposes no section structure "
                 "(feed / API / dynamic category tree)", _Agg(), staleness="n/a")
-        else:
+        if s is not None:
+            # every declared section, including ones a borrowing module (crawlers.press)
+            # crawls into a site whose own crawler declares none
             for i, sec in enumerate(s["sections"]):
                 agg = sec_agg.get((sk, i), _Agg())
                 how = "+".join(sorted(sec_how.get((sk, i), ()))) or "none"
@@ -673,7 +686,7 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
         # section structure, the only section-level picture there is.
         ra = rest_agg.get(sk)
         if ra and ra.docs:
-            if s and s["sections"]:
+            if s and s.get("structure") == "sections":
                 row("unattributed", "", "held, but matched to no configured section", ra)
             fams = sorted(((k[1], a) for k, a in fam_agg.items() if k[0] == sk),
                           key=lambda t: -t[1].docs)

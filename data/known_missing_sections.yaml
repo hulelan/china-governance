@@ -438,3 +438,79 @@ sections:
     status: blocked
     found: 2026-11-30
     note: "Configured but never scheduled, hold 0 documents, and time out from the droplet (hebei, guizhou, sichuan, hainan; tianjin lists 0 rows). Also timing out: qianjiang, linxia, changdu, naqu, nfsra, shannan, wuhai, yichang, yueyang, zibo. 403 from the droplet: baiyin, changzhi, gnzrmzf, lf, mva, nantong, shuangyashan; chengdu 412."
+
+  # ------------------------------------------- sub-national press sections (2026-11-30)
+  # Audit of every non-central site: docs/working/press-sections-all-sites.md (+ .csv).
+  # Added columns live in crawlers/press.py (one `added` row per province / big city here;
+  # the full list is the registry). Below: what tiers 1-2 (province portals, the Guangdong
+  # cities, 北京/上海/深圳/武汉/南京/苏州) have and we still cannot read.
+  - site_key: bj
+    name: 市政府新闻发布会 (视频北京 transcripts)
+    path: /shipin/szfxwfbh/
+    example_url: https://www.beijing.gov.cn/shipin/Interviewlive/1456.html
+    status: added
+    found: 2026-11-30
+    note: "crawlers/press.py bj_xwfbh: rows are /shipin/Interviewlive/<n>.html (no govcms dialect, link_re) and the transcript sits in <ul id=interviewTextList> under a 文字实录 tab (body_re; the generic extractor returned the 162-char header). 9 rows on page 0, bodies 11-13k chars. Page 0 only: the pager is /szfxwfbh/page/<n> (not walked yet)."
+  - site_key: gd
+    name: 新闻发布会 (省政府新闻办)
+    path: /hdjl/xwfbh/
+    example_url: https://www.gd.gov.cn/hdjl/xwfbh/index.html
+    status: missing
+    found: 2026-11-30
+    note: "Reachable (32 KB) but the rows are not in the HTML: the only anchors in the post_ dialect are three footer links (关于本网 / 网站声明 / 网站地图). Same for 往期回顾 /hdjl/xwfbh/wqxwfbh/. Needs the JSON the page's script reads; not found in js/main.js."
+  - site_key: tianjin
+    name: 新闻发布会
+    path: /sy/xwfbh/
+    example_url: https://www.tj.gov.cn/sy/xwfbh/
+    status: missing
+    found: 2026-11-30
+    note: "Page answers 138 KB of nav and 0 article links; rows are script-rendered (N_new_mixin*.js). The portal's other sections are also unscheduled (see the hebei row)."
+  - site_key: hlj
+    name: 新闻发布会
+    path: /hlj/c108472/fbhlist.shtml
+    example_url: https://www.hlj.gov.cn/hlj/c108472/fbhlist.shtml
+    status: missing
+    found: 2026-11-30
+    note: "Rows come from POST /communication/api-inter/frontInterview/getOverList (JSON body pageNum/pageSize/params.deptId=3ed0dc9c71d44d7aae9d6544742421c9), read by /hlj/xhtml/js/fbh_list.js. An API walker would read it; not built."
+  - site_key: jilin
+    name: 省政府新闻办 新闻发布会 / 政策吹风会
+    path: /szfzt/xwfb/xwfbh/
+    example_url: http://www.jl.gov.cn/szfzt/xwfb/xwfbh/2026/jlsdzyjglbf_201700/index.html
+    status: missing
+    found: 2026-11-30
+    note: "One mini-site per conference (/szfzt/xwfb/xwfbh/<year>/<slug>/index.html); the column root lists only nav (3 rows, all 吉事办 QR links) and /szfzt/xwfb/ is a 358 B stub. The homepage links the newest four. Needs a mini-site walker like gov.py's briefings."
+  - site_key: shandong
+    name: 新闻发布会 (在线访谈 platform)
+    path: /vipchat1/home/site/82/
+    example_url: http://www.shandong.gov.cn/vipchat1/home/site/82///4904
+    status: missing
+    found: 2026-11-30
+    note: "185 KB page, 0 rows the lister reads: the vipchat interview platform renders its list in script."
+  - site_key: zhongshan
+    name: 中山市人民政府新闻发布网络平台
+    path: https://zsxwfbt.zs.gov.cn/
+    example_url: https://zsxwfbt.zs.gov.cn
+    status: missing
+    found: 2026-11-30
+    note: "Separate press-hall subdomain; reachable, 0 article links in its HTML (script-rendered)."
+  - site_key: wuhan
+    name: 新闻发布会
+    path: /zwgk/xwfbh/
+    example_url: https://www.wuhan.gov.cn/zwgk/xwfbh/202611/t20261127_2886216.shtml
+    status: missing
+    found: 2026-11-30
+    note: "NOT added on purpose: every recent row is a 视频丨 page with no text (body 0 chars on 3 of 3; the page is header + video player). The list is written by document.writeln, which crawlers.press can read (`script_rows`), so if the city returns to text releases it is one registry entry."
+  - site_key: yunfu
+    name: 新闻发布会
+    path: /hdjl/xwfbh/
+    example_url: https://www.yunfu.gov.cn/hdjl/xwfbh/index.html
+    status: missing
+    found: 2026-11-30
+    note: "NOT added on purpose: 20 rows listed but bodies are 90-141 chars (video / photo pages)."
+  - site_key: liaoning
+    name: 新闻发布会 (per-YEAR column)
+    path: /web/spzb/2026nxwfbh/
+    example_url: https://www.ln.gov.cn/web/spzb/2026nxwfbh/index.shtml
+    status: added
+    found: 2026-11-30
+    note: "crawlers/press.py liaoning_xwfbh. The column path carries the year (2026nxwfbh), so on 2027-01-01 the entry needs the 2027 path added; earlier years' columns were not probed."
