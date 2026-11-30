@@ -305,7 +305,7 @@ Chinese government document corpus + web app. Crawls policy documents from centr
     the columns each central site / provincial portal shows in its own navigation, diffed
     against declared sections, held URL families, the YAML and a chrome list; `new` rows,
     ranked by `score`, are a panel on `/admin/sections`. A candidate list, not a defect
-    count (4,191 new on the first run, 744 ranked >= 3).
+    count (3,798 new on the first run, 699 ranked >= 3).
   Press sections specifically: `docs/working/press-conference-coverage.md` (61 central
   bodies; built by `scripts/rnd/discovery/press_section_audit.py`). Before adding a
   section, run `scripts/rnd/discovery/probe_section.py <list URL>` ON THE DROPLET: it

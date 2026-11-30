@@ -376,12 +376,12 @@ sections:
     found: 2026-11-30
     note: "Jiasule anti-bot challenge (1.3 KB #notice-jiasule page) on these columns from the droplet; 最新文件 (col84242) still lists and is fresh. js_sthjt col83845 shows the same 1.5 KB shell."
   - site_key: sz_invest
-    name: fgw.sz.gov.cn 专题 subtree and www.lg.gov.cn (6 of 9 sections)
-    path: fgw.sz.gov.cn/ztzl/ , www.lg.gov.cn/bmzz/
+    name: 发改委新闻动态 (fgw_xwdt)
+    path: fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwdt/
     example_url: http://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwdt/index.html
     status: blocked
     found: 2026-11-30
-    note: "https fails the TLS handshake on all three hosts (curl rc=35, the Shenzhen SM2 certificate failure). The crawler now falls back to http, which fixes the three www.sz.gov.cn sections (backfilled into a triage DB), but over http fgw's 专题 subtree answers 403 / connection reset (rc=56) while its homepage answers, and lg.gov.cn resets everything."
+    note: "https fails the TLS handshake on all three hosts (curl rc=35, the Shenzhen SM2 certificate failure). The crawler now falls back to http, which fixes the three www.sz.gov.cn sections (backfilled into a triage DB), and the backfill over http stored 725 new rows (624 with body) across 8 of the 9 sections, newest 2026-11-30, incl. the fgw 海外投资 columns and lg.gov.cn. Only 发改委新闻动态 stays blocked: 403 over http, 0 rows listed. Article fetches see intermittent resets (rc=56), so ~14% of rows lack a body."
   - site_key: guancha
     name: politics / economy / internation (lowercase channels)
     path: /politics/ , /economy/ , /internation/

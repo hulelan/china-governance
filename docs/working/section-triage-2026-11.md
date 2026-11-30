@@ -125,7 +125,7 @@ liaoning, suihua, whd_wuchang, fj_jgswglj, most). Stale 559 -> 566 (sections tha
   from the droplet: the old three return 0 links (fallback), the new five 50-75 each.
 
 **Not fixed, recorded in `data/known_missing_sections.yaml`**: Chongqing, jiangsu columns,
-fgw/lg Shenzhen hosts (blocked); mof 财政文告, xinhua zywj, mwr/moj/ncha/hunan moved paths,
+fgw 新闻动态 (403 over http; the other fgw columns and lg.gov.cn now crawl over http); mof 财政文告, xinhua zywj, mwr/moj/ncha/hunan moved paths,
 jl_kjt/jl_jldrc/fj_qb/hn_sthjt 404s, jjckb/eeo/szhgh 404 surfaces (dead or moved); the 16
 city2 homepage seeds and ~20 configured paths that parse to 0 rows (Hanweb jpage, Fujian
 信息公开 lists); the timing-out / 403 unscheduled portals.
@@ -138,10 +138,18 @@ Raw HTML was not written (`SKIP_RAW_HTML=1`) to avoid ids that `merge_db` remaps
 
 | file | sites | new rows | with body |
 |---|---|---:|---:|
-| `/mnt/cg_work/section_triage/documents_triage_dept_districts.db` | 34 starved district sites (`--deep --max-pages 5`) | see report | see report |
-| `/mnt/cg_work/section_triage/documents_triage_sz_invest.db` | sz_invest (http fallback) | see report | see report |
+| `/mnt/cg_work/section_triage/documents_triage_dept_districts.db` | 30 of the 34 starved district sites yielded (`--deep --max-pages 5`) | 2,571 | 2,104 |
+| `/mnt/cg_work/section_triage/documents_triage_sz_invest.db` | sz_invest (http fallback), 8 of 9 sections (all but fgw 新闻动态) | 725 | 624 |
 
-Counts to merge are in the final report; seeds are rows with `crawl_timestamp='seed'`.
+Seeds are rows with `crawl_timestamp='seed'`. Checked before handing over: none of the new
+rows' URLs is in documents.db under either scheme. Dates run 2012-12-31 to 2026-11-30 (the
+deep walk also reached archive pages never held), so not all of it is post-September
+catch-up.
+
+**The breaker, live [measured]:** `--group dept --only` eight cq_ sites tripped the
+cq.gov.cn zone 2.5 minutes in and finished all eight in 4 min 47 s; fetches already in
+flight at the trip still ran to their timeout. Before, the 40 Chongqing bureaus consumed the
+rest of the 1800 s cap.
 
 ## 6. Discovery job
 
@@ -149,13 +157,42 @@ Counts to merge are in the final report; seeds are rows with `crawl_timestamp='s
 Sundays in Phase 2c. For each central site and provincial portal (97 sites) it fetches the
 homepage plus up to three 政务公开 / 新闻发布 landings, normalizes nav links to the
 registry's (host, directory) key, and diffs against declared sections, held URL families,
-the known-missing YAML and a chrome list. First dry run [measured]: 97 sites in 187 s, 14
-stub/error homepages, 5,219 candidates: 341 declared, 138 held, 549 ignored, **4,191 new**,
-of which 744 rank >= 3 (instrument / enforcement / release words). The page shows the ranked
+the known-missing YAML and a chrome list. Final dry run [measured]: 97 sites in 211 s, 14
+stub/error homepages, 4,725 candidates: 319 declared, 93 held, 515 ignored, **3,798 new**,
+of which 699 rank >= 3 (instrument / enforcement / release words). The page shows the ranked
 ones; the table keeps all of them.
 
 `new` is a candidate list, not a defect count: portals link every 专题 and service. Read it
 ranked.
+
+Top 20 worth adding, hand-picked from the 699 ranked candidates (central only; the gov /
+mofcom / miit / ndrc / mee press items are the parallel agent's and left out):
+
+| site | column | URL |
+|---|---|---|
+| cac | 政策法规 tree (行政法规 / 部门规章 / 规范性文件 / 政策文件 / 政策解读) | https://www.cac.gov.cn/wxzw/zcfg/A093703index_1.htm |
+| csrc | 稽查执法 | http://www.csrc.gov.cn/csrc/c100200/common_list.shtml |
+| csrc | 新闻发布 | http://www.csrc.gov.cn/csrc/xwfb/index.shtml |
+| samr | 行政处罚决定 | https://www.samr.gov.cn/zw/xzcfjd/index.html |
+| chinatax | 税案通报 | https://www.chinatax.gov.cn/chinatax/n810219/c102025/common_listwyc.html |
+| chinatax | 新闻发布会 | https://www.chinatax.gov.cn/chinatax/n810219/n1865308/common_xwfb_list.html |
+| npc_dbgz | 法律草案征求意见 | http://www.npc.gov.cn/flcaw/ |
+| npc_dbgz | 执法检查 | http://www.npc.gov.cn/c2/c184/c722/ |
+| npc_dbgz | 新闻发布会 | http://www.npc.gov.cn/c2/c12834/ |
+| moj | 行政法规 / 部门规章 / 立法意见征集 (the live paths; the configured /pub/sfbgw/ ones are 130 B stubs) | http://www.moj.gov.cn/flfggz/flfggzxzfg/ |
+| mwr | 行政法规和法规性文件 + 通知公告 + 政策解读 (replace the dead /zw/zcfg/xzfg/) | http://www.mwr.gov.cn/zw/zcfg/xzfghfgxwj/ |
+| mara | 通知公告 (公告 / 通知) | https://www.moa.gov.cn/gk/tzgg_1/ |
+| mara | 规章 | https://www.moa.gov.cn/gk/nyncbgzk/ |
+| nhsa | 政策法规 / 政策解读 / 通知公告 | https://www.nhsa.gov.cn/col/col104/index.html |
+| safe | 政策法规解读 | https://www.safe.gov.cn/safe/zcfgjd/index.html |
+| mct | 政府信息公开 公告 / 通知 / 通报 / 批复 | https://zwgk.mct.gov.cn/zfxxgkml/503/507/index_3081.html |
+| mem | 行政执法公示 | https://www.mem.gov.cn/fw/xzzfgs/ |
+| ncha | 通知公告 / 政策解读 (replace dead col2318 / col2096) | http://www.ncha.gov.cn/col/col2237/index.html |
+| sasac | 新闻发布 | http://www.sasac.gov.cn/n2588025/index.html |
+| mfa | 条约文件 | https://www.mfa.gov.cn/web/ziliao_674904/tytj_674911/ |
+
+None of these was probed with `probe_section.py`: they are listed, not verified. Each needs
+the probe (rows, held, body lengths) before it goes into a crawler.
 
 ## 7. Open
 
