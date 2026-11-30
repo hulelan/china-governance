@@ -352,6 +352,20 @@ python3 -m crawlers.govcms --group dept --only bjd_haidian,njd_gulou --deep --ma
 python3 scripts/rnd/discovery/probe_section.py <list-url>         # DROPLET: rows / held / body lengths, writes nothing
 python3 scripts/rnd/discovery/press_section_audit.py --out p.csv  # DROPLET: press sections of every central site
 python3 -m crawlers.mof                         # Ministry of Finance
+# 财政部文告 2024+ (2026-11-30): each issue is ONE compendium PDF, so the gazette walker stored
+# nothing. The splitter (crawlers/mof_gazette.py) cuts each issue into one row per document,
+# using the issue's own 目录 as the identifier: every 目录 entry must be found in order (title
+# confirmed by its 文号 on the head line), on the printed page the 目录 gives, or the WHOLE
+# issue is refused (logged, nothing stored, exit 1). url = <issue pdf>#doc=<n>; date = the
+# document's own head date (a 令's = the minister's signature date), never the issue date;
+# relation = issue=<y>-<nn>;doc=<n>;of=<count>;issue_date=;pdf_posted=;text=layer|ocr_vision.
+# A doc already held on site mof (same 文号 + similar title, or same title) is skipped.
+# 5 issues (2024 第7/8/11期, 2025 第10/11期) have NO text layer (glyphs drawn as outlines):
+# OCR them on the Mac with Apple Vision first, then pass --text-dir to the droplet run.
+python3 -m crawlers.mof --gazette-split --years 2024-2026 --db X.db --pdf-dir P --text-dir OCR --ref-db documents.db
+python3 -m crawlers.mof --gazette-split --years 2026 --dry-run      # split + report, write nothing
+swiftc -O -o /tmp/vision_ocr scripts/rnd/ocr/vision_ocr.swift        # MAC: then
+python3 scripts/rnd/ocr/ocr_pdf_vision.py --bin /tmp/vision_ocr --out OCR 2024-07.pdf ...   # writes OCR/<key>.ocr.txt
 python3 -m crawlers.mee                         # Ministry of Ecology & Environment
 
 python3 -m crawlers.beijing                     # Beijing (5 sections)

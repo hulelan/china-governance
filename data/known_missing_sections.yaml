@@ -393,9 +393,9 @@ sections:
     name: 财政文告 (gazette), 2024 onward
     path: /gkml/caizhengwengao/wg2024/ ..
     example_url: https://www.mof.gov.cn/gkml/caizhengwengao/wg2025/wg202510/
-    status: broken
+    status: added
     found: 2026-11-30
-    note: "Every issue since 2024 is ONE compendium PDF (./202512/P0202512….pdf), no per-document HTML, so the walker finds 200 issues and stores 0. Not a crawler bug: the source changed format. The instruments themselves arrive through 政策发布. Splitting the compendium PDFs would need a PDF-section parser; not built."
+    note: "Every issue since 2024 is ONE compendium PDF (./202512/P0202512….pdf), no per-document HTML, so the walker stores 0 for them. Splitter built 2026-11-30: `python3 -m crawlers.mof --gazette-split` (crawlers/mof_gazette.py) cuts each issue into one row per document against the issue's own 目录 and refuses an issue on any mismatch. 5 of 28 issues (2024 第7/8/11期, 2025 第10/11期) have no text layer and need the Mac Vision OCR pass (scripts/rnd/ocr/). Not scheduled: one issue a month, run by hand. Scratch run 2026-11-30: 30 issues, 0 refused, 169 documents (148 text layer, 21 OCR); 1 already held on mof (skipped), 92 also held on gov/chinatax (stored, pooled by doc_identity); 168 rows in /mnt/cg_work/mofgazette/mof_gazette.db, NOT merged."
   - site_key: xinhua
     name: 中央文件解读 politics/zywj
     path: /politics/zywj/

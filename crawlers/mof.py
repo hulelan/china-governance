@@ -13,6 +13,8 @@ Usage:
     python -m crawlers.mof --section zcfb     # Crawl only policy releases
     python -m crawlers.mof --stats            # Show database stats
     python -m crawlers.mof --list-only        # List URLs without fetching
+    python -m crawlers.mof --gazette-split --years 2024-2026 --db X.db   # 2024+ 财政部文告:
+        # one compendium PDF per issue -> one row per document (crawlers/mof_gazette.py)
 """
 
 import argparse
@@ -516,7 +518,8 @@ def _issue_doc_links(issue_url: str, issue_html: str) -> list[dict]:
 
     Modern issues sometimes carry only a single compendium PDF; those are
     skipped here (no per-doc granularity) — the HTML-per-document issues (the
-    vast majority, incl. all of 2000-2023) are what we want.
+    vast majority, incl. all of 2000-2023) are what we want. Every 2024+ issue is a
+    compendium PDF: those are split by `--gazette-split` (crawlers/mof_gazette.py).
     """
     items = []
     for m in re.finditer(
@@ -678,8 +681,38 @@ def main():
     parser.add_argument("--max-docs", type=int, default=0,
                         help="Cap docs fetched from the czwg gazette archive "
                              "(0=all; for bounded validation runs)")
+    g = parser.add_argument_group(
+        "财政部文告 2024+ compendium splitter (crawlers/mof_gazette.py)")
+    g.add_argument("--gazette-split", action="store_true",
+                   help="Split each 2024+ gazette issue PDF into one row per document, "
+                        "validated against the issue's own 目录 (refuses an issue on any mismatch)")
+    g.add_argument("--years", default="2024-2026", help="Issue years, e.g. 2024-2026 or 2025")
+    g.add_argument("--pdf-dir", help="Cache issue PDFs here (<year>-<no>.pdf)")
+    g.add_argument("--text-dir", help="Dir of <year>-<no>.ocr.txt texts for issues with no "
+                                      "text layer (scripts/rnd/ocr/ocr_pdf_vision.py)")
+    g.add_argument("--ref-db", help="Corpus to check for already-held documents, opened "
+                                    "READ-ONLY (default: the --db itself)")
+    g.add_argument("--dry-run", action="store_true", help="Split and report; write nothing")
     args = parser.parse_args()
     apply_body_ledger_args(args)
+
+    if args.gazette_split:
+        import sys
+        from crawlers import mof_gazette as mg
+        conn = None if args.dry_run else init_db(Path(args.db) if args.db else None)
+        ref_path = args.ref_db or args.db or str(Path(__file__).parent.parent / "documents.db")
+        ref = mg.open_ref(ref_path) if Path(ref_path).exists() else None
+        if ref is None:
+            log.warning(f"  no reference DB at {ref_path}: held-document check SKIPPED")
+        s = mg.run_split(conn, mg.parse_years(args.years),
+                         pdf_dir=Path(args.pdf_dir) if args.pdf_dir else None,
+                         text_dir=Path(args.text_dir) if args.text_dir else None,
+                         ref=ref, dry_run=args.dry_run)
+        mg.print_summary(s)
+        if conn is not None:
+            conn.close()
+        # A refused issue is a failure a wrapper must see, not a quiet partial run.
+        sys.exit(1 if s["refused"] else 0)
 
     conn = init_db(Path(args.db) if args.db else None)
 
