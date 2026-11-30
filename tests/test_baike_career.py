@@ -254,6 +254,77 @@ def test_touching_tenures_with_fuzzy_dates_are_not_an_overlap():
     assert find_overlaps(rows, AS_OF)[0][6] == 3
 
 
+# --- open posts the bio shows as CURRENT (2026-11-30) --------------------------------
+# 龚正's stored lines (officials.db 1789). His 2020.07- 上海市长 began 69 months before
+# the 2026-04 crawl, so the 5-year rule capped it at 2022.07 and 陈吉宁 (上海市委书记 from
+# 2022.10) never overlapped him in Shanghai, although both held office there until 2026.
+GONG_ZHENG = """2017.04-2020.03 山东省委副书记，代理省长、省长，省政府党组书记
+2020.03-2020.07 上海市委副书记，副市长、代理市长，市政府党组书记
+2020.07- 上海市委副书记、市长、市政府党组书记
+1992年，被评为海关总署机关优秀处长。"""
+
+
+def _current_rows(texts, births, fresh, as_of=AS_OF):
+    from compute_overlaps import current_flags
+    rows = []
+    for off, text in texts.items():
+        for r in parse_career_text(text):
+            rows.append((off, r["organization"], r["position"], r["province"], r["start_year"],
+                         r["start_month"], r["end_year"], r["end_month"], r["raw_text"]))
+    flags = current_flags([(r[0], r[4], r[5], r[6], r[7], r[8]) for r in rows], births, as_of, None, fresh)
+    return [r[:8] + (f,) for r, f in zip(rows, flags)]
+
+
+def test_current_last_line_runs_to_the_crawl_chen_jining_gong_zheng():
+    fresh = {1789: 2024 * 12 + 12, 1767: 2025 * 12 + 1}           # newest cited source on each page
+    rows = _current_rows({1789: GONG_ZHENG, 1767: CHEN_JINING}, {1789: 1960, 1767: 1964}, fresh)
+    sh = [f for f in find_overlaps(rows, AS_OF) if f[2] == "上海市委"]
+    assert len(sh) == 1 and sh[0][4:6] == (2022, 2026)
+    assert sh[0][6] == AS_OF - (2022 * 12 + 10)
+
+
+def test_unmaintained_page_keeps_the_conservative_cap():
+    """No cited source within two years of the crawl: the open line may be stale."""
+    rows = _current_rows({1789: GONG_ZHENG, 1767: CHEN_JINING}, {1789: 1960, 1767: 1964},
+                         {1789: 2022 * 12 + 9, 1767: 2025 * 12 + 1})
+    assert not [f for f in find_overlaps(rows, AS_OF) if f[2] == "上海市委"]
+    rows = _current_rows({1789: GONG_ZHENG, 1767: CHEN_JINING}, {1789: 1960, 1767: 1964}, {})
+    assert not [f for f in find_overlaps(rows, AS_OF) if f[2] == "上海市委"]
+
+
+def test_what_is_not_evidence_of_currency():
+    from compute_overlaps import current_flags
+    fresh, births = {1: AS_OF - 3}, {1: 1960}
+
+    def flags(text):
+        rows = [(1, r["start_year"], r["start_month"], r["end_year"], r["end_month"], r["raw_text"])
+                for r in parse_career_text(text)]
+        return [(r[5][:12], f) for r, f in zip(rows, current_flags(rows, births, AS_OF, None, fresh))]
+
+    # the open line's own end, appended in brackets (王安顺, 肖亚庆, 傅兴国 on the stored pages)
+    assert not any(f for _, f in flags("2018.03－ 国务院发展研究中心副主任（至2022年12月）、党组成员"))
+    assert not any(f for _, f in flags("2018.07- 中央组织部副部长、国家公务员局局长（2022.07免）"))
+    # not the last line: a later line supersedes it
+    assert not any(f for _, f in flags("2018.01- 浙江省人大常委会副主任\n2023.01- 浙江省政协主席")[:1])
+    # a point-in-time narrative records an event, not a held post
+    assert not any(f for _, f in flags("2018年10月，任农业农村部党组成员、中国农业科学院院长。"))
+    # more than ten years ago, or a holder over 70 at the crawl
+    assert not any(f for _, f in flags("2014.03- 某某省委书记"))
+    births[1] = 1950
+    assert not any(f for _, f in flags("2020.07- 上海市委副书记、市长"))
+    births[1] = 1960
+    assert any(f for _, f in flags("2020.07- 上海市委副书记、市长"))
+
+
+def test_each_bio_speaks_for_its_own_crawl_date():
+    """A bio crawled in November must not stretch the open posts of bios read in April."""
+    rows = [(1, "某某省委", "书记", None, 2023, 1, None, None),
+            (2, "某某省委", "副书记", None, 2024, 1, 2026, 10)]
+    late = 2026 * 12 + 11
+    months = find_overlaps(rows, late, as_of_by={1: AS_OF, 2: late})[0][6]
+    assert months == AS_OF - (2024 * 12 + 1)
+
+
 def test_rows_a_month_apart_are_one_tenure():
     rows = [(1, "广东省委", "常委", "广东", 2020, 5, 2022, 6), (1, "广东省委", "常委", "广东", 2022, 7, 2022, 9),
             (2, "广东省委", "副书记", "广东", 2018, 12, 2025, 9)]
