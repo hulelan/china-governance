@@ -154,3 +154,169 @@ Recorded here because section 1 is not edited.
   and 2026-11, and no central structural change of any listed system after the 2023 plan's
   implementation, apart from an SOE founding (国家数据集团, 2026-10) outside the SOE system as
   defined [corpus, absence within the corpus only; the corpus is not a census of military news].
+
+## Revision 2, 2026-11-30: results
+
+**Corrections to Revision 1.** The targeted list has **18** events, not 19: 14 with a verified
+corpus quote (5 contemporaneous, 9 retrospective, of which 4 are undated or year-only with the
+month [recalled]) and 4 with no corpus document [recalled]. The plan tagging derived **24**
+events, not 25 (1 for 2013, 14 for 2018, 9 for 2023). In all, 42 events on 42 distinct
+system-months.
+
+Every statistic in this section is **[inferred]**: computed by
+`build_restructuring_test.py` from the three data files and written to
+`data/purges/restructuring_results.json`. The inputs carry their own labels. Of the 66 fall
+dates, 26 rest on a verified corpus quote, 26 on an officials.db sentence, 8 are [recalled],
+1 is [web, not in corpus] and 5 are plenum-date fallbacks [inferred, counted from
+`officials.json` and `fall_sample.json`].
+
+### 2.1 What the test ran on
+
+- **66 persons** (T1 15, T2 4, T3 47). Censoring leaves **65** eligible at 6 months, **56** at
+  12 and **39** at 24 [inferred].
+- **Own-system base rates at W = 12** [inferred]: MIL 0.40, SOE 0.35, POLLEG 0.30, UF 0.23,
+  AGRI 0.23, FIN 0.20, PROV 0.15, SC_ADMIN 0.15, FOREIGN 0.08, EMERG 0.08. At W = 24 MIL is
+  0.61 and PROV 0.33. The PLA restructured so often in 2014 to 2018 that a military hit is worth
+  little; a foreign-affairs hit would be worth a lot, and there is none.
+
+### 2.2 Primary test: null, as predicted
+
+All tiers pooled, forward. H = persons with an own-system change in the window; E = expected
+from the per-system base rates [inferred]:
+
+| window | n | H | E | excess per person (95% cluster bootstrap) | p, common shift | p, Poisson-binomial | p, system permutation |
+|---|---|---|---|---|---|---|---|
+| 6 months | 65 | 6 | 10.2 | −0.06 (−0.14 to 0.03) | 0.74 | 0.96 | 0.66 |
+| **12 months (primary)** | **56** | **11** | **14.3** | **−0.06 (−0.18 to 0.09)** | **0.71** | 0.89 | 0.39 |
+| 24 months | 39 | 17 | 17.4 | −0.01 (−0.15 to 0.13) | 0.63 | 0.62 | 0.16 |
+
+Falls are followed by a restructuring of the fallen official's own system slightly *less* often
+than the calendar predicts, and the interval comfortably includes zero. The 12-month result does
+not move when 薄熙来 is dropped (−0.06), when the five plenum-fallback dates are dropped (−0.05),
+when only corpus-verified events are used (−0.06), or when the comprehensive plans are removed
+and only targeted changes count (0.00) [inferred].
+
+**The reverse direction is no different.** Restructuring in the 12 months *before* a fall:
+9 of 56 against 13.3 expected. Of persons with a change on only one side, 7 have it after the
+fall and 5 before (two-sided sign test p = 0.77) [inferred]. Sequence cannot separate "falls
+clear the way for restructuring" from "restructuring exposes people to falls", because on this
+sample neither happens more than the calendar implies.
+
+The system-permutation p is uninformative inside a one-system subset (MIL) or one where every
+member faces the same events (PROV), where it is 1.0 by construction.
+
+### 2.3 Predictions against results
+
+| | prediction | result | verdict |
+|---|---|---|---|
+| P1 | pooled W = 12 excess within ±0.10, p ≥ 0.05 | −0.06, p (shift) 0.71 | **held** |
+| P2 | MIL forward excess positive at 6 or 12 months, driven by 郭伯雄, 范长秘, 牛志忠, 李尚福, 魏凤和, 李玉超 | all six named cases hit at 12 months, but MIL is **negative**: −0.11 at 6, −0.10 at 12 (6 of 20 against 8.0); +0.06 only at 24 | **failed on sign**: the named drivers were right, the misses outnumber them |
+| P3 | the 2025-10 cluster of generals is a forward miss and pulls MIL to or below base | 0 of the 8 eligible 2025-10 MIL persons has a MIL change within 12 months; without them MIL at 12 months is +0.10 (p shift 0.35) | **held** |
+| P4 | MIL reverse ≥ forward at 24 months | 8 and 8 of 12; one-sided cases 4 and 4 | **held** (equal) |
+| P5 | 杨晶, 孙政才, 周永康, 李东生 look striking one by one | all four hit (2018-03, 2018-03, 2014-10, 2014-10) | **held**, and they belong to the unanticipated result below |
+
+[all inferred]
+
+### 2.4 An unanticipated split by rank (secondary subsets; read with care)
+
+The tier split was pre-registered as a secondary cut. Its direction was not predicted.
+
+| subset, forward | W | n | H | E | excess (95% CI) | p shift | p Poisson-binomial | reverse H / E |
+|---|---|---|---|---|---|---|---|---|
+| T1, 副国级+ | 12 | 12 | 7 | 3.3 | +0.31 (0.03 to 0.57) | 0.070 | 0.020 | 1 / 3.1 |
+| T1, 副国级+ | 24 | 11 | 9 | 5.1 | +0.36 (0.16 to 0.51) | 0.083 | 0.014 | 2 / 4.6 |
+| T2 + T3 (CMC members, CC expellees) | 12 | 44 | 4 | 11.0 | −0.16 (−0.25 to −0.04) | 0.98 | 1.00 | |
+| T2 + T3 | 24 | 28 | 8 | 12.4 | −0.16 (−0.29 to 0.00) | 0.95 | 0.98 | |
+
+[inferred; the T2 + T3 rows are in the `exploratory_not_preregistered` block of the results file]
+
+At the top, 9 of 11 falls were followed within two years by a restructuring of the person's own
+system and only 2 were preceded by one (persons with a change on one side only: 7 after, 0
+before; sign test p = 0.016) [inferred]. Below the top, falls are followed by own-system
+restructuring *less* often than chance. The T1 hits:
+
+| person | fell | system | first own-system change after | months |
+|---|---|---|---|---|
+| 周永康 | 2014-07 | 政法 | 2014-10 rule-of-law decision, SPC circuit tribunals [corpus 900164898] | 3 |
+| 令计划 | 2014-12 | 统战 / 政协 | 2015-09 central united-front leading group [corpus 900164867] | 9 |
+| 苏荣 | 2014-06 | 统战 / 政协 | 2015-09, same | 15 |
+| 郭伯雄 | 2015-07 | military | 2015-12 army command, Rocket Force, SSF [corpus 900223428] | 5 |
+| 徐才厚 | 2014-03 | military | 2015-12, same | 21 |
+| 杨晶 | 2018-02 | State Council secretariat | 2018-03 plan: new Central Party School (National Academy of Governance) [corpus 900164761] | 1 |
+| 孙政才 | 2017-07 | Chongqing | 2018-03 plan, local reform round [corpus 900164761] | 8 |
+| 李尚福 | 2023-10 | military | 2024-04 Information Support Force [corpus 900268297] | 6 |
+| 魏凤和 | 2023-09 | military | 2024-04, same | 7 |
+
+Misses: 薄熙来 (2012-03) and 秦刚 (2023-07, foreign affairs, no change within 24 months).
+何卫东 (2025-10) is eligible only at 12 months and misses.
+
+**Why this is a lead and not a finding.**
+
+1. **The clustering-robust null does not reject.** Under the common-shift null, which keeps the
+   calendar clustering of falls, 7% (12 months) and 8% (24 months) of shifts do as well. Only the
+   Poisson-binomial null, which wrongly treats falls as independent, goes below 0.05 [inferred].
+2. **Nine hits are five events.** 徐才厚 and 郭伯雄 share the December 2015 military changes,
+   令计划 and 苏荣 the September 2015 leading group, 李尚福 and 魏凤和 the April 2024 force,
+   孙政才 and 杨晶 the 2018 plan [inferred]. Leave-one-person-out keeps the Poisson-binomial p
+   between 0.005 and 0.031 at 24 months; with five events no leave-one-event-out check can be strong.
+3. **Some of the changes were already under way before the fall.** The military reform leading
+   group dates from March 2014 [corpus 900234538], sixteen months before 郭伯雄's expulsion; the
+   2018 plan was adopted by the 19th CC Third Plenum at the end of February 2018 [recalled],
+   within days of 杨晶's demotion on 24 February 2018 [corpus, via `officials.json`]. A fall that
+   follows a decision cannot have cleared the way for it.
+4. **A term-start confound fits the same data.** The T1 falls of 2014 to 2015 and of 2023 sit in
+   the first two years of a leadership term, which is also when the reorganisations were launched
+   (2013 to 2016, 2018, 2023 to 2024). Rank may simply index who is removed early in a term. The
+   T2 + T3 sample cannot test this: its 2014 to 2015 falls are mostly provincial (no provincial
+   event until 2018), and its 2024 to 2025 falls come after the 2023 round.
+5. **Many cells.** 66 pre-registered cells were computed. None reaches p < 0.05 on the primary
+   (common-shift) null. Three reach it on the Poisson-binomial null, all T1 or overlapping T1
+   (T1 at 12 and 24 months; targeted events only at 24 months, where T1 supplies 7 of the 14
+   hits) [inferred]. A label-permutation contrast between T1 and the rest (difference in excess
+   0.47 at 12 months and 0.51 at 24, p < 0.001) is exploratory and assumes exchangeable persons,
+   which point 4 says they are not.
+
+### 2.5 The 2025 military cluster
+
+Nine senior officers were placed under investigation on 17 October 2025 [corpus 900266955], and
+the 20th CC Fourth and Fifth Plenums confirmed the expulsion of 25 people reviewed by the CMC
+(9 and 16) [corpus 900266947, 900206931]. This is the largest burst of falls in the sample. In
+the twelve months after it the corpus records **no** PLA, PAP or CMC reorganisation [corpus,
+absence: the title and body sweeps logged in `institutional_changes.json` meta]. If falls cleared
+the way for structural change, this is where it should show, and it does not, at least not yet
+and not in the corpus. The corpus is not a census of military announcements, so an unrecorded
+reorganisation would reverse this point. It is the single check most worth making by hand,
+against the Ministry of National Defense's own releases.
+
+### 2.6 What would change the answer
+
+- **The missing 2017 to 2022 falls.** The 18th CC Seventh Plenum and all 19th CC plenum lists are
+  not in the corpus, so T3 has no case between 2016-10 and 2023-12. Adding them would test the
+  term-start reading directly, since falls in 2019 to 2021 sit far from any comprehensive plan.
+- **Provincial restructuring is national only.** PROV events are the 2018 and 2023 plans' local
+  rounds; no province-specific change (a new area, a merged bureau) is listed. That lowers the
+  PROV base rate and the PROV hits together, so the direction of the bias is unclear.
+- **Four events are recalled only** (the 2017 corps and academy reorganisations, two energy SOE
+  mergers). Dropping them leaves the pooled 12-month excess at −0.06 [inferred].
+- **System assignment is coarse.** 马兴瑞 is AGRI by his post at the fall, not Xinjiang; 易会满 and
+  孙绍骋 are placed by the sinecure rule. Each moves at most one cell.
+- **17 persons have no usable date** (16 Fifth Plenum expellees and 李云泽, removed from Party
+  posts) and are excluded; their windows would be open in any case.
+- **Timing is not causation**, in either direction, whatever the counts.
+
+### 2.7 Headline
+
+- On the pre-registered primary test, **falls are not followed by restructuring of the fallen
+  official's own system more often than the calendar predicts**: 11 of 56 against 14.3 expected
+  at 12 months, excess −0.06 per person (−0.18 to 0.09), p 0.71 [inferred].
+- **Nor does restructuring precede falls**: 9 of 56 against 13.3 [inferred]. On this sample the
+  two are not sequenced in either direction beyond their shared calendar.
+- **The 副国级+ tier is the exception**: 9 of 11 followed within 24 months, 2 preceded (7 to 0 on
+  one-sided cases), excess +0.36 (0.16 to 0.51); but p = 0.08 on the clustering-robust null, the
+  nine hits come from five events, and two of those were decided before the fall [inferred].
+- **Below the top it reverses**: 4 of 44 CMC members and CC expellees were followed within 12
+  months against 11.0 expected [inferred], driven by provincial officials and by the 2025
+  military cluster, which no recorded reorganisation followed.
+- The sharpest reading the data supports: **the removals at the very top coincided with the
+  opening phase of each reform cycle, and the mass removals below them did not.** Whether rank,
+  timing within the leadership term, or both is doing the work cannot be told from 11 cases.

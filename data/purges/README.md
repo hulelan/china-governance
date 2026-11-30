@@ -105,3 +105,20 @@ unresolved names, and the officials.db caveat.
 `headline` (total at 副国级+ since the congress, by removal type, corpus-verified count,
 flagged pre-congress names, CMC tier), `cells` (tier x removal type, with names),
 `cc_expulsions_by_plenum`, `cc_totals`, `timing` (24-month windows and base rate).
+
+## Purges and restructuring test (2026-11-30)
+
+Memo: `docs/research/purges-and-restructuring.md` (pre-registered in its section 1).
+
+| file | contents |
+|---|---|
+| `fall_sample.json` | T3 (CC expellees) fall dates with evidence, and every person's system (T1/T2 dates come from `officials.json`) |
+| `institutional_changes.json` | S1 plans (tagged to systems from their corpus text into `derived_plan_events`) and S2 targeted changes, each with evidence |
+| `restructuring_results.json` | (derived) every pre-registered cell, plus an `exploratory_not_preregistered` block |
+
+    python3 scripts/rnd/purges/build_restructuring_test.py --ssh root@104.236.88.45 --events-only   # verify + tag only
+    python3 scripts/rnd/purges/build_restructuring_test.py --ssh root@104.236.88.45                 # verify + run
+    python3 -m pytest tests/test_restructuring_matching.py
+
+The older `institutional_changes[]` list inside `officials.json` (8 hand-picked items, used by
+`summary.timing`) is superseded by `institutional_changes.json` for any timing question.
