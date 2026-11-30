@@ -481,6 +481,14 @@ timeout 600 python3 scripts/build_site_stats.py >> "$LOG" 2>&1 || log "  build_s
 log "Phase 2c: Rebuilding section_registry (configured sections vs held)..."
 timeout 600 nice -n 19 python3 scripts/build_section_registry.py --write >> "$LOG" 2>&1 || log "  build_section_registry had errors"
 
+# Section DISCOVERY (weekly, Sundays): the columns each central site / provincial portal
+# shows in its own navigation that no crawler declares (scripts/discover_sections.py).
+# ~100 homepages + up to 3 landings each, 6 workers, ~4 min measured 2026-11-30; capped
+# at 1500 s of starts by --budget and 1800 s by run_weekly. It writes ONLY its own
+# section_discovery table, in one short transaction at the end.
+run_weekly 7 "section discovery (site navigation vs declared sections)" \
+    nice -n 19 python3 scripts/discover_sections.py --write --budget 1500 --workers 6 --show 0
+
 # Daily policy tracker data layer (docs/research/daily-tracker-concept.md). Two
 # precomputed tables, rebuilt from scratch each night (both idempotent DELETE+INSERT):
 #   1. diffusion_events — the auto-matcher: each sub-national doc → the central

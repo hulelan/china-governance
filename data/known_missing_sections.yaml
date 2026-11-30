@@ -354,3 +354,87 @@ sections:
     status: missing
     found: 2026-11-25
     note: "Re-probed 2026-11-30: rows link to per-conference mini-sites /fbh/live/<year>/<id>/ (moe) and to scio.gov.cn /live/ pages; the WAS-search channels do not cover them. Needs a mini-site walker like gov.py crawl_briefing. Not done."
+
+  # ======================================================= section triage 2026-11-30
+  # docs/working/section-triage-2026-11.md classified all 259 "no docs matched" and 559
+  # stale sections of the 2026-11-29 registry. Rows below are the BLOCKED (4), DEAD (5)
+  # and unfixed BROKEN (3) groups, one row per site or site family. Every verdict was
+  # measured from the droplet on 2026-11-30 (byte size + CJK count, never HTTP status).
+
+  - site_key: cq
+    name: every Chongqing host (www.cq.gov.cn, all 40 cq_* bureaus, cqd_* districts)
+    path: "*.cq.gov.cn"
+    example_url: https://fzggw.cq.gov.cn/
+    status: blocked
+    found: 2026-11-30
+    note: "Connection timeout (curl rc=28) on every host, http and https, since ~2026-09 (newest held: 23 of 41 sites in 2026-09). 128 stale/no-docs sections. The ~80 s each dead section cost ran the dept group into its 1800 s cap every night; govcms now trips a zone breaker after 4 consecutive network failures so the rest of the group runs. Needs a non-datacenter vantage."
+  - site_key: js
+    name: 政策解读 / 政府信息公开 / 省政府公报 columns
+    path: /col/col84725/ , /col/col84239/ , /col/col81677/
+    example_url: https://www.jiangsu.gov.cn/col/col84725/index.html
+    status: blocked
+    found: 2026-11-30
+    note: "Jiasule anti-bot challenge (1.3 KB #notice-jiasule page) on these columns from the droplet; 最新文件 (col84242) still lists and is fresh. js_sthjt col83845 shows the same 1.5 KB shell."
+  - site_key: sz_invest
+    name: 发改委新闻动态 (fgw_xwdt)
+    path: fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwdt/
+    example_url: http://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwdt/index.html
+    status: blocked
+    found: 2026-11-30
+    note: "https fails the TLS handshake on all three hosts (curl rc=35, the Shenzhen SM2 certificate failure). The crawler now falls back to http, which fixes the three www.sz.gov.cn sections (backfilled into a triage DB), and the backfill over http stored 725 new rows (624 with body) across 8 of the 9 sections, newest 2026-11-30, incl. the fgw 海外投资 columns and lg.gov.cn. Only 发改委新闻动态 stays blocked: 403 over http, 0 rows listed. Article fetches see intermittent resets (rc=56), so ~14% of rows lack a body."
+  - site_key: guancha
+    name: politics / economy / internation (lowercase channels)
+    path: /politics/ , /economy/ , /internation/
+    example_url: https://www.guancha.cn/politics
+    status: added
+    found: 2026-11-30
+    note: "DEAD on the source since ~2026-09-10: all three answer with the homepage (232,865 bytes, byte-identical to /), and the crawler's 340 KB homepage floor missed it because the homepage shrank. Replaced by the live CamelCase channels ZhengZhi / CaiJing / ChengShi / JunShi / WenHua. Articles kept arriving via the homepage, so no backfill is owed."
+  - site_key: mof
+    name: 财政文告 (gazette), 2024 onward
+    path: /gkml/caizhengwengao/wg2024/ ..
+    example_url: https://www.mof.gov.cn/gkml/caizhengwengao/wg2025/wg202510/
+    status: broken
+    found: 2026-11-30
+    note: "Every issue since 2024 is ONE compendium PDF (./202512/P0202512….pdf), no per-document HTML, so the walker finds 200 issues and stores 0. Not a crawler bug: the source changed format. The instruments themselves arrive through 政策发布. Splitting the compendium PDFs would need a PDF-section parser; not built."
+  - site_key: xinhua
+    name: 中央文件解读 politics/zywj
+    path: /politics/zywj/
+    example_url: http://www.news.cn/politics/zywj/
+    status: broken
+    found: 2026-11-30
+    note: "The listing's newest item is 2023-12-25: the column stopped updating on the source. Held rows (2020-2023) are attributed by URL family, but the label 媒体报道 means the registry cannot credit them."
+  - site_key: mwr
+    name: 行政法规 / 水利要闻
+    path: /zw/zcfg/xzfg/ , /zw/slzx/slyw/
+    example_url: http://www.mwr.gov.cn/zw/slzx/slyw/
+    status: broken
+    found: 2026-11-30
+    note: "Both configured paths answer 302 -> /error.html (394 bytes): the columns moved. Same shape: moj /pub/sfbgw/flfggz/flfggzxzfg/ (130 B), ncha col2318 / col2096 (~900 B), hunan /hnszf/xxgk/tzgg/swszf/ (142 B). Needs the new paths from each site's navigation (section_discovery lists candidates)."
+  - site_key: jl_kjt
+    name: 通知通告 / 政策解读 (and jl_jldrc 政策发布)
+    path: /xwzx/tztg/ , /xxgk/zcjd/
+    example_url: http://kjt.jl.gov.cn/xwzx/tztg/
+    status: broken
+    found: 2026-11-30
+    note: "HTTP 404 on the configured listings (also jl_jldrc /xxgk/zcfb/, fj_qb /xxgk/qwdt/sjdt/ + jcdt/, hn_sthjt gg/index.html). Dead or moved columns."
+  - site_key: jjckb
+    name: finance / industry channels
+    path: /finance/ , /industry/
+    example_url: http://www.jjckb.cn/finance/
+    status: broken
+    found: 2026-11-30
+    note: "HTTP 404 on both list surfaces (also eeo /finance/ 404, szhgh WeMedia index_{p} 404). finmedia stores no surface label, so the registry cannot tell whether these ever yielded; the 404 is the signal."
+  - site_key: al
+    name: homepage seed '/' (32 city2 sites hold 0 documents)
+    path: /
+    example_url: https://www.al.gov.cn/
+    status: broken
+    found: 2026-11-30
+    note: "city2 sites seeded with '/' whose homepage lists no t-date rows and whose child directories list none either: al, baoshan, changzhou, dxal, hh, huaian, linyi, lyg, panjin, pds, qj, smx, tl, xjbz, xuancheng, zhengzhou (16 parse to 0 rows; the other 16 are blocked, see the hebei row). Each needs a real section path. Same 0-row parse on configured paths: js_jtyst/js_nynct/js_scjgj/js_ybj (/col/colN/ Hanweb jpage lists, rows come from dataproxy.jsp), fj_jyt/fj_jtyst/fj_scjgj/fj_zjt 信息公开 lists, bjb_ghzrzyw, ordos, jiyuan, mct, sfa gwywj, sd_czt, shijiazhuang, quanzhou."
+  - site_key: hebei
+    name: whole site (and guizhou, hainan, sichuan, tianjin portals)
+    path: /
+    example_url: https://www.hebei.gov.cn/
+    status: blocked
+    found: 2026-11-30
+    note: "Configured but never scheduled, hold 0 documents, and time out from the droplet (hebei, guizhou, sichuan, hainan; tianjin lists 0 rows). Also timing out: qianjiang, linxia, changdu, naqu, nfsra, shannan, wuhai, yichang, yueyang, zibo. 403 from the droplet: baiyin, changzhi, gnzrmzf, lf, mva, nantong, shuangyashan; chengdu 412."

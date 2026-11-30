@@ -292,6 +292,20 @@ Chinese government document corpus + web app. Crawls policy documents from centr
   - **`/admin/sections`** (`web/services/sections.py`, `admin_sections.html`): both side
     by side, per site, filter by level or `?issues=1`. Reads only the table and the YAML
     (40 ms for all 564 sites).
+  - **Triage 2026-11-30** (`docs/working/section-triage-2026-11.md`): of 259 "no docs
+    matched", 136 were matching artefacts, so the registry now gives SHARED credit
+    (`docs_shared`: same label, or URL under another section), matches a stored label that
+    is a path and a `/x/` section to subdomain `x.`, and says **`not attributable`** where a
+    crawler stores no section label (people, finmedia, chinalawtranslate). The biggest
+    stale cause was invisible as such: **every `*.cq.gov.cn` host times out from the droplet
+    (since ~2026-09) and the dept group died at its 1800 s cap inside Chongqing every night,
+    so 36 district sites after it were never crawled.** `govcms` now has a ZONE breaker
+    (4 consecutive network failures on 2+ hosts of one zone -> skip the zone for the run).
+  - **`section_discovery`** (`scripts/discover_sections.py`, weekly Sunday, Phase 2c):
+    the columns each central site / provincial portal shows in its own navigation, diffed
+    against declared sections, held URL families, the YAML and a chrome list; `new` rows,
+    ranked by `score`, are a panel on `/admin/sections`. A candidate list, not a defect
+    count (3,798 new on the first run, 699 ranked >= 3).
   Press sections specifically: `docs/working/press-conference-coverage.md` (61 central
   bodies; built by `scripts/rnd/discovery/press_section_audit.py`). Before adding a
   section, run `scripts/rnd/discovery/probe_section.py <list URL>` ON THE DROPLET: it
@@ -332,6 +346,9 @@ python3 -m crawlers.miit --section xwfbh_gxb --max-pages 5 --db X.db    # 工信
 # tests/test_press_sections.py and listed in docs/working/press-conference-coverage.md.
 python3 scripts/build_section_registry.py --dry-run --site samr   # configured sections vs held, one site
 python3 scripts/build_section_registry.py --write                 # rebuild section_registry (nightly Phase 2c)
+python3 scripts/discover_sections.py --dry-run --site mee          # DROPLET: nav columns no crawler declares
+python3 scripts/discover_sections.py --write --budget 1500         # weekly (Sunday): upsert section_discovery
+python3 -m crawlers.govcms --group dept --only bjd_haidian,njd_gulou --deep --max-pages 5 --db X.db  # backfill a group subset
 python3 scripts/rnd/discovery/probe_section.py <list-url>         # DROPLET: rows / held / body lengths, writes nothing
 python3 scripts/rnd/discovery/press_section_audit.py --out p.csv  # DROPLET: press sections of every central site
 python3 -m crawlers.mof                         # Ministry of Finance

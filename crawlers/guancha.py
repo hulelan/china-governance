@@ -77,8 +77,14 @@ BROWSER_UA = (
 )
 
 # Sections that have real listing pages (confirmed empirically).
+# 2026-11-30 (section triage): the lowercase channels politics / economy / internation
+# stopped existing around 2026-09-10 — the site moved to CamelCase channels and the
+# old paths now answer with the HOMEPAGE (232,865 bytes, byte-identical to `/`). The
+# 340 KB size floor below no longer caught that because the homepage itself shrank, so
+# the three "sections" silently re-read the homepage for 2.5 months. Replaced by the
+# live channel listings (each checked from the droplet: own size, own article set).
 SECTION_PAGES = [
-    "politics", "economy", "internation", "qiche",
+    "ZhengZhi", "CaiJing", "ChengShi", "JunShi", "WenHua", "qiche",
     "kegongliliang", "xinzhiguanchasuo", "xinqiang",
 ]
 
@@ -149,7 +155,16 @@ def _extract_article_links(html: str) -> list[tuple[str, str]]:
     return out
 
 
-def _fetch_listing(url: str, label: str) -> list[tuple[str, str]]:
+def is_homepage_fallback(html: str, homepage_len: int = 0) -> bool:
+    """Guancha answers an unknown path with the homepage. Detect it by the absolute
+    size floor AND by matching this run's own homepage length (within 1%): the floor
+    alone went blind when the homepage shrank below it (2026-09)."""
+    if len(html) >= HOMEPAGE_SIZE_MIN:
+        return True
+    return bool(homepage_len) and abs(len(html) - homepage_len) <= homepage_len * 0.01
+
+
+def _fetch_listing(url: str, label: str, homepage_len: int = 0) -> list[tuple[str, str]]:
     """Fetch one listing page and return (section, url) tuples."""
     log.info(f"  Fetching {label}: {url}")
     try:
@@ -158,8 +173,8 @@ def _fetch_listing(url: str, label: str) -> list[tuple[str, str]]:
         log.warning(f"    Failed: {e}")
         return []
     # Guancha returns the homepage as a fallback for unknown URLs; detect that.
-    if url != HOMEPAGE_URL and len(html) >= HOMEPAGE_SIZE_MIN:
-        log.debug(f"    {url} fell back to homepage, skipping")
+    if url != HOMEPAGE_URL and is_homepage_fallback(html, homepage_len):
+        log.warning(f"    {url} fell back to homepage, skipping (dead section?)")
         return []
     return _extract_article_links(html)
 
@@ -344,7 +359,7 @@ def crawl(conn, deep: bool = False, list_only: bool = False) -> int:
         # Section listing pages (more in-section articles per page)
         for section in SECTION_PAGES:
             section_url = f"https://www.guancha.cn/{section}"
-            for s, url in _fetch_listing(section_url, f"section /{section}"):
+            for s, url in _fetch_listing(section_url, f"section /{section}", len(homepage_html)):
                 if url not in seen:
                     seen.add(url)
                     all_links.append((s, url))
@@ -355,7 +370,7 @@ def crawl(conn, deep: bool = False, list_only: bool = False) -> int:
         log.info(f"  Found {len(columnists)} columnists on homepage: {columnists[:10]}")
         for slug in columnists:
             col_url = f"https://www.guancha.cn/{slug}"
-            for s, url in _fetch_listing(col_url, f"columnist /{slug}"):
+            for s, url in _fetch_listing(col_url, f"columnist /{slug}", len(homepage_html)):
                 if url not in seen:
                     seen.add(url)
                     all_links.append((s, url))

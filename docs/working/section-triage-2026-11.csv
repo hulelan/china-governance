@@ -1,0 +1,819 @@
+site_key,module,section,config_path,before,after,docs_before,docs_after,class,note
+al,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+amr,govcms,/zjjd/,/zjjd/,stale,stale,42,42,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+amr,govcms,/ghdt/kydt/,/ghdt/kydt/,stale,stale,116,118,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+amr,govcms,/ghdt/zkdt/,/ghdt/zkdt/,stale,stale,8,8,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+amr,govcms,/ghdt/gnhz/,/ghdt/gnhz/,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+amr,govcms,/tzgg/,/tzgg/,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+baiyin,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 403
+baoshan,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+bbc,finmedia,https://www.bbc.com/zhongwen/topics/ckr7mn6r003t/simp,https://www.bbc.com/zhongwen/topics/ckr7mn6r003t/simp,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+bjb_ghzrzyw,govcms,/zhengwuxinxi/zcfg/fl/,/zhengwuxinxi/zcfg/fl/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+bjb_ghzrzyw,govcms,/zhengwuxinxi/tzgg/,/zhengwuxinxi/tzgg/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+bjb_jw,govcms,/xxgk/2024zcwj/,/xxgk/2024zcwj/,stale,stale,18,18,2 low-frequency,live newest 2026-08-24 = held
+bjb_sfj,govcms,/sfj/zwgk/2024zcwj/,/sfj/zwgk/2024zcwj/,stale,stale,22,23,2 low-frequency,live newest 2026-06-12 = held
+bjb_sfj,govcms,/sfj/zwgk/2024zcjd/,/sfj/zwgk/2024zcjd/,stale,stale,21,21,2 low-frequency,live newest 2026-06-12 = held
+bjb_swj,govcms,/zwgk/2024zcwj/,/zwgk/2024zcwj/,stale,stale,21,21,2 low-frequency,live newest 2026-09-08 = held
+bjb_swj,govcms,/zwgk/2024zcjd/,/zwgk/2024zcjd/,stale,stale,10,10,2 low-frequency,live newest 2026-07-16 = held
+bjb_tjj,govcms,/zwgkai/2024zcwj/,/zwgkai/2024zcwj/,stale,stale,39,39,2 low-frequency,live newest 2026-07-06 = held
+bjb_tjj,govcms,/zwgkai/2024zcjd/,/zwgkai/2024zcjd/,stale,stale,20,20,2 low-frequency,live newest 2026-07-31 = held
+bjb_whlyj,govcms,/zwgk/2024zcjd/,/zwgk/2024zcjd/,stale,stale,13,13,2 low-frequency,live newest 2026-09-29 = held
+bjb_wjw,govcms,/zwgk_20040/zcwj2024/zcwjss/,/zwgk_20040/zcwj2024/zcwjss/,stale,stale,11,11,2 low-frequency,live newest 2026-10-08 = held
+bjb_wjw,govcms,/zwgk_20040/zcwj2022/flfg/,/zwgk_20040/zcwj2022/flfg/,stale,stale,24,24,2 low-frequency,live newest 2023-04-08 = held
+bjb_wjw,govcms,/wjwh/,/wjwh/,stale,stale,16,16,2 low-frequency,live newest 2026-01-27 = held
+bjb_yjj,govcms,/yjj/zwgk20/zcwj91/,/yjj/zwgk20/zcwj91/,stale,stale,38,38,2 low-frequency,live newest 2026-09-18 = held
+bjb_yjj,govcms,/yjj/zwgk20/zcjd8/,/yjj/zwgk20/zcjd8/,stale,stale,20,20,2 low-frequency,live newest 2026-09-18 = held
+bjd,finmedia,https://pc.bjd.com.cn/,https://pc.bjd.com.cn/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+bjd,finmedia,https://xinwen.bjd.com.cn/redian_std/chuanzhenji,https://xinwen.bjd.com.cn/redian_std/chuanzhenji,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+bjd_daxing,govcms,/bjsdxqrmzf/zwfw/tzgg/,/bjsdxqrmzf/zwfw/tzgg/,stale,stale,126,126,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_daxing,govcms,/bjsdxqrmzf/zwfw/zcjd/,/bjsdxqrmzf/zwfw/zcjd/,stale,stale,21,21,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_daxing,govcms,/bjsdxqrmzf/zwfw/zfwj67/,/bjsdxqrmzf/zwfw/zfwj67/,stale,stale,19,21,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_dongcheng,govcms,/zwgk/tzgg/,/zwgk/tzgg/,stale,stale,125,125,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_dongcheng,govcms,/zwgk/zcwj2024/,/zwgk/zcwj2024/,stale,stale,10,14,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_dongcheng,govcms,/zwgk/zcjd2024/,/zwgk/zcjd2024/,stale,stale,10,10,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_fangshan,govcms,/zwgk/zcjd/,/zwgk/zcjd/,stale,stale,23,23,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_fangshan,govcms,/zwgk/tzgg/,/zwgk/tzgg/,stale,stale,44,44,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_fengtai,govcms,/xwdt/zwyw/,/xwdt/zwyw/,stale,stale,88,88,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_fengtai,govcms,/hdjl/zxft/,/hdjl/zxft/,stale,stale,9,9,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_haidian,govcms,/zwdt/zcwj/,/zwdt/zcwj/,stale,stale,24,24,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_haidian,govcms,/zwdt/zcjd/,/zwdt/zcjd/,stale,stale,24,24,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_huairou,govcms,/zwgk/tzgg/,/zwgk/tzgg/,stale,stale,88,88,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_huairou,govcms,/ywdt/rdgz/,/ywdt/rdgz/,stale,stale,64,64,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_mentougou,govcms,/bjmtg/2024zcwj/zcwj.shtml,/bjmtg/2024zcwj/zcwj.shtml,stale,stale,17,17,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_mentougou,govcms,/bjmtg/2024zcjd/common_list1585033740817.shtml,/bjmtg/2024zcjd/common_list1585033740817.shtml,stale,stale,29,29,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_miyun,govcms,/zwgk/gsgg/,/zwgk/gsgg/,stale,stale,73,73,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_miyun,govcms,/zwgk/zcwj/,/zwgk/zcwj/,stale,stale,25,25,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_pinggu,govcms,/pgqrmzf/zwxx0/tzgg/,/pgqrmzf/zwxx0/tzgg/,stale,stale,60,60,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_pinggu,govcms,/pgqrmzf/zwxx0/zcwj71/,/pgqrmzf/zwxx0/zcwj71/,stale,stale,22,22,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_pinggu,govcms,/pgqrmzf/zwxx0/zcjd30/,/pgqrmzf/zwxx0/zcjd30/,stale,stale,15,22,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_shijingshan,govcms,/gongkai/zcwjk/zcwd25/,/gongkai/zcwjk/zcwd25/,stale,stale,10,10,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_shijingshan,govcms,/gongkai/zcjd/,/gongkai/zcjd/,stale,stale,27,27,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_shijingshan,govcms,/gongkai/zcwj/,/gongkai/zcwj/,stale,stale,30,30,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_tongzhou,govcms,/bjtz/zwgk/tzgg/,/bjtz/zwgk/tzgg/,stale,stale,148,148,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_tongzhou,govcms,/bjtz/zwgk/zcwj/,/bjtz/zwgk/zcwj/,stale,stale,29,29,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_tongzhou,govcms,/bjtz/zwgk/zcjd/,/bjtz/zwgk/zcjd/,stale,stale,23,23,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_xicheng,govcms,/xxgk/tzgg.html,/xxgk/tzgg.html,stale,stale,221,259,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_xicheng,govcms,/xxgk/gfxwj/zfgfxwj.html,/xxgk/gfxwj/zfgfxwj.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjd_xicheng,govcms,/xxgk/zcjdw.html,/xxgk/zcjdw.html,stale,stale,18,18,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+bjrd,govcms,/xwzx/llyj/,/xwzx/llyj/,stale,stale,20,20,2 low-frequency,live newest 2026-08-05 = held
+bozhou,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 405
+caac,govcms,/XXGK/XXGK/JGGLL/index_362.html,/XXGK/XXGK/JGGLL/index_362.html,stale,stale,11,11,2 low-frequency,live newest 2018-01-05 = held
+caixin,finmedia,https://www.caixin.com/,https://www.caixin.com/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+caixin,finmedia,https://finance.caixin.com/,https://finance.caixin.com/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+caixin,finmedia,https://economy.caixin.com/,https://economy.caixin.com/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cas,govcms,/tz/,/tz/,stale,stale,64,64,2 low-frequency,live newest 2026-10-12 = held
+cas,govcms,/zcjd/,/zcjd/,stale,stale,15,15,2 low-frequency,live newest 2026-08-20 = held
+cass,govcms,/xueshuchengguo/,/xueshuchengguo/,stale,stale,42,42,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cass,govcms,/keyandongtai/,/keyandongtai/,stale,stale,41,41,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cass,govcms,/gjgdzk/,/gjgdzk/,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cass,govcms,/chuangxingongcheng/,/chuangxingongcheng/,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cass,govcms,/tongzhigonggao/,/tongzhigonggao/,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cass,govcms,/zwgk/,/zwgk/,stale,stale,9,9,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cast,govcms,/xw/index.html,/xw/index.html,stale,stale,65,65,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cast,govcms,/zk/index.html,/zk/index.html,stale,stale,37,37,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cast,govcms,/xs/index.html,/xs/index.html,stale,stale,30,30,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cast,govcms,/kp/index.html,/kp/index.html,stale,stale,4,4,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cast,govcms,/dj/index.html,/dj/index.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cctv,finmedia,法治,https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/law_{p}.jsonp,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cctv,finmedia,科技,https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/tech_{p}.jsonp,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cctv,finmedia,经济,https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/economy_zixun_{p}.jsonp,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cctv,finmedia,国内 (title-filtered),https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/china_{p}.jsonp,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+changdu,govcms,/,/,stale,stale,40,40,4 blocked,URLError: <urlopen error timed out>
+changzhi,govcms,/xxgkml/czsrmzf/zbwj_3466/,/xxgkml/czsrmzf/zbwj_3466/,stale,stale,17,17,4 blocked,HTTP 403
+changzhi,govcms,/xxgkml/czsrmzf/zcjd/,/xxgkml/czsrmzf/zcjd/,stale,stale,15,15,4 blocked,HTTP 403
+changzhou,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+chaoyang,govcms,/cyszf/zwgk/index.html,/cyszf/zwgk/index.html,stale,stale,6,6,1 matching miss,"listed rows held, attributed elsewhere"
+chengdu,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 412
+chinalawtranslate,chinalawtranslate,internet,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,spc,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,admin,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,criminal,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,legislative-drafts,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,npc,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,spp2,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,civil,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,policydoc,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,mps,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,scs,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,gwy,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,party,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,environment,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,moj,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,ip,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,laboremploy,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,moh,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,supervision,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,religion,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,disability,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinalawtranslate,chinalawtranslate,lawnews,,no docs matched,not attributable,0,0,1 not attributable,"crawler stores no category label, URLs carry none; site not scheduled"
+chinanews,finmedia,https://www.chinanews.com.cn/finance/,https://www.chinanews.com.cn/finance/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+chinanews,finmedia,https://www.chinanews.com.cn/scroll-news/news{p}.html,https://www.chinanews.com.cn/scroll-news/news{p}.html,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+chinapeace,govcms,/chinapeace/c100008/index.shtml,/chinapeace/c100008/index.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+chinapeace,govcms,/chinapeace/c100013/index.shtml,/chinapeace/c100013/index.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+chinapeace,govcms,/chinapeace/c100014/index.shtml,/chinapeace/c100014/index.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+chinatax,chinatax,/zcfgk/c100006/listflfg.html,/zcfgk/c100006/listflfg.html,no docs matched,no docs matched,0,0,? inconclusive,page newest 2026-11-27
+chinatax,chinatax,/zcfgk/c102416/listflfg.html,/zcfgk/c102416/listflfg.html,stale,stale,1532,1532,? inconclusive,page newest 2026-11-23
+chinatax,chinatax,/zcfgk/c102424/listflfg.html,/zcfgk/c102424/listflfg.html,stale,stale,814,814,? inconclusive,page newest 2026-10-30
+chinatax,chinatax,/zcfgk/c100013/listflfg.html,/zcfgk/c100013/listflfg.html,stale,stale,490,490,? inconclusive,page newest 2026-11-03
+chinatax,chinatax,/zcfgk/c100009/listflfg_fg.html,/zcfgk/c100009/listflfg_fg.html,stale,stale,75,75,? inconclusive,page newest 2026-11-27
+chinatax,chinatax,/zcfgk/c100010/listflfg_fg.html,/zcfgk/c100010/listflfg_fg.html,stale,stale,65,65,? inconclusive,page newest 2026-07-01
+chinatax,chinatax,/zcfgk/c102440/listflfg.html,/zcfgk/c102440/listflfg.html,stale,stale,35,35,? inconclusive,page newest 2026-06-02
+cma,govcms,/zfxxgk/gknr/wjgk/gfxwj/,/zfxxgk/gknr/wjgk/gfxwj/,stale,stale,20,20,2 low-frequency,live newest 2026-01-12 = held
+cnao,govcms,/n6/n36/index.html,/n6/n36/index.html,stale,stale,22,22,4 blocked,HTTP 502
+cnao,govcms,/n5/n25/index.html,/n5/n25/index.html,stale,stale,5,5,4 blocked,HTTP 502
+cnipa,govcms,/col/col74/,/col/col74/,stale,stale,60,60,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cnipa,govcms,/col/col75/,/col/col75/,stale,stale,60,60,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cnipa,govcms,/col/col66/,/col/col66/,stale,stale,45,45,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+cnr,finmedia,https://finance.cnr.cn/ycbd/,https://finance.cnr.cn/ycbd/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cnr,finmedia,https://news.cnr.cn/dj/,https://news.cnr.cn/dj/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cnr,finmedia,https://finance.cnr.cn/,https://finance.cnr.cn/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cnr,finmedia,https://tech.cnr.cn/,https://tech.cnr.cn/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cnr,finmedia,https://finance.cnr.cn/ycbd/index_{p}.html,https://finance.cnr.cn/ycbd/index_{p}.html,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cnr,finmedia,https://news.cnr.cn/dj/index_{p}.html,https://news.cnr.cn/dj/index_{p}.html,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cppcc,govcms,/zxgk/,/zxgk/,stale,stale,101,101,1 matching miss,"listed rows held, attributed elsewhere"
+cppcc,govcms,/zxgz/scdy/bgzs/,/zxgz/scdy/bgzs/,stale,fresh,16,47,1 matching miss,fixed: label+shared
+cq,chongqing,市政府办公厅行政规范性文件,xzgfxwj/szfbgt,stale,stale,350,350,4 blocked,www.cq.gov.cn times out from the droplet since ~2026-09
+cq,chongqing,市政府行政规范性文件,xzgfxwj/szf,stale,stale,203,203,4 blocked,www.cq.gov.cn times out from the droplet since ~2026-09
+cq,chongqing,政府规章（渝府令）,zfgz/zfgz,stale,stale,155,155,4 blocked,www.cq.gov.cn times out from the droplet since ~2026-09
+cq_cgj,govcms,/zwgk_173/zfxxgkml/zcfg/xzgfxwj_396426/xzgfxwj/,/zwgk_173/zfxxgkml/zcfg/xzgfxwj_396426/xzgfxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_cgj,govcms,/zwxx_173/gsgg/tzgg/,/zwxx_173/gsgg/tzgg/,stale,stale,23,23,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_cgj,govcms,/zwgk_173/zcjd/wzjd/,/zwgk_173/zcjd/wzjd/,stale,stale,22,22,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_czj,govcms,/zwgk_268/zfxxgkml/zcwj/qtwj/,/zwgk_268/zfxxgkml/zcwj/qtwj/,stale,stale,34,34,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_czj,govcms,/zwgk_268/zfxxgkml/zcjd/bmjd/,/zwgk_268/zfxxgkml/zcjd/bmjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_czj,govcms,/zwgk_268/zfxxgkml/zcjd/zctj/,/zwgk_268/zfxxgkml/zcjd/zctj/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_dsjj,govcms,/zwgk_533/zcwj/zcqtwj/,/zwgk_533/zcwj/zcqtwj/,stale,stale,20,20,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_dsjj,govcms,/zwgk_533/zcjd/,/zwgk_533/zcjd/,no docs matched,no docs matched,0,0,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_dsjj,govcms,/zwgk_533/zcjd/ytdd/,/zwgk_533/zcjd/ytdd/,stale,stale,4,4,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_fzggw,govcms,/zwgk/zfxxgkml/zcjd/,/zwgk/zfxxgkml/zcjd/,stale,stale,25,25,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_fzggw,govcms,/zwgk/zfxxgkml/zcwj/xzgfxwj/sfzggwxzgfxwj/,/zwgk/zfxxgkml/zcwj/xzgfxwj/sfzggwxzgfxwj/,stale,stale,12,12,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_fzggw,govcms,/zwgk/zfxxgkml/zcwj/xzgfxwj/snyjxzgfxwj/,/zwgk/zfxxgkml/zcwj/xzgfxwj/snyjxzgfxwj/,stale,stale,7,7,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gaj,govcms,/zwgk/zcwj/qtgw/,/zwgk/zcwj/qtgw/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gaj,govcms,/zwgk/zcjd/ytdd/,/zwgk/zcjd/ytdd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gaj,govcms,/zwgk/zfgk/gsgg/,/zwgk/zfgk/gsgg/,stale,stale,30,30,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gbdsj,govcms,/zwgk/zfxxgkml/zcwj/qtwj/,/zwgk/zfxxgkml/zcwj/qtwj/,stale,stale,5,5,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gbdsj,govcms,/zwgk/zfxxgkml/zcjd/wzjd/,/zwgk/zfxxgkml/zcjd/wzjd/,stale,stale,4,4,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gbdsj,govcms,/zwgk/zfxxgkml/zcjd/ytdd/,/zwgk/zfxxgkml/zcjd/ytdd/,stale,stale,4,4,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gxhzs,govcms,/zwgk_524/zfxxgkml/zcwj/zcjd/,/zwgk_524/zfxxgkml/zcwj/zcjd/,stale,stale,3,3,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gxhzs,govcms,/zwgk_524/zfxxgkml/zcwj/,/zwgk_524/zfxxgkml/zcwj/,stale,stale,4,4,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gxhzs,govcms,/sy/jdtp/,/sy/jdtp/,stale,stale,18,18,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gxq,govcms,/ztzl/zyzz/,/ztzl/zyzz/,stale,stale,34,34,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gxq,govcms,/zwxx_202/gxdt/bmjz/jzdt/,/zwxx_202/gxdt/bmjz/jzdt/,stale,stale,49,49,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gxq,govcms,/ggtz/,/ggtz/,stale,stale,51,51,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gzw,govcms,/zwgk_191/fdzdgknr/zcwj/zcwj/,/zwgk_191/fdzdgknr/zcwj/zcwj/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gzw,govcms,/zwgk_191/fdzdgknr/zcjdhy/zcjd/,/zwgk_191/fdzdgknr/zcjdhy/zcjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_gzw,govcms,/tzgg_191/,/tzgg_191/,stale,stale,19,19,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jgswj,govcms,/zwgk_244/zcwj/,/zwgk_244/zcwj/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jgswj,govcms,/zwgk_244/zcjd/,/zwgk_244/zcjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jgswj,govcms,/zwgk_244/tzgg/,/zwgk_244/tzgg/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jjxxw,govcms,/zwgk_213/zcwj/qtwj/,/zwgk_213/zcwj/qtwj/,stale,stale,41,41,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jjxxw,govcms,/zwgk_213/zcjd/tpjd/,/zwgk_213/zcjd/tpjd/,stale,stale,22,22,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jjxxw,govcms,/zwgk_213/zcjd/zcwd/zcwdbt/,/zwgk_213/zcjd/zcwd/zcwdbt/,no docs matched,no docs matched,0,0,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jkq,govcms,/zwgk/zcwj/,/zwgk/zcwj/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jkq,govcms,/zwgk/zcjd/,/zwgk/zcjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jkq,govcms,/zwxx/gsgg/,/zwxx/gsgg/,stale,stale,20,20,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jrjgj,govcms,/zwgk_208/zfxxgkml1/zcwj/gfxwj/,/zwgk_208/zfxxgkml1/zcwj/gfxwj/,stale,stale,10,10,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jrjgj,govcms,/zwgk_208/zcjd/wz/,/zwgk_208/zcjd/wz/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jrjgj,govcms,/zwgk_208/fdzdgknr/zcwj/jrzc/,/zwgk_208/fdzdgknr/zcwj/jrzc/,stale,stale,3,3,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jtysw,govcms,/zwgk_240/zfxxgkml/gggs/tzgg/,/zwgk_240/zfxxgkml/gggs/tzgg/,stale,stale,36,36,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jtysw,govcms,/zwgk_240/zfxxgkml/zcwj/xzgfxwj/,/zwgk_240/zfxxgkml/zcwj/xzgfxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jtysw,govcms,/zwgk_240/zfxxgkml/zcwj/qtwj/,/zwgk_240/zfxxgkml/zcwj/qtwj/,stale,stale,21,21,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jw,govcms,/zwgk/zfxxgkml/zcjd/zcwjk/,/zwgk/zfxxgkml/zcjd/zcwjk/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jw,govcms,/zwgk/zfxxgkml/zcwj/gfxwj/,/zwgk/zfxxgkml/zcwj/gfxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_jw,govcms,/zwgk/zfxxgkml/zcjd/wzjd/,/zwgk/zfxxgkml/zcjd/wzjd/,stale,stale,22,22,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_lyj,govcms,/zwgk_237/zfxxgjml/zcwj/xzgfxwj/,/zwgk_237/zfxxgjml/zcwj/xzgfxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_lyj,govcms,/zwgk_237/zfxxgjml/zcwj/qtwj/,/zwgk_237/zfxxgjml/zcwj/qtwj/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_lyj,govcms,/zwxx_237/tzgg/,/zwxx_237/tzgg/,stale,stale,19,19,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_mzj,govcms,/zwgk_218/zfxxgkml/tzgg/,/zwgk_218/zfxxgkml/tzgg/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_mzj,govcms,/zwgk_218/zfxxgkml/zcwj_166256/xzgfxwj1/,/zwgk_218/zfxxgkml/zcwj_166256/xzgfxwj1/,stale,stale,14,14,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_mzj,govcms,/zwgk_218/zfxxgkml/zcjd/spjd/,/zwgk_218/zfxxgkml/zcjd/spjd/,stale,stale,13,13,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_mzzjw,govcms,/zwgk_188/zcjd/,/zwgk_188/zcjd/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_mzzjw,govcms,/zfxxgkml/zcwj/gfxwj/,/zfxxgkml/zcwj/gfxwj/,stale,stale,6,6,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_mzzjw,govcms,/zwgk_188/zfxxgkml/zcwj/gjbwgz/,/zwgk_188/zfxxgkml/zcwj/gjbwgz/,stale,stale,4,4,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_nyncw,govcms,/xxgk_161/zfxxgkml/zcwj/xzgfxwj/,/xxgk_161/zfxxgkml/zcwj/xzgfxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_nyncw,govcms,/xxgk_161/zfxxgkml/zcwj/qtgw/,/xxgk_161/zfxxgkml/zcwj/qtgw/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_nyncw,govcms,/zwxx_161/tzgg/,/zwxx_161/tzgg/,stale,stale,29,29,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_rlsbj,govcms,/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/,/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/,stale,stale,12,12,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_rlsbj,govcms,/zwgk_182/zcjd/shbz/,/zwgk_182/zcjd/shbz/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_rlsbj,govcms,/zwgk_182/zcjd/jycy/,/zwgk_182/zcjd/jycy/,stale,stale,6,6,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_rmfkb,govcms,/zwgk_246/zcjd/,/zwgk_246/zcjd/,no docs matched,no docs matched,0,0,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_rmfkb,govcms,/zwgk_246/fdzdgknr/lzyj/qtwj_40921/,/zwgk_246/fdzdgknr/lzyj/qtwj_40921/,stale,stale,13,13,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_rmfkb,govcms,/sy_246/gsgg/,/sy_246/gsgg/,stale,stale,18,18,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_scjgj,govcms,/zfxxgk_225/gsgg/qtgg/,/zfxxgk_225/gsgg/qtgg/,stale,stale,24,24,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_scjgj,govcms,/zfxxgk_225/zcjd/wzjd/,/zfxxgk_225/zcjd/wzjd/,stale,stale,18,18,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_scjgj,govcms,/zfxxgk_225/zcwj/xzgfxwj/,/zfxxgk_225/zcwj/xzgfxwj/,stale,stale,12,12,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sfj,govcms,/zwgk_243/gsgg/,/zwgk_243/gsgg/,stale,stale,24,24,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sfj,govcms,/zwgk_243/zfxxgkml1/zcjd/zcjdsp/,/zwgk_243/zfxxgkml1/zcjd/zcjdsp/,stale,stale,6,6,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sfj,govcms,/zwgk_243/zfxxgkml1/zcjd/zcjdtp/,/zwgk_243/zfxxgkml1/zcjd/zcjdtp/,stale,stale,10,10,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sjj,govcms,/zwgk/gkmu/zc/xz/bbm/,/zwgk/gkmu/zc/xz/bbm/,stale,stale,3,3,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sjj,govcms,/zwgk/gkmu/zc/gjbwgz/,/zwgk/gkmu/zc/gjbwgz/,stale,stale,5,5,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sjj,govcms,/zwgk/gkmu/zc/qt/,/zwgk/gkmu/zc/qt/,stale,stale,1,1,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_slj,govcms,/zwgk_250/zfxxgkml/tzgg/,/zwgk_250/zfxxgkml/tzgg/,stale,stale,22,22,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_slj,govcms,/zwgk_250/zfxxgkml/zcfg/qtxx/,/zwgk_250/zfxxgkml/zcfg/qtxx/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_slj,govcms,/zwgk_250/zfxxgkml/zcfg/gfxwj1/,/zwgk_250/zfxxgkml/zcfg/gfxwj1/,stale,stale,10,10,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sthjj,govcms,/zwgk_249/zfxxgkml/zcwj/qtwj/,/zwgk_249/zfxxgkml/zcwj/qtwj/,stale,stale,30,30,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sthjj,govcms,/zwgk_249/zfxxgkml/zcjd/wzjd/,/zwgk_249/zfxxgkml/zcjd/wzjd/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sthjj,govcms,/zwgk_249/zfxxgkml/zcjd/ytdd/,/zwgk_249/zfxxgkml/zcjd/ytdd/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sww,govcms,/zwgk_247/zfxxgkml/qtfdxx/tzgg/,/zwgk_247/zfxxgkml/qtfdxx/tzgg/,stale,stale,106,106,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sww,govcms,/zwgk_247/zfxxgkmlrk/zcwj/xzffxwj/,/zwgk_247/zfxxgkmlrk/zcwj/xzffxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_sww,govcms,/zwgk_247/zfxxgkmlrk/zcwj/qtwj/,/zwgk_247/zfxxgkmlrk/zcwj/qtwj/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tjj,govcms,/zwgk_233/fdzdgknr/tjxx/sjzl_55471/jdsj_55474/,/zwgk_233/fdzdgknr/tjxx/sjzl_55471/jdsj_55474/,stale,stale,17,17,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tjj,govcms,/zwxx_233/tzgg/,/zwxx_233/tzgg/,stale,stale,28,28,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tjj,govcms,/zwgk_233/fdzdgknr/tjxx/sjjd_55469/,/zwgk_233/fdzdgknr/tjxx/sjjd_55469/,stale,stale,31,31,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tyj,govcms,/zwxx_253/tzgg/,/zwxx_253/tzgg/,stale,stale,40,40,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tyj,govcms,/zwxx_253/bmdt/,/zwxx_253/bmdt/,stale,stale,75,75,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tyj,govcms,/zwxx_253/mtzs/,/zwxx_253/mtzs/,stale,stale,25,25,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tyjrswj,govcms,/zwgk_529/zfxxgkml/zcwj/gfxwj/tyjsswjzcwj/,/zwgk_529/zfxxgkml/zcwj/gfxwj/tyjsswjzcwj/,stale,stale,10,10,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tyjrswj,govcms,/zwgk_529/zcjd/tyjsswjzcjdwj/,/zwgk_529/zcjd/tyjsswjzcjdwj/,stale,stale,17,17,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_tyjrswj,govcms,/zwgk_529/zfxxgkml/zcwj/qtwj/,/zwgk_529/zfxxgkml/zcwj/qtwj/,stale,stale,20,20,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_whlyw,govcms,/zwgk_221/zcjd/wzjd/,/zwgk_221/zcjd/wzjd/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_whlyw,govcms,/zwgk_221/zcjd/ytdd/,/zwgk_221/zcjd/ytdd/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_whlyw,govcms,/zwgk_221/zcjd/yspjd/,/zwgk_221/zcjd/yspjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_ws,govcms,/zwgk_165/gsgg/,/zwgk_165/gsgg/,stale,stale,53,53,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_ws,govcms,/tzgg/,/tzgg/,stale,stale,17,17,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_ws,govcms,/zwgk_165/hygq/,/zwgk_165/hygq/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_wsjkw,govcms,/zwgk_242/zfxxgkml/zcwj/xzgfxwj2/,/zwgk_242/zfxxgkml/zcwj/xzgfxwj2/,stale,stale,10,10,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_wsjkw,govcms,/zwgk_242/zcjd/wzjd/,/zwgk_242/zcjd/wzjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_wsjkw,govcms,/zwgk_242/fdzdgknr/tzgg/gzgs/,/zwgk_242/fdzdgknr/tzgg/gzgs/,stale,stale,26,26,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_xfb,govcms,/zwgk_219/zcjd/wzjd/,/zwgk_219/zcjd/wzjd/,stale,stale,14,14,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_xfb,govcms,/zwgk_219/zcjd/ytdd/,/zwgk_219/zcjd/ytdd/,stale,stale,9,9,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_xfb,govcms,/zwgk_219/zcjd/spjd/,/zwgk_219/zcjd/spjd/,stale,stale,4,4,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_yjj,govcms,/zwgk_230/tzgg/,/zwgk_230/tzgg/,stale,stale,30,30,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_yjj,govcms,/zwgk_230/zfxxgkml/zcwj/xzgfxwj/,/zwgk_230/zfxxgkml/zcwj/xzgfxwj/,stale,stale,10,10,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_yjj,govcms,/zwgk_230/zcjd/wzjd/,/zwgk_230/zcjd/wzjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_ylbzj,govcms,/zwgk_535/zfxxgkml/zcwj_291934/gfxwj/,/zwgk_535/zfxxgkml/zcwj_291934/gfxwj/,stale,stale,14,14,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_ylbzj,govcms,/zwgk_535/zfxxgkml/zcwj_291934/qtwj222/,/zwgk_535/zfxxgkml/zcwj_291934/qtwj222/,stale,stale,21,21,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_ylbzj,govcms,/zwgk_535/zfxxgkml/zcwj_291934/fzsxwj/,/zwgk_535/zfxxgkml/zcwj_291934/fzsxwj/,stale,stale,16,16,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfcxjw,govcms,/zwgk_166/zfxxgkmls/zcwj/qtwj/,/zwgk_166/zfxxgkmls/zcwj/qtwj/,stale,stale,26,26,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfcxjw,govcms,/zwgk_166/zfxxgkmls/zcjd/ytdd/,/zwgk_166/zfxxgkmls/zcjd/ytdd/,stale,stale,10,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfcxjw,govcms,/zwgk_166/zfxxgkmls/zcjd/wzjd/,/zwgk_166/zfxxgkmls/zcjd/wzjd/,stale,stale,11,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfkawlb,govcms,/zwgk/zcwj/qtwj_345067/,/zwgk/zcwj/qtwj_345067/,stale,stale,20,20,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfkawlb,govcms,/zwgk/zcjd/tpjd/,/zwgk/zcjd/tpjd/,stale,stale,15,15,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfkawlb,govcms,/zwgk/fdzdgknr/zcwj/gjbwgz/,/zwgk/fdzdgknr/zcwj/gjbwgz/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfwb,govcms,/zwgk_162/fdzdgknr/zcwj2/fzsxwj/,/zwgk_162/fdzdgknr/zcwj2/fzsxwj/,stale,stale,2,2,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfwb,govcms,/zwgk_162/fdzdgknr/rs/,/zwgk_162/fdzdgknr/rs/,stale,stale,19,19,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zfwb,govcms,/zwgk_162/fdzdgknr/zcwj2/xzxgfwj/,/zwgk_162/fdzdgknr/zcwj2/xzxgfwj/,stale,stale,3,3,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zscqj,govcms,/zwgk_232/zcwj/gfxwj/,/zwgk_232/zcwj/gfxwj/,stale,stale,11,11,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zscqj,govcms,/zwgk_232/zcjd/wzjd/,/zwgk_232/zcjd/wzjd/,stale,stale,22,22,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cq_zscqj,govcms,/zwgk_232/zcjd/tpjd/,/zwgk_232/zcjd/tpjd/,stale,stale,9,9,4 blocked,every *.cq.gov.cn host times out from the droplet since ~2026-09
+cqd_jiulongpo,govcms,/zwgk_251/zfxxgkml_1/gggs/,/zwgk_251/zfxxgkml_1/gggs/,stale,stale,17,17,4 blocked,"Chongqing district hosts, same *.cq.gov.cn timeout"
+cqd_jiulongpo,govcms,/zwgk_251/zfxxgkml_1/hygq/,/zwgk_251/zfxxgkml_1/hygq/,stale,stale,20,20,4 blocked,"Chongqing district hosts, same *.cq.gov.cn timeout"
+cqd_jiulongpo,govcms,/zwgk_251/zcwj/gfxwj/,/zwgk_251/zcwj/gfxwj/,stale,stale,10,10,4 blocked,"Chongqing district hosts, same *.cq.gov.cn timeout"
+cqd_yuzhong,govcms,/zwgk_229/zcwj/qtwj/,/zwgk_229/zcwj/qtwj/,stale,stale,71,71,4 blocked,"Chongqing district hosts, same *.cq.gov.cn timeout"
+cqd_yuzhong,govcms,/zwgk_229/zcjd/mtsj/,/zwgk_229/zcjd/mtsj/,stale,stale,10,26,4 blocked,"Chongqing district hosts, same *.cq.gov.cn timeout"
+cqn,finmedia,https://www.cqn.com.cn/zj/node_20164.htm,https://www.cqn.com.cn/zj/node_20164.htm,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cqn,finmedia,https://www.cqn.com.cn/zj/node_20166.htm,https://www.cqn.com.cn/zj/node_20166.htm,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cqn,finmedia,https://www.cqn.com.cn/zj/node_25742.htm,https://www.cqn.com.cn/zj/node_25742.htm,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+cqn,finmedia,https://www.cqn.com.cn/zj/node_25784.htm,https://www.cqn.com.cn/zj/node_25784.htm,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+csrc,csrc,http://www.csrc.gov.cn/csrc/xxgk/zcfgk/index.shtml,http://www.csrc.gov.cn/csrc/xxgk/zcfgk/index.shtml,no docs matched,not attributable,0,0,1 not attributable,crawler stores no section label
+cssn,theory,gjgc/gjgc_gcld,gjgc/gjgc_gcld,stale,stale,460,460,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,gjgc/hqxx,gjgc/hqxx,stale,stale,474,474,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/lltt_gjsj,zzx/lltt_gjsj,stale,stale,90,90,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/lltt_zzll,zzx/lltt_zzll,stale,stale,12,12,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/zgzz,zzx/zgzz,stale,stale,23,23,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/zzzd,zzx/zzzd,stale,stale,16,16,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/gjzl,zzx/gjzl,stale,stale,10,10,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/zzx_rdjj,zzx/zzx_rdjj,stale,stale,111,111,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,zzx/zzx_bjtj,zzx/zzx_bjtj,stale,stale,101,101,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,mkszy/mkszy_mkzyzgh,mkszy/mkszy_mkzyzgh,stale,stale,467,467,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,mkszy/mkszy_mkszyjbll,mkszy/mkszy_mkszyjbll,stale,stale,414,414,2 low-frequency,nightly lists ~20 newest per section; all held
+cssn,theory,mkszy/mkszy_zdtj,mkszy/mkszy_zdtj,stale,stale,3,3,2 low-frequency,nightly lists ~20 newest per section; all held
+dandong,govcms,/ddszf/gs/zcjd/glist.html,/ddszf/gs/zcjd/glist.html,stale,stale,14,14,? inconclusive,rows listed but undated
+dangyuan,govcms,/special/zcwj/,/special/zcwj/,stale,stale,57,57,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+dangyuan,govcms,/special/falv/,/special/falv/,stale,stale,9,9,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+dangyuan,govcms,/special/dnfg/,/special/dnfg/,stale,stale,15,15,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+dingxi,govcms,/col/col15863/,/col/col15863/,stale,stale,31,31,2 low-frequency,live newest 2026-08-14 = held
+dingxi,govcms,/col/col15887/,/col/col15887/,stale,stale,1,1,2 low-frequency,live newest 2024-06-19 = held
+dw,finmedia,中文 RSS (title-filtered),https://rss.dw.com/rdf/rss-chi-all,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+dxal,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+eeo,finmedia,http://www.eeo.com.cn/finance/,http://www.eeo.com.cn/finance/,no docs matched,no docs matched,0,0,3 crawler broken,list surface answers HTTP 404
+eeo,finmedia,http://www.eeo.com.cn/industry/,http://www.eeo.com.cn/industry/,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+elsewhere,elsewhere,/zh/articles,/zh/articles,no docs matched,no docs matched,0,0,? inconclusive,page newest 2026-11-27
+elsewhere,elsewhere,/zh/brands,/zh/brands,no docs matched,no docs matched,0,0,? inconclusive,page newest 
+epochtimes,finmedia,https://www.epochtimes.com/gb/ncid277_{p}.htm,https://www.epochtimes.com/gb/ncid277_{p}.htm,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+fj_bb,govcms,/tzgg/,/tzgg/,stale,stale,16,16,2 low-frequency,live newest 2026-04-24 = held
+fj_bb,govcms,/xxgk/,/xxgk/,stale,stale,8,8,2 low-frequency,live newest 2026-05-06 = held
+fj_czt,govcms,/zwgk/zfxxgk/fdzdgknr/gfxwj/jjqy/,/zwgk/zfxxgk/fdzdgknr/gfxwj/jjqy/,stale,stale,3,3,2 low-frequency,live newest 2026-07-20 = held
+fj_czt,govcms,/jggk/,/jggk/,stale,stale,48,48,2 low-frequency,live newest 2026-08-31 = held
+fj_gat,govcms,/zwgk/zcjd/,/zwgk/zcjd/,stale,stale,73,73,2 low-frequency,live newest 2026-06-22 = held
+fj_gat,govcms,/zwgk/jggk/jgcs/,/zwgk/jggk/jgcs/,stale,stale,26,26,2 low-frequency,live newest 2025-12-22 = held
+fj_gat,govcms,/zwgk/rsxx/,/zwgk/rsxx/,stale,stale,17,17,2 low-frequency,live newest 2026-10-10 = held
+fj_gdb,govcms,/xxgk/xzxk/,/xxgk/xzxk/,stale,stale,75,75,2 low-frequency,live newest 2021-06-30 = held
+fj_gdb,govcms,/gkxx/,/gkxx/,stale,stale,17,17,2 low-frequency,live newest 2024-07-29 = held
+fj_gzw,govcms,/zcjd/,/zcjd/,stale,stale,43,43,2 low-frequency,live newest 2026-09-30 = held
+fj_jgswglj,govcms,/xwzx/ggjxw/,/xwzx/ggjxw/,no docs matched,stale,0,6,1 matching miss,fixed: shared
+fj_jgswglj,govcms,/zwxx/tpxw/ttxw/,/zwxx/tpxw/ttxw/,stale,fresh,73,112,1 matching miss,fixed: label+shared
+fj_jgswglj,govcms,/jggk/,/jggk/,stale,stale,2,2,2 low-frequency,live newest 2019-09-17 = held
+fj_jtyst,govcms,/zwgk/zfxxgkzl/zfxxgkml/jtjsgl/,/zwgk/zfxxgkzl/zfxxgkml/jtjsgl/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+fj_jyt,govcms,/xxgk/zcjd/bmzcwjjd/,/xxgk/zcjd/bmzcwjjd/,stale,stale,77,77,2 low-frequency,live newest 2026-09-21 = held
+fj_jyt,govcms,/xxgk/zcjd/qtzcwjjd/,/xxgk/zcjd/qtzcwjjd/,stale,stale,76,76,2 low-frequency,live newest 2026-08-06 = held
+fj_jyt,govcms,/xxgk/zfxxgkzl/zfxxgkml/zcwj/,/xxgk/zfxxgkzl/zfxxgkml/zcwj/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+fj_lyj,govcms,/zwgk/zcfg/flfg/,/zwgk/zcfg/flfg/,stale,stale,42,42,2 low-frequency,live newest 2026-07-01 = held
+fj_lyj,govcms,/gkxx/,/gkxx/,stale,stale,3,3,2 low-frequency,live newest 2021-10-27 = held
+fj_mzt,govcms,/gk/zcjd/ylfwzcjd/,/gk/zcjd/ylfwzcjd/,stale,stale,48,48,2 low-frequency,live newest 2026-08-05 = held
+fj_mzt,govcms,/gk/zcjd/mzzcwjjd/,/gk/zcjd/mzzcwjjd/,stale,stale,107,107,1 matching miss,"listed rows held, attributed elsewhere"
+fj_mzzjt,govcms,/xxgk/zcfg/flfg/,/xxgk/zcfg/flfg/,stale,stale,75,75,2 low-frequency,live newest 2026-03-13 = held
+fj_mzzjt,govcms,/xxgk/zcjd/bmzcwjjd/,/xxgk/zcjd/bmzcwjjd/,stale,stale,46,46,2 low-frequency,live newest 2026-03-23 = held
+fj_nynct,govcms,/xxgk/zcfg/flfg/,/xxgk/zcfg/flfg/,stale,stale,48,48,2 low-frequency,live newest 2026-07-13 = held
+fj_nynct,govcms,/xxgk/qzqd/,/xxgk/qzqd/,stale,stale,38,38,2 low-frequency,live newest 2026-03-31 = held
+fj_qb,govcms,/xxgk/qwdt/sjdt/,/xxgk/qwdt/sjdt/,stale,stale,22,22,5 dead on source,HTTP 404
+fj_qb,govcms,/xxgk/qwdt/jcdt/,/xxgk/qwdt/jcdt/,stale,stale,25,25,5 dead on source,HTTP 404
+fj_scjgj,govcms,/zfxxgkzl/xxgkml/zcfg/gfxwj/,/zfxxgkzl/xxgkml/zcfg/gfxwj/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+fj_scjgj,govcms,/zw/zcfg/flfggz/,/zw/zcfg/flfggz/,stale,stale,90,90,2 low-frequency,live newest 2026-05-06 = held
+fj_sft,govcms,/zwgk/zcjd/zcjd/,/zwgk/zcjd/zcjd/,stale,stale,75,75,2 low-frequency,live newest 2026-02-06 = held
+fj_sjt,govcms,/zwgk/gsgg/tzgg/,/zwgk/gsgg/tzgg/,stale,stale,101,101,2 low-frequency,live newest 2026-06-26 = held
+fj_sjt,govcms,/sjgk/,/sjgk/,stale,stale,30,30,2 low-frequency,live newest 2020-03-17 = held
+fj_slt,govcms,/xxgk/zcjd/zcjd/qtzcjd/,/xxgk/zcjd/zcjd/qtzcjd/,stale,stale,56,56,2 low-frequency,live newest 2026-04-30 = held
+fj_sthjt,govcms,/gkxx/,/gkxx/,stale,stale,39,39,2 low-frequency,live newest 2025-03-11 = held
+fj_swt,govcms,/xxgk/flfg/nmlt/,/xxgk/flfg/nmlt/,stale,stale,53,53,2 low-frequency,live newest 2026-09-17 = held
+fj_swt,govcms,/xxgk/flfg/qtx/,/xxgk/flfg/qtx/,stale,stale,50,51,2 low-frequency,live newest 2026-08-14 = held
+fj_tjj,govcms,/xxgk/fgwj/tjzfyj/gfxwj/,/xxgk/fgwj/tjzfyj/gfxwj/,stale,stale,34,34,2 low-frequency,live newest 2026-03-19 = held
+fj_tjj,govcms,/xxgk/ztgg/,/xxgk/ztgg/,stale,stale,78,79,2 low-frequency,live newest 2026-10-12 = held
+fj_tyj,govcms,/zwgk/zcfg/pfyd/,/zwgk/zcfg/pfyd/,stale,stale,15,15,2 low-frequency,live newest 2026-03-19 = held
+fj_tyj,govcms,/zwgk/zcjd/bmzcwjjd/,/zwgk/zcjd/bmzcwjjd/,stale,stale,22,22,2 low-frequency,live newest 2026-06-05 = held
+fj_tyj,govcms,/gkxx/,/gkxx/,stale,stale,5,5,1 matching miss,"listed rows held, attributed elsewhere"
+fj_tyjrswt,govcms,/zwgk/tzgg/,/zwgk/tzgg/,stale,stale,294,294,2 low-frequency,live newest 2026-09-04 = held
+fj_tyjrswt,govcms,/zwgk/zcfg/,/zwgk/zcfg/,stale,stale,90,90,2 low-frequency,live newest 2026-07-30 = held
+fj_tyjrswt,govcms,/jdhy/zcjd/wzj/,/jdhy/zcjd/wzj/,stale,stale,114,114,2 low-frequency,live newest 2026-08-13 = held
+fj_wb,govcms,/zwgk/gsgg/tgl/,/zwgk/gsgg/tgl/,stale,stale,39,39,2 low-frequency,live newest 2026-06-22 = held
+fj_wb,govcms,/zwgk/rsxx/zkzp/,/zwgk/rsxx/zkzp/,stale,stale,50,50,2 low-frequency,live newest 2026-07-17 = held
+fj_wb,govcms,/jggk/,/jggk/,stale,stale,1,1,2 low-frequency,live newest 2023-08-10 = held
+fj_wlt,govcms,/zwgk/zcfg/gfxwj/,/zwgk/zcfg/gfxwj/,stale,stale,17,17,2 low-frequency,live newest 2026-07-28 = held
+fj_wlt,govcms,/jggk/,/jggk/,stale,stale,39,39,2 low-frequency,live newest 2022-11-25 = held
+fj_xfj,govcms,/zwgk/zcfg/,/zwgk/zcfg/,stale,stale,12,12,2 low-frequency,live newest 2025-05-06 = held
+fj_xfj,govcms,/zwgk/zcwj/gjxfjwj/,/zwgk/zcwj/gjxfjwj/,stale,stale,13,13,2 low-frequency,live newest 2024-08-07 = held
+fj_ybj,govcms,/zwgk/zcfg/,/zwgk/zcfg/,stale,stale,39,39,2 low-frequency,live newest 2026-08-31 = held
+fj_ybj,govcms,/jggk/,/jggk/,stale,stale,11,11,2 low-frequency,live newest 2024-04-17 = held
+fj_yjt,govcms,/zwgk/zcfg/flfggz/,/zwgk/zcfg/flfggz/,stale,stale,75,75,2 low-frequency,live newest 2026-05-11 = held
+fj_yjt,govcms,/zwgk/zcfg/zcwj_gb/,/zwgk/zcfg/zcwj_gb/,stale,stale,39,39,2 low-frequency,live newest 2026-08-03 = held
+fj_zjt,govcms,/xxgk/zfxxgkzl/xxgkml/dfxfgzfgzhgfxwj/qt_3796/,/xxgk/zfxxgkzl/xxgkml/dfxfgzfgzhgfxwj/qt_3796/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+fj_zrzyt,govcms,/jggk/,/jggk/,stale,stale,35,35,2 low-frequency,live newest 2025-09-12 = held
+fujian,govcms,/zwgk/flfg/szfgz/,/zwgk/flfg/szfgz/,stale,stale,18,18,2 low-frequency,live newest 2026-09-24 = held
+fuxin,govcms,/,/,stale,stale,22,22,? inconclusive,rows listed but undated
+fuyang,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error _ssl.c:983: The handshake operation
+ganzhou,govcms,/zwgk/tzgg/,/zwgk/tzgg/,stale,stale,1,1,1 matching miss,"listed rows held, attributed elsewhere"
+gmw,finmedia,https://legal.gmw.cn/node_9015.htm,https://legal.gmw.cn/node_9015.htm,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+gnzrmzf,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 403
+gov,gov,zhengcelibrary_gw,,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+gov,gov,zhengcelibrary_bm,,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+gov,gov,zhengcelibrary_zy,,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+guancha,guancha,politics,/politics/,stale,stale,2388,2388,5 dead on source,"lowercase channels retired ~2026-09-10, answer with the homepage; replaced by CamelCase channels"
+guancha,guancha,economy,/economy/,stale,stale,1334,1334,5 dead on source,"lowercase channels retired ~2026-09-10, answer with the homepage; replaced by CamelCase channels"
+guancha,guancha,internation,/internation/,stale,stale,4589,4589,5 dead on source,"lowercase channels retired ~2026-09-10, answer with the homepage; replaced by CamelCase channels"
+guizhou,govcms,/home/tzgg/,/home/tzgg/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+guizhou,govcms,/zwgk/zcfg/szfwj/szfl/,/zwgk/zcfg/szfwj/szfl/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+guizhou,govcms,/zwgk/rsxx/rsrm/,/zwgk/rsxx/rsrm/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+haikou,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,stub 2915B / 105 CJK
+hainan,govcms,/hainan/zfwj/szfzcwj.shtml,/hainan/zfwj/szfzcwj.shtml,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+hainan,govcms,/hainan/fdzdgknr/newxxgk_list.shtml,/hainan/fdzdgknr/newxxgk_list.shtml,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+hangzhou,hangzhou,政府规章,,stale,stale,15,15,? unprobed,section has no URL in config
+hangzhou,hangzhou,部门文件,,stale,stale,19,19,? unprobed,section has no URL in config
+hangzhou,hangzhou,人事任免,,stale,stale,15,15,? unprobed,section has no URL in config
+hebei,govcms,/columns/49f13cc2-db03-4d0c-b4fe-2f3f659d3b6e/index.html,/columns/49f13cc2-db03-4d0c-b4fe-2f3f659d3b6e/index.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+hebei,govcms,/columns/b4515201-74c2-4866-ba74-70199fee1a67/index.html,/columns/b4515201-74c2-4866-ba74-70199fee1a67/index.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+hebei,govcms,/columns/e4a82431-5daf-4e1f-b7ff-80a68ad951b2/index.html,/columns/e4a82431-5daf-4e1f-b7ff-80a68ad951b2/index.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+hebei,govcms,/columns/259e0b1d-e98f-4d3c-bd10-b7ef867295be/index.html,/columns/259e0b1d-e98f-4d3c-bd10-b7ef867295be/index.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+hegang,govcms,/hegang/szfgfxwj/zwgk_zc.shtml,/hegang/szfgfxwj/zwgk_zc.shtml,stale,stale,3,3,2 low-frequency,live newest 2023-06-01 = held
+hegang,govcms,/hegang/tzgg/list.shtml,/hegang/tzgg/list.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+hegang,govcms,/hegang/zcjd/zcjd_sec.shtml,/hegang/zcjd/zcjd_sec.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+heze,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error all TLS contexts failed for https:/
+hh,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+hlj,heilongjiang,规章,,stale,stale,81,81,? unprobed,section has no URL in config
+hlj,heilongjiang,黑政函,,stale,stale,131,131,? unprobed,section has no URL in config
+hn_gxt,govcms,/gxt/xxgk_71033/gsgg01/index.html,/gxt/xxgk_71033/gsgg01/index.html,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+hn_sthjt,govcms,/sthjt/xxgk/tzgg/gg/index.html,/sthjt/xxgk/tzgg/gg/index.html,no docs matched,no docs matched,0,0,5 dead on source,HTTP 404
+hn_swt,govcms,/swt/hnswt/85753/fdzdgknr/lzyj/gfxwj/xxgklbs.html,/swt/hnswt/85753/fdzdgknr/lzyj/gfxwj/xxgklbs.html,stale,stale,22,22,2 low-frequency,live newest 2026-01-14 = held
+huaian,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+huaihua,govcms,/huaihua/c100238/zfxxgkMultiList.shtml,/huaihua/c100238/zfxxgkMultiList.shtml,stale,stale,13,13,2 low-frequency,live newest 2026-07-22 = held
+huangshi,govcms,/xwdt/2020_gggs/,/xwdt/2020_gggs/,stale,stale,14,14,2 low-frequency,live newest 2026-10-10 = held
+hunan,govcms,/hnszf/xxgk/tzgg/swszf/,/hnszf/xxgk/tzgg/swszf/,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 142B (e.g. mwr: 302 -> /error.html)
+huxiu,finmedia,https://www.huxiu.com/channel/105.html,https://www.huxiu.com/channel/105.html,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+ifeng,ifeng,hlj,/hlj/,no docs matched,fresh,0,153,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,ah,/ah/,no docs matched,fresh,0,1872,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,jl,/jl/,no docs matched,undated,0,45,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,sd,/sd/,no docs matched,fresh,0,94,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,gd,/gd/,no docs matched,stale,0,38,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,js,/js/,no docs matched,stale,0,11,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,hn,/hn/,no docs matched,undated,0,1,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,hb,/hb/,no docs matched,stale,0,4,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+ifeng,ifeng,cq,/cq/,no docs matched,fresh,0,151,1 matching miss,regional channels are subdomains (hlj.ifeng.com); fixed by subdomain rule
+isc,govcms,/category/7330_1.html,/category/7330_1.html,stale,stale,26,26,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7328_1.html,/category/7328_1.html,stale,stale,20,20,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7329_1.html,/category/7329_1.html,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7349_1.html,/category/7349_1.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7356_1.html,/category/7356_1.html,stale,stale,5,5,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7358_1.html,/category/7358_1.html,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7429_1.html,/category/7429_1.html,stale,stale,10,10,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7464_1.html,/category/7464_1.html,stale,stale,4,4,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+isc,govcms,/category/7486_1.html,/category/7486_1.html,stale,stale,14,14,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+jdz,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,stub 1334B / 76 CJK
+jiemian,finmedia,https://www.jiemian.com/lists/85.html,https://www.jiemian.com/lists/85.html,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+jilin,govcms,/yaowen/,/yaowen/,no docs matched,fresh,0,841,1 matching miss,/szyw/zwlb/ listing aggregates /yaowen/; fixed by shared credit
+jinan,govcms,/col/col121799/,/col/col121799/,no docs matched,fresh,0,17,1 matching miss,fixed: shared
+jiyuan,govcms,/zwgk/zcwjk/,/zwgk/zcwjk/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+jiyuan,govcms,/zwgk/,/zwgk/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+jjckb,finmedia,http://www.jjckb.cn/finance/,http://www.jjckb.cn/finance/,no docs matched,no docs matched,0,0,3 crawler broken,list surface answers HTTP 404
+jjckb,finmedia,http://www.jjckb.cn/industry/,http://www.jjckb.cn/industry/,no docs matched,no docs matched,0,0,3 crawler broken,list surface answers HTTP 404
+jl_gxt,govcms,/xxgk/zcwj_200601/,/xxgk/zcwj_200601/,stale,stale,4,4,1 matching miss,"listed rows held, attributed elsewhere"
+jl_gxt,govcms,/xxgk/zcjd/,/xxgk/zcjd/,stale,stale,2,2,2 low-frequency,live newest 2024-06-14 = held
+jl_hrss,govcms,/flfg/dfxfggz2017/,/flfg/dfxfggz2017/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+jl_hrss,govcms,/fwzc/bszn/,/fwzc/bszn/,stale,stale,2,2,2 low-frequency,live newest 2026-07-16 = held
+jl_jldrc,govcms,/zcfg/jlzcjd/,/zcfg/jlzcjd/,stale,stale,10,14,1 matching miss,"listed rows held, attributed elsewhere"
+jl_jldrc,govcms,/xxgk/zcfb/,/xxgk/zcfb/,no docs matched,no docs matched,0,0,5 dead on source,HTTP 404
+jl_kjt,govcms,/xxgk/fgwj/,/xxgk/fgwj/,stale,stale,21,21,4 blocked,HTTP 502
+jl_kjt,govcms,/xwzx/tztg/,/xwzx/tztg/,stale,stale,49,49,5 dead on source,HTTP 404
+jl_kjt,govcms,/xxgk/zcjd/,/xxgk/zcjd/,stale,stale,9,9,5 dead on source,HTTP 404
+jl_swt,govcms,/zcfg/,/zcfg/,stale,stale,11,11,2 low-frequency,live newest 2026-07-13 = held
+jl_swt,govcms,/zcjd/,/zcjd/,stale,stale,15,15,2 low-frequency,live newest 2026-07-13 = held
+jl_swt,govcms,/cwgk/,/cwgk/,stale,stale,20,20,2 low-frequency,live newest 2026-08-31 = held
+jl_zrzy,govcms,/zwgk/fgwj/gfxwj/,/zwgk/fgwj/gfxwj/,stale,stale,6,6,2 low-frequency,live newest 2026-07-06 = held
+js,jiangsu,政策解读,,no docs matched,no docs matched,0,0,4 blocked,Jiasule anti-bot challenge page on these columns (zcjd 1.3 KB shell); 最新文件 still passes
+js,jiangsu,政府信息公开,,no docs matched,no docs matched,0,0,4 blocked,Jiasule anti-bot challenge page on these columns (zcjd 1.3 KB shell); 最新文件 still passes
+js,jiangsu,省政府公报,,no docs matched,no docs matched,0,0,4 blocked,Jiasule anti-bot challenge page on these columns (zcjd 1.3 KB shell); 最新文件 still passes
+js_czt,govcms,/col/col8511/index.html,/col/col8511/index.html,no docs matched,not attributable,0,0,1 not attributable,crawler stores no section label
+js_fzggw,govcms,/col/col314/index.html,/col/col314/index.html,stale,stale,47,47,2 low-frequency,live newest 2026-09-04 = held
+js_jtyst,govcms,/col/col77151/index.html,/col/col77151/index.html,stale,stale,75,75,2 low-frequency,live newest 2026-06-08 = held
+js_jtyst,govcms,/col/col41780/index.html,/col/col41780/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+js_jtyst,govcms,/col/col77126/index.html,/col/col77126/index.html,stale,stale,74,74,2 low-frequency,live newest 2026-02-13 = held
+js_nynct,govcms,/col/col11977/index.html,/col/col11977/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+js_nynct,govcms,/col/col51447/index.html,/col/col51447/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+js_scjgj,govcms,/col/col78964/index.html,/col/col78964/index.html,stale,stale,61,61,2 low-frequency,live newest 2026-10-09 = held
+js_scjgj,govcms,/col/col78963/index.html,/col/col78963/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+js_sthjt,govcms,/col/col83845/index.html,/col/col83845/index.html,no docs matched,no docs matched,0,0,4 blocked,stub 1479B / 28 CJK
+js_wjw,govcms,/col/col49491/index.html,/col/col49491/index.html,stale,stale,27,27,2 low-frequency,live newest 2026-09-30 = held
+js_ybj,govcms,/col/col73935/index.html,/col/col73935/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+jsrd,govcms,/zfjc/zfjcbg/,/zfjc/zfjcbg/,stale,stale,13,13,2 low-frequency,live newest 2024-10-24 = held
+jsrd,govcms,/llyjh/cgjc/,/llyjh/cgjc/,stale,stale,86,86,2 low-frequency,live newest 2026-08-17 = held
+jsrd,govcms,/jgzy/yjs/,/jgzy/yjs/,stale,stale,11,11,2 low-frequency,live newest 2026-04-27 = held
+lf,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 403
+liaocheng,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,stub 14832B / 44 CJK
+liaoning,govcms,/web/zwgkx/zfwj/index.shtml,/web/zwgkx/zfwj/index.shtml,stale,stale,22,22,2 low-frequency,live newest 2026-10-10 = held
+liaoning,govcms,/web/zwgkx/zfwj/szfwj/index.shtml,/web/zwgkx/zfwj/szfwj/index.shtml,no docs matched,stale,0,22,1 matching miss,fixed: shared
+linxia,govcms,/lxz/zwgk/fdzdgknr/lzyj/gfxwj/,/lxz/zwgk/fdzdgknr/lzyj/gfxwj/,stale,stale,74,74,4 blocked,URLError: <urlopen error timed out>
+linxia,govcms,/lxz/ywdt/tzgg/,/lxz/ywdt/tzgg/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error timed out>
+linyi,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+ln_czt,govcms,/czt/zfxxgk/zc/xzgfxwj/index.shtml,/czt/zfxxgk/zc/xzgfxwj/index.shtml,stale,stale,21,21,2 low-frequency,live newest 2026-09-18 = held
+ln_gxt,govcms,/gxt/yfxz/fgfgg/index.shtml,/gxt/yfxz/fgfgg/index.shtml,stale,stale,18,18,2 low-frequency,live newest 2025-07-01 = held
+ln_kjt,govcms,/kjt/kjgz/tzgg/index.shtml,/kjt/kjgz/tzgg/index.shtml,stale,stale,11,11,2 low-frequency,live newest 2026-09-16 = held
+longyan,govcms,/gk/flgk/gg/,/gk/flgk/gg/,stale,stale,15,15,4 blocked,RemoteDisconnected: Remote end closed connection without res
+lyg,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+mara,govcms,/gk/zcfg/,/gk/zcfg/,stale,stale,31,31,2 low-frequency,live newest 2026-09-30 = held
+mct,govcms,/whzx/ggtz/,/whzx/ggtz/,stale,stale,28,28,3 crawler broken,listing parses to 0 rows
+mee,mee,生态环境部文件,/zcwj/sthjbwj/,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+mee,mee,法律,/ywgz/fgbz/fl/,stale,stale,44,44,deferred,module owned by the parallel press-section agent
+mee,mee,行政法规,/ywgz/fgbz/xzfg/,stale,stale,36,38,deferred,module owned by the parallel press-section agent
+mee,mee,规章,/ywgz/fgbz/guizhang/,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+mee,mee,标准,/ywgz/fgbz/bz/,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+mem,govcms,/fw/flfgbz/fg/,/fw/flfgbz/fg/,stale,stale,2,2,2 low-frequency,live newest 2025-11-21 = held
+mem,govcms,/fw/flfgbz/,/fw/flfgbz/,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+moe,moe,科学技术与信息化司,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+moe,moe,政策法规司,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+moe,moe,规范性文件,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+moe,moe,部令,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+moe,moe,发展规划司,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+moe,moe,高等教育司,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+moe,moe,部文,,no docs matched,not attributable,0,0,1 not attributable,"labels are topic categories, sections are 司 names; weekly"
+mof,mof,财政文告,/gkml/caizhengwengao/,stale,stale,1880,1880,5 dead on source,"财政文告 issues since 2024 are one compendium PDF, no per-document HTML"
+mofcom,mofcom,新闻发布会,/xwfbh/index.html,no docs matched,no docs matched,0,0,deferred,module owned by the parallel press-section agent
+moj,govcms,/pub/sfbgw/flfggz/flfggzxzfg/,/pub/sfbgw/flfggz/flfggzxzfg/,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 130B (e.g. mwr: 302 -> /error.html)
+moj,govcms,/pub/sfbgw/lfyjzj/lflfyjzj/,/pub/sfbgw/lfyjzj/lflfyjzj/,stale,stale,10,10,2 low-frequency,live newest 2026-03-20 = held
+most,most,政策解读,/xxgk/xinxifenlei/fdzdgknr/fgzc/zcjd/,no docs matched,aging,0,1,1 matching miss,fixed: shared
+mva,govcms,/gongkai/zfxxgkpt/zhengce/gfxwj/,/gongkai/zfxxgkpt/zhengce/gfxwj/,stale,stale,15,15,4 blocked,HTTP 403
+mwr,govcms,/zw/zcfg/fl/,/zw/zcfg/fl/,stale,stale,13,13,2 low-frequency,live newest 2026-03-12 = held
+mwr,govcms,/zw/zcfg/xzfg/,/zw/zcfg/xzfg/,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 394B (e.g. mwr: 302 -> /error.html)
+mwr,govcms,/zw/zcfg/bmgz/,/zw/zcfg/bmgz/,stale,stale,54,54,2 low-frequency,live newest 2026-07-03 = held
+mwr,govcms,/zw/slzx/slyw/,/zw/slzx/slyw/,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 394B (e.g. mwr: 302 -> /error.html)
+nanjing,govcms,/zdgk/214/394/396/index_17989.html,/zdgk/214/394/396/index_17989.html,stale,stale,20,20,2 low-frequency,live newest 2026-08-17 = held
+nantong,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 403
+naqu,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error [Errno 104] Connection reset by pee
+natcm,govcms,/a/zcwj/,/a/zcwj/,stale,stale,26,26,1 matching miss,"listed rows held, attributed elsewhere"
+natcm,govcms,/a/zcjd/,/a/zcjd/,stale,stale,26,26,1 matching miss,"listed rows held, attributed elsewhere"
+natcm,govcms,/zhengcewenjian/,/zhengcewenjian/,stale,stale,12,12,1 matching miss,"listed rows held, attributed elsewhere"
+nbd,finmedia,https://www.nbd.com.cn/columns/332/,https://www.nbd.com.cn/columns/332/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+nbd,finmedia,https://www.nbd.com.cn/columns/3/page/{p}/,https://www.nbd.com.cn/columns/3/page/{p}/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+nbs,govcms,/xxgk/,/xxgk/,stale,stale,1,1,2 low-frequency,live newest 2020-06-24 = held
+ncha,govcms,/col/col2664/index.html,/col/col2664/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+ncha,govcms,/col/col2666/index.html,/col/col2666/index.html,stale,stale,26,26,2 low-frequency,live newest 2023-02-17 = held
+ncha,govcms,/col/col2318/index.html,/col/col2318/index.html,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 907B (e.g. mwr: 302 -> /error.html)
+ncha,govcms,/col/col2096/index.html,/col/col2096/index.html,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 838B (e.g. mwr: 302 -> /error.html)
+nda,nda,政策发布,/sjj/zwgk/zcfb/list/,stale,stale,41,41,2 low-frequency,index_pc_1.html answers; site fresh in other sections
+nda,nda,政策解读,/sjj/zwgk/zcjd/list/,stale,stale,31,31,2 low-frequency,index_pc_1.html answers; site fresh in other sections
+nda,nda,政府信息公开目录,/sjj/xxgk/gknr/list/,no docs matched,no docs matched,0,0,? inconclusive,"list page answers (index_pc_1.html, 29.8 KB) but nothing held"
+ndrc,ndrc,规范性文件,,stale,stale,195,195,deferred,module owned by the parallel press-section agent
+ndrc,ndrc,规划文本,,stale,stale,207,207,deferred,module owned by the parallel press-section agent
+nea,govcms,/policy/tz.htm,/policy/tz.htm,stale,stale,7,7,1 matching miss,"listed rows held, attributed elsewhere"
+nea,govcms,/policy/gg.htm,/policy/gg.htm,stale,stale,4,4,1 matching miss,"listed rows held, attributed elsewhere"
+nea,govcms,/policy/xmsp.htm,/policy/xmsp.htm,no docs matched,no docs matched,0,0,4 blocked,stub 3497B / 25 CJK
+nea,govcms,/politics/2015v/wj.htm,/politics/2015v/wj.htm,stale,stale,1,1,2 low-frequency,live newest 2026-09-04 = held
+nea,govcms,/politics/2015v/zc.htm,/politics/2015v/zc.htm,no docs matched,no docs matched,0,0,4 blocked,stub 3485B / 21 CJK
+neac,govcms,/seac/xxgk/zcfb/index.shtml,/seac/xxgk/zcfb/index.shtml,stale,stale,16,16,2 low-frequency,live newest 2026-01-29 = held
+neac,govcms,/seac/xxgk/zcjd/index.shtml,/seac/xxgk/zcjd/index.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+neac,govcms,/seac/xxgk/tzgg/index.shtml,/seac/xxgk/tzgg/index.shtml,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+nfsra,govcms,/html/gzdt2025year/list_zh.shtml,/html/gzdt2025year/list_zh.shtml,stale,stale,25,25,4 blocked,URLError: <urlopen error timed out>
+ningxia,govcms,/zwgk/zc/,/zwgk/zc/,stale,stale,15,15,2 low-frequency,live newest 2025-12-26 = held
+ningxia,govcms,/zwgk/tzgg/,/zwgk/tzgg/,stale,stale,21,21,2 low-frequency,live newest 2026-09-17 = held
+njd_gulou,govcms,/xxgk/,/xxgk/,stale,stale,96,96,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_gulou,govcms,/glqrmzf/214/222/index_18001.html,/glqrmzf/214/222/index_18001.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_gulou,govcms,/glqrmzf/214/223/index_18001.html,/glqrmzf/214/223/index_18001.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_gulou,govcms,/glqrmzf/214/394/index_18001.html,/glqrmzf/214/394/index_18001.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_gulou,govcms,/glqrmzf/214/225/index_18001.html,/glqrmzf/214/225/index_18001.html,stale,stale,11,11,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_gulou,govcms,/glqrmzf/214/228/index_17559.html,/glqrmzf/214/228/index_17559.html,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/xxgk/,/xxgk/,stale,stale,171,171,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/xxgk/ldzc/,/xxgk/ldzc/,stale,stale,10,10,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/jnqrmzf/214/222/index_18006.html,/jnqrmzf/214/222/index_18006.html,stale,stale,14,14,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/jnqrmzf/214/223/index_18006.html,/jnqrmzf/214/223/index_18006.html,stale,stale,14,14,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/jnqrmzf/214/394/index_18006.html,/jnqrmzf/214/394/index_18006.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/jnqrmzf/214/225/index_18006.html,/jnqrmzf/214/225/index_18006.html,stale,stale,14,14,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jiangning,govcms,/jnqrmzf/214/228/index_17695.html,/jnqrmzf/214/228/index_17695.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jianye,govcms,/cszwgk/zdgk/214/222/index_18000.html,/cszwgk/zdgk/214/222/index_18000.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jianye,govcms,/cszwgk/zdgk/214/223/index_18000.html,/cszwgk/zdgk/214/223/index_18000.html,stale,stale,13,13,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jianye,govcms,/cszwgk/zdgk/214/225/index_18000.html,/cszwgk/zdgk/214/225/index_18000.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jianye,govcms,/cszwgk/zdgk/214/228/index_17188.html,/cszwgk/zdgk/214/228/index_17188.html,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jianye,govcms,/ztzl/ghxxgk_70036/index.html,/ztzl/ghxxgk_70036/index.html,stale,stale,12,12,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_jianye,govcms,/jyyw/,/jyyw/,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/qhqrmzf/214/222/index_17999.html,/qhqrmzf/214/222/index_17999.html,stale,stale,16,16,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/qhqrmzf/214/223/index_17999.html,/qhqrmzf/214/223/index_17999.html,stale,stale,9,9,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/qhqrmzf/214/394/index_17999.html,/qhqrmzf/214/394/index_17999.html,stale,stale,7,7,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/qhqrmzf/214/225/index_17662.html,/qhqrmzf/214/225/index_17662.html,stale,stale,19,19,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/qhqrmzf/214/2617/index_17662.html,/qhqrmzf/214/2617/index_17662.html,stale,stale,4,4,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/zfxxgk/,/zfxxgk/,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+njd_qinhuai,govcms,/ywdt/gsgg/,/ywdt/gsgg/,stale,stale,11,11,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+npc,npc,宪法,,stale,stale,7,7,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,法律,,stale,stale,477,477,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,法律解释,,stale,stale,27,27,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,有关法律问题和重大问题的决定,,stale,stale,188,188,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,修正案,,stale,stale,12,12,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,修改、废止的决定（法律）,,stale,stale,30,30,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,行政法规,,stale,stale,832,832,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,修改、废止的决定（行政法规）,,stale,stale,18,18,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,监察法规,,stale,stale,3,3,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,地方法规,,stale,stale,26102,26102,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,地方法规,,no docs matched,stale,0,26102,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,地方法规,,no docs matched,stale,0,26102,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,地方法规,,no docs matched,stale,0,26102,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,法规性决定,,stale,stale,410,410,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,修改、废止的决定（地方法规）,,stale,stale,2082,2082,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,高法司法解释,,stale,stale,709,709,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,高检司法解释,,stale,stale,46,46,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,联合发布司法解释,,stale,stale,91,91,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+npc,npc,修改、废止的决定（司法解释）,,stale,stale,35,35,2 low-frequency / unscheduled,npc is metadata-only and NOT scheduled; categories move slowly
+ntdtv,finmedia,https://www.ntdtv.com/gb/news/china,https://www.ntdtv.com/gb/news/china,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+ntdtv,finmedia,https://www.ntdtv.com/gb/news/china/{p},https://www.ntdtv.com/gb/news/china/{p},no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+nx_dofcom,govcms,/zwgk_274/fdzdgknr/cwgk/index.html,/zwgk_274/fdzdgknr/cwgk/index.html,stale,stale,24,24,2 low-frequency,live newest 2026-09-01 = held
+nx_fzggw,govcms,/zcgh/fgwwj/index.html,/zcgh/fgwwj/index.html,stale,stale,37,37,2 low-frequency,live newest 2026-08-10 = held
+nx_gxt,govcms,/zwgk/fdzdgknr/zcfg/gxtwj/index.html,/zwgk/fdzdgknr/zcfg/gxtwj/index.html,stale,stale,21,21,1 matching miss,"listed rows held, attributed elsewhere"
+nx_hrss,govcms,/xxgk/zcj/flfg/index.html,/xxgk/zcj/flfg/index.html,stale,stale,13,13,2 low-frequency,live newest 2025-01-10 = held
+nx_jst,govcms,/zwgk/zcwjk/flfg/index.html,/zwgk/zcwjk/flfg/index.html,stale,stale,8,8,2 low-frequency,live newest 2026-01-05 = held
+nx_jyt,govcms,/zwgk/zcwj/zcjd/index.html,/zwgk/zcwj/zcjd/index.html,stale,stale,15,15,2 low-frequency,live newest 2026-06-04 = held
+nx_jyt,govcms,/zwgk/zfxxgkml/czzj/jxgl/index.html,/zwgk/zfxxgkml/czzj/jxgl/index.html,stale,stale,15,15,2 low-frequency,live newest 2026-03-13 = held
+nx_kjt,govcms,/zcfg/gfxwj/index.html,/zcfg/gfxwj/index.html,stale,stale,22,22,2 low-frequency,live newest 2026-09-21 = held
+nx_kjt,govcms,/zwgk/fdgk/czyjs/index.html,/zwgk/fdgk/czyjs/index.html,stale,stale,40,40,2 low-frequency,live newest 2026-08-28 = held
+nx_mca,govcms,/zwgk/zcfg/zcwj/index.html,/zwgk/zcfg/zcwj/index.html,stale,stale,7,7,1 matching miss,"listed rows held, attributed elsewhere"
+nx_nxyjglt,govcms,/xxgk/fdzdgknr/flfg/index.html,/xxgk/fdzdgknr/flfg/index.html,stale,stale,20,20,2 low-frequency,live newest 2026-06-22 = held
+nx_nxyjglt,govcms,/xxgk/fdzdgknr/gfxwj/index.html,/xxgk/fdzdgknr/gfxwj/index.html,stale,stale,19,19,2 low-frequency,live newest 2026-09-07 = held
+nx_nxyjglt,govcms,/xxgk/fdzdgknr/zcjd/index.html,/xxgk/fdzdgknr/zcjd/index.html,stale,stale,28,28,2 low-frequency,live newest 2026-07-31 = held
+nx_sft,govcms,/xxgk/wjzx/zcwj/index.html,/xxgk/wjzx/zcwj/index.html,stale,stale,23,23,2 low-frequency,live newest 2026-07-02 = held
+nx_sft,govcms,/xxgk/wjzx/zcjd/index.html,/xxgk/wjzx/zcjd/index.html,stale,stale,20,20,2 low-frequency,live newest 2024-09-13 = held
+nx_sft,govcms,/xxgk/wjzx/sftwj/index.html,/xxgk/wjzx/sftwj/index.html,stale,stale,18,18,1 matching miss,"listed rows held, attributed elsewhere"
+nx_sthjt,govcms,/zfxxgk/fdzdgknr/lzyj/gfxwj/index.html,/zfxxgk/fdzdgknr/lzyj/gfxwj/index.html,stale,stale,33,33,2 low-frequency,live newest 2026-09-18 = held
+nx_whhlyt,govcms,/zwgk/zc/zcjd/index.html,/zwgk/zc/zcjd/index.html,stale,stale,20,23,2 low-frequency,live newest 2025-12-20 = held
+nx_whhlyt,govcms,/zwgk/zc/zxgfxwj/index.html,/zwgk/zc/zxgfxwj/index.html,stale,stale,23,23,2 low-frequency,live newest 2026-04-02 = held
+nx_ylbz,govcms,/zfxxgk/fdzdgknr/zcjd/index.html,/zfxxgk/fdzdgknr/zcjd/index.html,stale,stale,22,22,2 low-frequency,live newest 2026-09-29 = held
+nx_zrzyt,govcms,/ggbf/,/ggbf/,stale,stale,1,1,2 low-frequency,live newest 2021-08-16 = held
+ordos,govcms,/xw_127672/gsgg/,/xw_127672/gsgg/,stale,stale,23,23,3 crawler broken,listing parses to 0 rows
+ordos,govcms,/gk_128120/zfxxgkzl/zdgksxmlqd/,/gk_128120/zfxxgkzl/zdgksxmlqd/,stale,stale,33,33,3 crawler broken,listing parses to 0 rows
+panjin,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+pds,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+people,people,社论 (Editorials),8213/49160/49179,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,本报评论员 (Staff Commentator),8213/49160/49217,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,任仲平 (Major Signed Commentary),8213/49160/49205,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,任平 (Signed Commentary),8213/49160/457595,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,仲音 (Signed Commentary),8213/49160/457596,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,人民论坛 (People's Forum),8213/49160/49220,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,人民时评 (People's Commentary),8213/49160/49219,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,人民观点 (People's Perspectives),8213/49160/385787,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,评论员观察 (Commentator Watch),8213/49160/457597,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,今日谈 (Today's Talk),8213/49160/49221,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,望海楼 (Wanghai Tower — International),8213/49160/54773,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,人民锐评 (Sharp Commentary),/436867/,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,现场评论 (On-scene Commentary),8213/49160/457598,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,金社平 (Economic Commentary),8213/49160/461999,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,寰宇平 (Global Commentary),8213/49160/461964,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,钟声 (International Affairs Commentary),8213/49160/461972,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+people,people,和音 (Harmony Voice — Diplomacy),8213/49160/461963,no docs matched,not attributable,0,0,1 not attributable,crawler stores 媒体报道 for every row; column ids are not URL paths
+pingliang,govcms,/xwzx/tzgg/,/xwzx/tzgg/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+qianjiang,govcms,/zwgk_210/zfxxgkml/zcwj_qzf/qzfgfxwj/,/zwgk_210/zfxxgkml/zcwj_qzf/qzfgfxwj/,stale,stale,14,14,4 blocked,URLError: <urlopen error timed out>
+qianjiang,govcms,/zwgk_210/zfxxgkml/zcwj_qzf/qtwj/,/zwgk_210/zfxxgkml/zcwj_qzf/qtwj/,stale,stale,7,7,4 blocked,URLError: <urlopen error timed out>
+qianjiang,govcms,/zwxx_210/gsgg/,/zwxx_210/gsgg/,stale,stale,19,21,4 blocked,URLError: <urlopen error timed out>
+qj,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+quanzhou,govcms,/zfb/xxgk/zfxxgkzl/qzdt/qzyw/,/zfb/xxgk/zfxxgkzl/qzdt/qzyw/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+rfa,finmedia,普通话 RSS (title-filtered),https://www.rfa.org/arc/outboundfeeds/mandarin/rss/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+rthk,finmedia,https://news.rthk.hk/rthk/webpageCache/services/loadModNewsS,https://news.rthk.hk/rthk/webpageCache/services/loadModNewsShowSp2List.php?lang=zh-TW&cat=,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+rthk,finmedia,https://news.rthk.hk/rthk/webpageCache/services/loadModNewsS,https://news.rthk.hk/rthk/webpageCache/services/loadModNewsShowSp2List.php?lang=zh-TW&cat=,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+rthk,finmedia,https://rthk.hk/rthk/news/rss/c_expressnews_greaterchina.xml,https://rthk.hk/rthk/news/rss/c_expressnews_greaterchina.xml,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+rthk,finmedia,https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml,https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+saac,govcms,/daj/xzfgk/xzfgk.shtml,/daj/xzfgk/xzfgk.shtml,stale,stale,11,11,2 low-frequency,live newest 2026-08-01 = held
+saac,govcms,/daj/fgbzk/fgbzk.shtml,/daj/fgbzk/fgbzk.shtml,stale,stale,45,45,2 low-frequency,live newest 2026-08-03 = held
+safe,govcms,/safe/zcfg/index.html,/safe/zcfg/index.html,stale,stale,22,22,2 low-frequency,live newest 2026-09-29 = held
+samr,samr,广告监管司-通知公告,/ggjgs/tzgg/index.html,stale,stale,25,25,2 low-frequency,samr list is an ajax shell; crawler lists it (live newest = held 2026-07-10)
+sasac,govcms,/n2588035/n2588320/n2588335/index.html,/n2588035/n2588320/n2588335/index.html,stale,stale,35,35,2 low-frequency,live newest 2026-08-17 = held
+sd_commerce,govcms,/col/col106480/index.html,/col/col106480/index.html,stale,stale,19,19,2 low-frequency,live newest 2026-01-14 = held
+sd_czt,govcms,/col/col10559/index.html,/col/col10559/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+sd_edu,govcms,/col/col11984/index.html,/col/col11984/index.html,stale,stale,2,2,2 low-frequency,live newest 2020-06-04 = held
+secretchina,finmedia,https://www.secretchina.com/news/gb/p13.html,https://www.secretchina.com/news/gb/p13.html,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+secretchina,finmedia,https://www.secretchina.com/news/gb/p2.html,https://www.secretchina.com/news/gb/p2.html,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+secretchina,finmedia,https://www.secretchina.com/news/gb/p18.html,https://www.secretchina.com/news/gb/p18.html,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+secretchina,finmedia,https://www.secretchina.com/news/gb/p17626.html,https://www.secretchina.com/news/gb/p17626.html,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+sfa,govcms,/lyj/1/zcgg.html,/lyj/1/zcgg.html,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+sfa,govcms,/lyj/1/gwywj.html,/lyj/1/gwywj.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+sh,shanghai,沪府令,,stale,stale,514,514,? unprobed,section has no URL in config
+sh,shanghai,沪府办,,stale,stale,597,597,? unprobed,section has no URL in config
+shandong,govcms,/col/col305158/,/col/col305158/,stale,stale,471,471,2 low-frequency,live newest 2026-01-27 = held
+shannan,govcms,/jytadf/,/jytadf/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error timed out>
+shb_edu,govcms,/xxgk_zcjd/,/xxgk_zcjd/,stale,stale,1,1,2 low-frequency,live newest 2025-11-07 = held
+shb_edu,govcms,/xxgk2_zdgz_jyfz_04/,/xxgk2_zdgz_jyfz_04/,stale,stale,15,15,2 low-frequency,live newest 2026-09-11 = held
+shb_edu,govcms,/xxgk2_zdgz_xxhqbw_02/,/xxgk2_zdgz_xxhqbw_02/,stale,stale,10,10,2 low-frequency,live newest 2026-08-31 = held
+shb_edu,govcms,/xxgk_flfg/,/xxgk_flfg/,stale,stale,3,3,2 low-frequency,live newest 2021-02-19 = held
+shb_fgw,govcms,/fgw_gfxwj/index.html,/fgw_gfxwj/index.html,stale,stale,19,21,2 low-frequency,live newest 2026-08-07 = held
+shb_nyncw,govcms,/qtzdgkxx/,/qtzdgkxx/,stale,stale,20,20,2 low-frequency,live newest 2026-09-28 = held
+shb_sfj,govcms,/ztzl_sfxzdwjyzd/,/ztzl_sfxzdwjyzd/,stale,stale,28,28,2 low-frequency,live newest 2022-02-11 = held
+shb_sheitc,govcms,/zfxxgkml/,/zfxxgkml/,stale,stale,2,2,2 low-frequency,live newest 2024-06-28 = held
+shb_swj,govcms,/swj-ghjhwj/index.html,/swj-ghjhwj/index.html,stale,stale,17,17,2 low-frequency,live newest 2026-07-24 = held
+shb_tjj,govcms,/gfxwj/index.html,/gfxwj/index.html,stale,stale,3,3,2 low-frequency,live newest 2025-06-10 = held
+shb_tjj,govcms,/tjgb/,/tjgb/,stale,stale,20,20,2 low-frequency,live newest 2026-07-03 = held
+shb_ybj,govcms,/zxzc/,/zxzc/,stale,stale,15,15,1 matching miss,"listed rows held, attributed elsewhere"
+shb_ybj,govcms,/zxgkzfxx/,/zxgkzfxx/,stale,stale,6,6,2 low-frequency,live newest 2025-08-06 = held
+shijiazhuang,govcms,/zfxxgk/columns/0f9f6cdc-69ca-4a72-bd39-66b553cc0674/index.h,/zfxxgk/columns/0f9f6cdc-69ca-4a72-bd39-66b553cc0674/index.html,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+shijiazhuang,govcms,/zfxxgk/columns/6ac6458a-126e-47ce-a1eb-12930061231e/index.h,/zfxxgk/columns/6ac6458a-126e-47ce-a1eb-12930061231e/index.html,stale,stale,4,4,2 low-frequency,live newest 2024-09-09 = held
+shizuishan,govcms,/szsgk/,/szsgk/,stale,stale,50,50,2 low-frequency,live newest 2026-10-12 = held
+shuangyashan,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,HTTP 403
+shuozhou,govcms,/szfxxgk/fdzdgknr/gzwj/gfxwj/,/szfxxgk/fdzdgknr/gzwj/gfxwj/,stale,stale,23,23,2 low-frequency,live newest 2026-04-21 = held
+shuozhou,govcms,/szfxxgk/fdzdgknr/gzwj/zfwj/,/szfxxgk/fdzdgknr/gzwj/zfwj/,stale,stale,26,26,1 matching miss,"listed rows held, attributed elsewhere"
+sic,sic,大数据与数字中国,/sic/608/609/list/,stale,stale,47,47,2 low-frequency,probe UA got 403; the sic crawler itself reads the site weekly (newest 2026-11-24)
+sic,sic,信息化与产业发展研究,/sic/82/566/list/,stale,stale,44,44,2 low-frequency,probe UA got 403; the sic crawler itself reads the site weekly (newest 2026-11-24)
+sic,sic,电子政务网络,/sic/200/571/462/list/,stale,stale,61,61,2 low-frequency,probe UA got 403; the sic crawler itself reads the site weekly (newest 2026-11-24)
+sic,sic,政务要闻,/sic/83/634/list/,no docs matched,no docs matched,0,0,2 low-frequency,probe UA got 403; the sic crawler itself reads the site weekly (newest 2026-11-24)
+sichuan,govcms,/10462/13241/list.shtml,/10462/13241/list.shtml,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+sichuan,govcms,/10462/10464/13298/zcjd.shtml,/10462/10464/13298/zcjd.shtml,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+sichuan,govcms,/10462/c102914/gfxwj.shtml,/10462/c102914/gfxwj.shtml,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+sina,finmedia,财经滚动 (title-filtered),https://feed.mix.sina.com.cn/api/roll/get?pageid=155&lid=1686&num=50&page={p},no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+siping,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error all TLS contexts failed for https:/
+sm,govcms,/zcjd/,/zcjd/,stale,stale,24,24,1 matching miss,"listed rows held, attributed elsewhere"
+smx,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+spb,govcms,/gjyzj/c100001/c100007/common_list.shtml,/gjyzj/c100001/c100007/common_list.shtml,stale,stale,1,1,1 matching miss,"listed rows held, attributed elsewhere"
+spc,govcms,/fabu/gengduo/14.html,/fabu/gengduo/14.html,stale,stale,20,20,2 low-frequency,live newest 2024-08-30 = held
+spc,govcms,/fabu/gengduo/21.html,/fabu/gengduo/21.html,stale,stale,20,20,2 low-frequency,live newest 2026-04-14 = held
+spc,govcms,/fabu/gengduo/108.html,/fabu/gengduo/108.html,stale,stale,17,17,1 matching miss,"listed rows held, attributed elsewhere"
+spp,spp,https://www.spp.gov.cn/spp/flfgk/index.shtml,https://www.spp.gov.cn/spp/flfgk/index.shtml,no docs matched,not attributable,0,0,1 not attributable,crawler stores no section label
+suihua,govcms,/sh/gfxwj/zfxxgk.shtml,/sh/gfxwj/zfxxgk.shtml,stale,stale,14,14,2 low-frequency,live newest 2023-08-30 = held
+suihua,govcms,/sh/zfxxgkzd/zfxxgk.shtml,/sh/zfxxgkzd/zfxxgk.shtml,no docs matched,stale,0,12,1 matching miss,fixed: shared
+suzhou,suzhou,市政府文件,,stale,stale,1052,1052,1 matching miss,shadowed: the default run crawls only the superset 全部政策文件; the channel sections are never walked and their docs carry that label
+suzhou,suzhou,市政府办公室文件,,no docs matched,no docs matched,0,0,1 matching miss,shadowed: the default run crawls only the superset 全部政策文件; the channel sections are never walked and their docs carry that label
+suzhou,suzhou,市政府规章,,no docs matched,no docs matched,0,0,1 matching miss,shadowed: the default run crawls only the superset 全部政策文件; the channel sections are never walked and their docs carry that label
+suzhou,suzhou,人事信息,,no docs matched,no docs matched,0,0,1 matching miss,shadowed: the default run crawls only the superset 全部政策文件; the channel sections are never walked and their docs carry that label
+suzhou,suzhou,市政府其他,,no docs matched,no docs matched,0,0,1 matching miss,shadowed: the default run crawls only the superset 全部政策文件; the channel sections are never walked and their docs carry that label
+sz_invest,sz_invest,投资动态,/cn/zjsz/fwts_1_3/tzdt_1/,stale,stale,229,229,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,通知公告,/cn/xxgk/zfxxgj/tzgg/,stale,stale,628,628,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,政务动态,/cn/xxgk/zfxxgj/zwdt/,stale,stale,465,465,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,发改委新闻动态,/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwdt/,stale,stale,1090,1090,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,海外投资服务中心,/ztzl/qtztzl/szscjmyjjfzzhfwpt/hwtz/fwzx/,stale,stale,226,226,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,海外投资形势分析,/ztzl/qtztzl/szscjmyjjfzzhfwpt/hwtz/xsfx/,stale,stale,27,27,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,海外投资实际案例,/ztzl/qtztzl/szscjmyjjfzzhfwpt/hwtz/sjal/,stale,stale,54,54,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,海外投资政策支持,/ztzl/qtztzl/szscjmyjjfzzhfwpt/hwtz/ggfw/zczc/,stale,stale,18,18,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+sz_invest,sz_invest,龙岗AI与机器人动态,/bmzz/rgznjqrs/xxgk/qt/gzdt/,stale,stale,24,24,3 crawler broken,https handshake rc=35 since 2026-05-08; fixed (http fallback)
+szd_changshu,govcms,/zgcs/c108190/list.shtml,/zgcs/c108190/list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_changshu,govcms,/zgcs/c100355/list.shtml,/zgcs/c100355/list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_changshu,govcms,/zgcs/c100356/list.shtml,/zgcs/c100356/list.shtml,stale,stale,14,14,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_changshu,govcms,/zgcs/c100442/list.shtml,/zgcs/c100442/list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_changshu,govcms,/zgcs/gkzd/csqxxgkml_list.shtml,/zgcs/gkzd/csqxxgkml_list.shtml,stale,stale,6,6,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_gusu,govcms,/gsq/zdhyxxgk/nav_list.shtml,/gsq/zdhyxxgk/nav_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_gusu,govcms,/gsq/c100274/zdly_list2.shtml,/gsq/c100274/zdly_list2.shtml,stale,stale,20,20,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_gusu,govcms,/gsq/tongzhigonggao/nav_list.shtml,/gsq/tongzhigonggao/nav_list.shtml,stale,stale,12,12,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_gusu,govcms,/gsq/snbt/zdly_list.shtml,/gsq/snbt/zdly_list.shtml,stale,stale,9,9,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_gusu,govcms,/gsq/xxgk/xxgk.shtml,/gsq/xxgk/xxgk.shtml,stale,stale,7,7,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_sipac,govcms,/szgyyq/fzjs/zwgk_fzzfjs_list.shtml,/szgyyq/fzjs/zwgk_fzzfjs_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_sipac,govcms,/szgyyq/ggxx/common_list3.shtml,/szgyyq/ggxx/common_list3.shtml,stale,stale,14,14,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_sipac,govcms,/szgyyq/dczj/common_list.shtml,/szgyyq/dczj/common_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_sipac,govcms,/szgyyq/zwgk/ywtk_index.shtml,/szgyyq/zwgk/ywtk_index.shtml,no docs matched,no docs matched,0,0,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/gfxwj/flfgqwjsxt.shtml,/zgwj/gfxwj/flfgqwjsxt.shtml,stale,stale,10,10,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/zcjd/xxgk_nav_list.shtml,/zgwj/zcjd/xxgk_nav_list.shtml,stale,stale,19,19,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/zcfgjd/xxgk_list.shtml,/zgwj/zcfgjd/xxgk_list.shtml,stale,stale,9,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/gggsh/xwzx_list.shtml,/zgwj/gggsh/xwzx_list.shtml,stale,stale,9,9,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/ghjh/xxgk_nav_list.shtml,/zgwj/ghjh/xxgk_nav_list.shtml,stale,stale,12,12,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/gkzd/xxgkml_list.shtml,/zgwj/gkzd/xxgkml_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_wujiang,govcms,/zgwj/xxgk/wj2021_xxgk.shtml,/zgwj/xxgk/wj2021_xxgk.shtml,stale,stale,9,9,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/zcfg1/common_list.shtml,/zjg/zcfg1/common_list.shtml,stale,stale,16,16,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/zcfgjd/common_list.shtml,/zjg/zcfgjd/common_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/tzgg/common_list.shtml,/zjg/tzgg/common_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/xxgk/zwgk.shtml,/zjg/xxgk/zwgk.shtml,stale,stale,22,22,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/cwhztlm/full_list.shtml,/zjg/cwhztlm/full_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/zxta/common_list.shtml,/zjg/zxta/common_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szd_zjg,govcms,/zjg/rdjy/common_list.shtml,/zjg/rdjy/common_list.shtml,stale,stale,15,15,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+szhgh,finmedia,https://www.szhgh.com/Article/opinion/WeMedia/index_{p}.html,https://www.szhgh.com/Article/opinion/WeMedia/index_{p}.html,no docs matched,not attributable,0,0,3 crawler broken,list surface answers HTTP 404
+tc260,govcms,/portal/list/index/id/2.html,/portal/list/index/id/2.html,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+tc260,govcms,/portal/list/index/id/3.html,/portal/list/index/id/3.html,no docs matched,no docs matched,0,0,1 matching miss,"listed rows held, attributed elsewhere"
+tc260,govcms,/,/,stale,fresh,1,54,1 matching miss,fixed: label+shared
+tc609,finmedia,https://www.tc609.org.cn/tc609/index.shtml,https://www.tc609.org.cn/tc609/index.shtml,stale,stale,2,2,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/tzgg/zylist.shtml,https://www.tc609.org.cn/tc609/tzgg/zylist.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/sjxw/zylist.shtml,https://www.tc609.org.cn/tc609/sjxw/zylist.shtml,stale,stale,6,6,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/gzzdt/zylist.shtml,https://www.tc609.org.cn/tc609/gzzdt/zylist.shtml,stale,stale,9,9,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/szyw/zylist.shtml,https://www.tc609.org.cn/tc609/szyw/zylist.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/zdwj/zylist.shtml,https://www.tc609.org.cn/tc609/zdwj/zylist.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/wjzn/zycglist.shtml,https://www.tc609.org.cn/tc609/wjzn/zycglist.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/hydt/hydtList.shtml,https://www.tc609.org.cn/tc609/hydt/hydtList.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/hygd/list.shtml,https://www.tc609.org.cn/tc609/hygd/list.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/zjjd/list.shtml,https://www.tc609.org.cn/tc609/zjjd/list.shtml,no docs matched,no docs matched,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tc609,finmedia,https://www.tc609.org.cn/tc609/gjhz/list.shtml,https://www.tc609.org.cn/tc609/gjhz/list.shtml,stale,stale,4,4,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+theinitium,finmedia,政治 tag RSS (title-filtered),https://theinitium.com/tag/politics/rss/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+tianjin,govcms,/sy/tzgg/,/sy/tzgg/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+tianjin,govcms,/zwgk/zcjd/,/zwgk/zcjd/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+tianjin,govcms,/sy/jrgz/,/sy/jrgz/,no docs matched,no docs matched,0,0,3 not scheduled,"configured, in no line of daily_sync.sh (parallel agent is scheduling these)"
+tianmen,govcms,/zwgk/zc/zcjd/,/zwgk/zc/zcjd/,stale,stale,4,4,2 low-frequency,live newest 2023-05-08 = held
+tl,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+tmtpost,finmedia,快讯 (word/list API),https://api.tmtpost.com/v1/word/list?limit=40&offset={o}&platform=pc,no docs matched,not attributable,0,0,3 crawler broken,list surface answers HTTP 406
+tonghua,govcms,/ldzc/,/ldzc/,stale,stale,20,20,2 low-frequency,live newest 2026-01-04 = held
+tsinghua_aiig,tsinghua_aiig,年度报告 (Annual Reports),/yjcg/ndbg.htm,no docs matched,not attributable,0,0,1 not attributable,"no label stored; /yjcg/*.htm listings, articles under /info/"
+tsinghua_aiig,tsinghua_aiig,研究报告 (Research Reports),/yjcg/yjbg.htm,no docs matched,not attributable,0,0,1 not attributable,"no label stored; /yjcg/*.htm listings, articles under /info/"
+tsinghua_aiig,tsinghua_aiig,专著文献 (Monographs),/yjcg/zzwx.htm,no docs matched,not attributable,0,0,1 not attributable,"no label stored; /yjcg/*.htm listings, articles under /info/"
+tsinghua_aiig,tsinghua_aiig,学术论文 (Academic Papers),/yjcg/xslw.htm,no docs matched,not attributable,0,0,1 not attributable,"no label stored; /yjcg/*.htm listings, articles under /info/"
+tsinghua_aiig,tsinghua_aiig,国际治理观察 (Intl Governance Watch),/yjcg/gjzlgc.htm,no docs matched,not attributable,0,0,1 not attributable,"no label stored; /yjcg/*.htm listings, articles under /info/"
+voa,finmedia,https://www.voachinese.com/p/6197.html,https://www.voachinese.com/p/6197.html,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+whd_donghu,govcms,/2022/ggxw_68627/ggxw_68629/,/2022/ggxw_68627/ggxw_68629/,stale,stale,26,26,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_donghu,govcms,/2022/ggxw_68627/tz_68628/,/2022/ggxw_68627/tz_68628/,stale,stale,54,54,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_hongshan,govcms,/tzgg/,/tzgg/,stale,stale,26,26,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_jiangan,govcms,/jaxxw/zfxxgk/zc_41333/qtzdgkwj/gsgg/,/jaxxw/zfxxgk/zc_41333/qtzdgkwj/gsgg/,stale,stale,23,23,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_jianghan,govcms,/xwzx/tzgg/,/xwzx/tzgg/,stale,stale,18,18,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_jianghan,govcms,/xwzx/jhyw/,/xwzx/jhyw/,no docs matched,no docs matched,0,0,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_qiaokou,govcms,/xxgk/zc/zcfg/zfwj/,/xxgk/zc/zcfg/zfwj/,stale,stale,22,22,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_qiaokou,govcms,/qkxw/tzgg/,/qkxw/tzgg/,stale,stale,61,61,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_qiaokou,govcms,/qkgk/,/qkgk/,stale,stale,19,22,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_wuchang,govcms,/zwgk_37/zc/gsgg/,/zwgk_37/zc/gsgg/,stale,stale,38,38,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+whd_wuchang,govcms,/zwgk_37/zc/gfxwj/,/zwgk_37/zc/gfxwj/,no docs matched,stale,0,2,1 matching miss,fixed: shared
+wuhai,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error timed out>
+wuhan,wuhan,规范性文件,zwgk/xxgk/zfwj/gfxwj,stale,stale,378,378,? inconclusive,page newest 2026-10-16
+wuhan,wuhan,AI产业-政策文件,ztzl/25zt/rgzncy/zcwj_94757,stale,stale,13,13,2 low-frequency,page newest 2025-10-24
+wuhan,wuhan,AI产业-工作动态,ztzl/25zt/rgzncy/gzdt_94760,stale,stale,17,17,2 low-frequency,page newest 2026-02-07
+wuhan,wuhan,AI产业-工作成果,ztzl/25zt/rgzncy/gzcg_94761,stale,stale,32,32,2 low-frequency,page newest 2026-02-13
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/szfwj/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/szfwj/index.shtml,stale,stale,396,396,1 matching miss,"listed rows held, attributed elsewhere"
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/szfbgswj/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/szfbgswj/index.shtml,stale,stale,477,477,1 matching miss,"listed rows held, attributed elsewhere"
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/gfxwj/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/gfxwj/index.shtml,stale,stale,259,259,1 matching miss,"listed rows held, attributed elsewhere"
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/zfgz/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/zfgz/index.shtml,stale,stale,61,61,1 matching miss,"listed rows held, attributed elsewhere"
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/wjxgfz/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/wjxgfz/index.shtml,stale,stale,54,54,1 matching miss,"listed rows held, attributed elsewhere"
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/xdcyzc/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/zfwj/xdcyzc/index.shtml,stale,stale,128,128,1 matching miss,"listed rows held, attributed elsewhere"
+wuxi,govcms,/zfxxgk/szfxxgkml/fgwjjjd/dwwj/swwj/index.shtml,/zfxxgk/szfxxgkml/fgwjjjd/dwwj/swwj/index.shtml,stale,stale,41,41,2 low-frequency,live newest 2026-06-15 = held
+wxd_jiangyin,govcms,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe6vn_1sasuptbh4wxw/szfwj_17a82c,stale,stale,383,383,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+wxd_jiangyin,govcms,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe6vn_1sasuptbh4wxw/szfbgswj_17a,stale,stale,373,373,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+wxd_jiangyin,govcms,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe6vn_1sasuptbh4wxw/zfgfxwj_17a8,no docs matched,no docs matched,0,0,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+wxd_jiangyin,govcms,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe,/xxgk/zfxxgkml_17a82c54pe6vn_arjk73731zj4/fgwjjjd_17a82c54pe6vn_1sasuptbh4wxw/zcjd_17a82c5,no docs matched,no docs matched,0,0,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+wxd_yixing,govcms,/zgyx/zfxxgk/szfxxgkml/fgwjjjd/gfxwj/index.shtml,/zgyx/zfxxgk/szfxxgkml/fgwjjjd/gfxwj/index.shtml,stale,stale,36,36,3 crawler broken,dept group cut by its 1800 s cap at the Chongqing timeouts; never reached
+xa,govcms,/gk/zcfg/gfxwj/zfgfxwj/1.html,/gk/zcfg/gfxwj/zfgfxwj/1.html,stale,stale,14,14,2 low-frequency,live newest 2026-07-02 = held
+xa,govcms,/gk/zcfg/gfxwj/bmgfxwj/1.html,/gk/zcfg/gfxwj/bmgfxwj/1.html,stale,stale,43,43,2 low-frequency,live newest 2026-09-29 = held
+xinhua,xinhua,中央文件解读 (Document Analysis),politics/zywj,no docs matched,no docs matched,0,0,? inconclusive,page newest 2023-12-25
+xinhua,xinhua,"财经频道 (Finance channel, newest 50)",/finance/,no docs matched,no docs matched,0,0,? inconclusive,page newest 2026-11-27
+xizang,govcms,/zwgk/zfxxgk/fdzdgknr/zc/gz/index.html,/zwgk/zfxxgk/fdzdgknr/zc/gz/index.html,stale,stale,20,20,2 low-frequency,live newest 2026-01-19 = held
+xjbz,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+xuancheng,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+xz_drc,govcms,/fgdt/tz/index.html,/fgdt/tz/index.html,stale,stale,21,21,2 low-frequency,live newest 2026-08-28 = held
+xz_ee,govcms,/zwgk/,/zwgk/,stale,stale,17,17,2 low-frequency,live newest 2026-05-05 = held
+xz_gat,govcms,/zwgk_3249/zcjd_220/index.html,/zwgk_3249/zcjd_220/index.html,stale,stale,12,12,2 low-frequency,live newest 2025-10-20 = held
+xz_gat,govcms,/zwgk_3249/zcfg_219/index.html,/zwgk_3249/zcfg_219/index.html,stale,stale,5,5,2 low-frequency,live newest 2025-10-09 = held
+xz_gat,govcms,/xwzx_3233/gsgg_205/index.html,/xwzx_3233/gsgg_205/index.html,stale,stale,15,15,1 matching miss,"listed rows held, attributed elsewhere"
+xz_hrss,govcms,/zcfg/shbz/index.html,/zcfg/shbz/index.html,stale,stale,25,25,2 low-frequency,live newest 2026-05-06 = held
+xz_mw,govcms,/xxgk/gsgg/index.html,/xxgk/gsgg/index.html,stale,stale,20,20,2 low-frequency,live newest 2022-08-03 = held
+xz_mw,govcms,/xxgk/zcjd/index.html,/xxgk/zcjd/index.html,stale,stale,14,14,2 low-frequency,live newest 2026-10-08 = held
+xz_mw,govcms,/xxgk/zcfg/index.html,/xxgk/zcfg/index.html,stale,stale,20,20,2 low-frequency,live newest 2019-03-15 = held
+xz_sport,govcms,/zwgk/zwxx/index.html,/zwgk/zwxx/index.html,stale,stale,26,26,2 low-frequency,live newest 2026-09-17 = held
+xz_tzcjj,govcms,/zwgk/tzgg/index.html,/zwgk/tzgg/index.html,stale,stale,15,15,2 low-frequency,live newest 2026-09-18 = held
+xz_tzcjj,govcms,/zwgk/zcjd/index.html,/zwgk/zcjd/index.html,stale,stale,6,6,2 low-frequency,live newest 2025-12-09 = held
+xz_ylbzj,govcms,/zwgk/zcjd/index.html,/zwgk/zcjd/index.html,stale,stale,16,16,2 low-frequency,live newest 2026-08-31 = held
+xz_ylbzj,govcms,/zwgk/flfg/index.html,/zwgk/flfg/index.html,stale,stale,13,13,2 low-frequency,live newest 2022-01-17 = held
+xz_ylbzj,govcms,/zwgk/zcwj/index.html,/zwgk/zcwj/index.html,stale,stale,9,9,2 low-frequency,live newest 2026-09-29 = held
+xz_zrzyt,govcms,/gk/xxgk/zfjc/zcjd/index.html,/gk/xxgk/zfjc/zcjd/index.html,stale,stale,20,20,2 low-frequency,live newest 2026-06-09 = held
+yicai,finmedia,https://www.yicai.com/,https://www.yicai.com/,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+yicai,finmedia,最新 (getlatest),https://www.yicai.com/api/ajax/getlatest?page={p}&pagesize=50,no docs matched,not attributable,0,0,1 not attributable,finmedia stores no surface label; a list surface is not an article directory
+yichang,govcms,/,/,no docs matched,no docs matched,0,0,4 blocked,URLError: <urlopen error timed out>
+yueyang,govcms,/,/,stale,stale,32,32,4 blocked,URLError: <urlopen error timed out>
+zhengzhou,govcms,/,/,no docs matched,no docs matched,0,0,3 crawler broken,listing parses to 0 rows
+zhoukou,govcms,/sitesources/zksrmzf/page_pc/xwzx/tzgg/,/sitesources/zksrmzf/page_pc/xwzx/tzgg/,no docs matched,no docs matched,0,0,5 dead on source,redirect/error stub 200B (e.g. mwr: 302 -> /error.html)
+zibo,govcms,/,/,stale,stale,75,75,4 blocked,URLError: <urlopen error timed out>
+zj,zhejiang,浙江省发展和改革委员会 / 行政规范性文件,,stale,stale,16,16,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省发展和改革委员会 / 本机关其他政策文件,,stale,stale,19,19,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省发展和改革委员会 / 审批文件,,stale,stale,15,15,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省发展和改革委员会 / 政策解读,,no docs matched,no docs matched,0,0,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省发展和改革委员会 / 省政府规章,,stale,stale,9,9,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省发展和改革委员会 / 地方性法规,,stale,stale,3,3,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省发展和改革委员会 / 通知公告,,stale,stale,41,41,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省科学技术厅 / 行政规范性文件,,stale,stale,16,16,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省科学技术厅 / 上级文件,,stale,stale,14,14,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省科学技术厅 / 政府规章,,stale,stale,7,7,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省科学技术厅 / 其他文件,,stale,stale,15,15,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省科学技术厅 / 政策解读,,stale,stale,18,18,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省科学技术厅 / 通知通告,,stale,stale,18,18,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省教育厅 / 行政规范性文件,,no docs matched,no docs matched,0,0,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省教育厅 / 上级文件,,no docs matched,no docs matched,0,0,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省教育厅 / 政策解读,,no docs matched,no docs matched,0,0,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省教育厅 / 文件通知,,stale,stale,19,19,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省司法厅 / 行政规范性文件,,stale,stale,20,20,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省司法厅 / 上级文件,,stale,stale,18,18,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省司法厅 / 政策解读,,stale,stale,20,20,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省生态环境厅 / 政策文件及解读,,stale,stale,20,20,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"
+zj,zhejiang,浙江省生态环境厅 / 通知公告,,stale,stale,25,25,4 blocked,"Zhejiang dept subdomains do not paginate from a US IP (known, weekly probe)"

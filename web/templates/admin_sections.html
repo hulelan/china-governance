@@ -54,6 +54,54 @@
     </div>
     {% endif %}
 
+    {% if built and meta.sections_unattributable %}
+    <p class="text-muted text-xs -mt-3 mb-5 max-w-4xl">
+        Plus <span class="mono">{{ meta.sections_unattributable }}</span> sections <em>not attributable</em>:
+        their crawler stores no section label and their path is a list surface, not an article directory,
+        so the stored rows cannot say which listing found a document. The site's newest date is the freshness signal there.
+    </p>
+    {% endif %}
+
+    <details class="border border-rule bg-panel mb-5" {% if site %}open{% endif %}>
+        <summary class="px-4 py-2 cursor-pointer text-sm">
+            <span class="font-semibold text-ink">Undeclared sections found in the sites' own navigation</span>
+            {% if discovery.built %}
+            <span class="text-muted mono text-xs ml-2">{{ "{:,}".format(discovery.n_new) }} new under this filter
+                · built {{ discovery.meta.built_at }} · {{ discovery.meta.sites_probed }} sites probed
+                ({{ discovery.meta.sites_stub_or_error }} stub/error homepages)</span>
+            {% else %}
+            <span class="text-muted text-xs ml-2">not built yet</span>
+            {% endif %}
+        </summary>
+        <div class="px-4 pb-3">
+            {% if not discovery.built %}
+            <p class="text-sm text-muted">Run <span class="mono">python3 scripts/discover_sections.py --write</span>
+                (weekly in the nightly). It reads each central site's and provincial portal's homepage and its
+                政务公开 / 新闻发布 landings, and lists the columns no crawler declares and we hold nothing under.</p>
+            {% elif discovery.top %}
+            <p class="text-muted text-xs mb-2">Ranked: instrument / enforcement / release words first, media and
+                service words last. A candidate stays here until a crawler declares it, documents are held under it,
+                or it is written into the known-missing YAML.</p>
+            <table class="data-table">
+                <thead><tr><th>Site</th><th>Label</th><th>URL</th><th class="text-right">Rank</th><th>First seen</th></tr></thead>
+                <tbody>
+                {% for r in discovery.top %}
+                <tr>
+                    <td class="mono text-xs"><a href="/admin/sections?site={{ r.site_key }}">{{ r.site_key }}</a></td>
+                    <td>{{ r.label }}</td>
+                    <td class="mono text-[11px]"><a href="{{ r.url }}" rel="noopener" target="_blank">{{ r.url[:90] }}</a></td>
+                    <td class="text-right mono text-xs">{{ r.score }}</td>
+                    <td class="mono text-xs text-muted">{{ r.first_seen }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-sm text-muted italic">No ranked undeclared sections under this filter.</p>
+            {% endif %}
+        </div>
+    </details>
+
     <div class="flex flex-wrap items-center gap-2 mb-5 text-xs">
         <span class="lab mr-1">Level</span>
         <a href="/admin/sections?level=all{% if issues_only %}&issues=1{% endif %}" class="px-2 py-1 border border-rule {% if not level and not site %}bg-panel text-ink font-semibold{% endif %}">all</a>
@@ -96,7 +144,7 @@
                     <tr>
                         <td>{{ x.name }}{% if x.cap %} <span class="mono text-[11px] text-muted">cap {{ x.cap }}</span>{% endif %}</td>
                         <td class="mono text-[11px] text-muted">{{ x.config_path or x.section_key }}</td>
-                        <td class="text-right mono">{{ "{:,}".format(x.docs or 0) }}</td>
+                        <td class="text-right mono">{{ "{:,}".format(x.docs or 0) }}{% if x.docs_shared %}<div class="text-[10px] text-muted" title="counted here too: same label as another section, or its URL sits under this section's path">{{ "{:,}".format(x.docs_shared) }} shared</div>{% endif %}</td>
                         <td class="text-right mono text-muted">{{ "{:,}".format(x.with_body or 0) }}</td>
                         <td class="mono text-xs">{% if x.example_url and x.newest %}<a href="{{ x.example_url }}" rel="noopener" target="_blank">{{ x.newest }}</a>{% else %}{{ x.newest or '—' }}{% endif %}</td>
                         <td>{{ flag(x.staleness) }}{% if x.docs and x.match %} <span class="mono text-[10px] text-muted">by {{ x.match }}</span>{% endif %}</td>
@@ -141,6 +189,19 @@
                 {% else %}
                 <p class="text-muted text-xs italic">None recorded. That means nobody has audited this site's sections, not that it has no gaps.</p>
                 {% endif %}
+                {% if s.n_discovered %}
+                <span class="lab mt-3 block">In the site's navigation, undeclared · {{ s.n_discovered }}</span>
+                {% for d in s.discovered %}
+                <div class="border-b border-rule py-1 text-xs">
+                    <span class="text-ink">{{ d.label }}</span>
+                    <a href="{{ d.url }}" rel="noopener" target="_blank" class="mono text-[11px]">{{ d.prefix }} ↗</a>
+                </div>
+                {% endfor %}
+                {% if s.n_discovered > s.discovered|length %}
+                <div class="text-muted text-[11px] mt-0.5">+{{ s.n_discovered - s.discovered|length }} lower-ranked
+                    (<span class="mono">section_discovery</span>, status new)</div>
+                {% endif %}
+                {% endif %}
             </div>
         </div>
     </section>
@@ -150,7 +211,10 @@
 
     <p class="text-muted text-xs border-t border-rule pt-3 mt-8 max-w-4xl">
         Left: derived from the crawler code by <span class="mono">scripts/build_section_registry.py</span> (rebuilt nightly),
-        matched to documents by the section label a crawler stores or by URL path prefix; "no docs matched" means neither rule found any.
+        matched to documents by the section label a crawler stores (or a stored label that is itself a path), by URL path prefix,
+        or by subdomain; "no docs matched" means no rule found any, "not attributable" that the crawler records nothing a rule could use,
+        and "shared" counts a document a second time where two sections overlap.
+        The navigation panel is <span class="mono">scripts/discover_sections.py</span> (weekly).
         Right: <span class="mono">data/known_missing_sections.yaml</span>, kept by hand and by
         <span class="mono">scripts/rnd/discovery/press_section_audit.py</span>. Flags: fresh ≤14 days, aging ≤45, stale &gt;45, by the newest document date held.
     </p>

@@ -28,11 +28,33 @@ path/URL and any cap out of whichever it is.
 
 How documents are attributed to a section (first hit wins):
   1. LABEL  — `classify_main_name` equals the section's name (most crawlers store it);
-  2. PREFIX — the document URL's path starts with the section's directory (longest
-     prefix wins; a section given as a full URL also has to match the host).
-Sections configured only by an opaque id (a page_id, a channel id) can match by label
-alone; if neither rule matches anything the row says `match='none'` rather than
-pretending the section is empty.
+  2. LABEL-PATH — the stored label is itself a PATH (govcms stores the leaf list path
+     it crawled, e.g. '/gkxx/ldhd/' under the configured root '/gkxx/') and starts
+     with a section's directory;
+  3. PREFIX — the document URL's path starts with the section's directory (longest
+     prefix wins; a section given as a full URL also has to match the host). A
+     one-segment bare prefix '/hlj/' also matches a SUBDOMAIN 'hlj.<site host>'
+     (ifeng's regional channels live on hlj.ifeng.com, not under /hlj/).
+That first hit is the document's PRIMARY section: each held document is in exactly one
+primary section or in the "unattributed" row, so the counts reconcile with the site.
+
+SHARED credit (`docs_shared`, added 2026-11-30 by the section triage) is a second,
+non-exclusive count: a document also counts toward
+  * every OTHER section carrying the same label (npc declares four category codes
+    all named 地方法规, so only the first could ever match), and
+  * the section whose URL prefix it sits under, when its label credited another one
+    (Jilin's /szyw/zwlb/ listing aggregates /yaowen/: every /yaowen/ article was
+    already held when the /yaowen/ listing was walked, so that section read 0 docs
+    while we held all of it).
+`docs` INCLUDES the shared count; `docs - docs_shared` is the primary count.
+
+When neither rule matches anything the row says `match='none'`. If the site's crawler
+records no section label at all (no stored label equals any of its section names:
+people, ifeng, finmedia, chinalawtranslate store one constant or nothing) a zero
+section reads `staleness='not attributable'`, not 'no docs matched': we cannot tell
+from the stored rows which listing found a document, and the site-level newest date
+is the only freshness signal there is. Saying "no docs" there was a false alarm on
+~110 sections (docs/working/section-triage-2026-11.md).
 
 Cost: one header-only scan of `documents` plus two covering-index reads (see
 MAIN_SCAN_SQL below for why `url` must not ride along in the table scan); no SQL
@@ -82,6 +104,19 @@ _CAP_KEY_RE = re.compile(r"(^|_)(cap|max_pages|max_docs|limit)$")
 _CJK_RE = re.compile(r"[一-鿿]")
 # A trailing path component that is a listing page, not a directory of articles.
 _LISTING_TAIL_RE = re.compile(r"^(index|list|default)?[^/]*\.(s?html?|jsp|php|aspx?)$", re.I)
+# A list SURFACE (front page, feed, JSON/RSS API) rather than a directory articles live
+# under: no URL prefix rule can ever attribute a document to it.
+_SURFACE_RE = re.compile(r"(\{[a-z]\}|/api/|/api\.|\.json|\.xml|/rss|rss\.|/feed|feed\.|"
+                         r"cmsdatainterface|getlatest|/word/list|/roll/get|loadModNews|webpageCache)", re.I)
+
+
+def is_surface(sec: dict) -> bool:
+    """True when a section's configured location cannot contain article URLs: no
+    prefix at all (an opaque id / slug), the site root, or a feed/API endpoint."""
+    if _SURFACE_RE.search(sec.get("config_path") or ""):
+        return True
+    prefixes = sec.get("prefixes") or []
+    return not prefixes or all(pre == "/" for _h, pre in prefixes)
 
 STALE_DAYS = 45      # newest held document older than this -> 'stale'
 AGING_DAYS = 14
@@ -499,20 +534,35 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
     sites = {k: v for k, v in sites.items() if not k.startswith("__")}
 
     # per-site lookup structures
-    label_ix: dict[str, dict[str, int]] = {}
+    label_ix: dict[str, dict[str, list[int]]] = {}
     prefix_ix: dict[str, list[tuple[str, str, int]]] = {}
+    sub_ix: dict[str, dict[str, int]] = {}
     for sk, s in sites.items():
-        li, pi = {}, []
+        li, pi, si = {}, [], {}
         for i, sec in enumerate(s["sections"]):
             for lab in sec["labels"]:
-                if lab:
-                    li.setdefault(lab, i)
+                if lab and i not in li.get(lab, []):
+                    li.setdefault(lab, []).append(i)
             for host, pre in sec["prefixes"]:
                 pi.append((host, pre, i))
+                seg = pre.strip("/")
+                if not host and seg and "/" not in seg and re.fullmatch(r"[a-z0-9-]+", seg):
+                    si.setdefault(seg, i)          # '/hlj/' may be the subdomain hlj.
         pi.sort(key=lambda t: -len(t[1]))     # longest prefix first
-        label_ix[sk], prefix_ix[sk] = li, pi
+        label_ix[sk], prefix_ix[sk], sub_ix[sk] = li, pi, si
+
+    def prefix_hit(sk, path, host):
+        for h, pre, i in prefix_ix[sk]:
+            if path.startswith(pre) and (not h or h == host):
+                return i
+        if host and "." in host and sub_ix[sk]:
+            return sub_ix[sk].get(host.split(".", 1)[0])
+        return None
 
     sec_agg: dict[tuple, _Agg] = defaultdict(_Agg)
+    sec_shared: dict[tuple, int] = defaultdict(int)
+    labelled_sites: set[str] = set()          # sites whose stored labels name a section
+    prefixed_sites: set[str] = set()          # sites where a URL prefix matched something
     sec_how: dict[tuple, set] = defaultdict(set)
     site_agg: dict[str, _Agg] = defaultdict(_Agg)
     rest_agg: dict[str, _Agg] = defaultdict(_Agg)
@@ -531,19 +581,32 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
         sp = urlsplit(url) if url else None
         path = sp.path if sp else ""
         host = sp.netloc.lower() if sp else ""
-        hit, how = None, ""
+        hit, how, shared = None, "", []
         if sk in label_ix:
-            hit = label_ix[sk].get(label or "")
-            if hit is not None:
-                how = "label"
-            elif path:
-                for h, pre, i in prefix_ix[sk]:
-                    if path.startswith(pre) and (not h or h == host):
-                        hit, how = i, "prefix"
-                        break
+            same = label_ix[sk].get(label or "")
+            if same:
+                hit, how, shared = same[0], "label", same[1:]
+                if path:                           # its URL may sit in ANOTHER section
+                    j = prefix_hit(sk, path, host)
+                    if j is not None and j not in same:
+                        shared = shared + [j]
+            elif label and label.startswith("/"):
+                hit = prefix_hit(sk, label, "")
+                how = "label-path" if hit is not None else ""
+            if hit is None and path:
+                hit = prefix_hit(sk, path, host)
+                how = "prefix" if hit is not None else ""
         if hit is not None:
             sec_agg[(sk, hit)].add(has_body, day, crawl, url)
             sec_how[(sk, hit)].add(how)
+            if how in ("label", "label-path"):
+                labelled_sites.add(sk)
+            elif how == "prefix":
+                prefixed_sites.add(sk)
+            for j in shared:
+                sec_agg[(sk, j)].add(has_body, day, crawl, url)
+                sec_shared[(sk, j)] += 1
+                sec_how[(sk, j)].add("shared")
         else:
             rest_agg[sk].add(has_body, day, crawl, url)
             fam_agg[(sk, (host + _family(path)) if path else "(no url)")].add(has_body, day, crawl, url)
@@ -579,6 +642,7 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
                 "cap": kw.get("cap"), "match": kw.get("match", ""),
                 "docs": agg.docs, "with_body": agg.body, "newest": agg.newest,
                 "newest_crawl": agg.newest_crawl, "example_url": agg.example,
+                "docs_shared": kw.get("docs_shared", 0),
                 "staleness": kw.get("staleness") or (staleness(agg.newest, today) if agg.docs else "empty"),
             })
             rows.append(r)
@@ -595,9 +659,16 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
             for i, sec in enumerate(s["sections"]):
                 agg = sec_agg.get((sk, i), _Agg())
                 how = "+".join(sorted(sec_how.get((sk, i), ()))) or "none"
+                # Unlabelled site: a zero section is unknowable when it is a surface,
+                # or when no prefix on the site matches anything (its paths are listing
+                # locations, not article directories: people.com.cn node ids, /yjcg/*.htm).
+                empty = ("not attributable" if sa.docs and sk not in labelled_sites
+                         and (is_surface(sec) or sk not in prefixed_sites)
+                         else "no docs matched")
                 row("section", sec["section_key"], sec["name"], agg, config_path=sec["config_path"],
                     source=sec["source"], cap=sec["cap"], match=how,
-                    staleness=None if agg.docs else "no docs matched")
+                    docs_shared=sec_shared.get((sk, i), 0),
+                    staleness=None if agg.docs else empty)
         # What we hold that no configured section explains — and, for sites with no
         # section structure, the only section-level picture there is.
         ra = rest_agg.get(sk)
@@ -617,7 +688,7 @@ def build_rows(conn: sqlite3.Connection, sites: dict, sched: list[dict],
 
 COLUMNS = ["site_key", "site_name", "admin_level", "module", "schedule", "kind", "section_key",
            "name", "config_path", "source", "cap", "match", "docs", "with_body", "newest",
-           "newest_crawl", "staleness", "example_url"]
+           "newest_crawl", "staleness", "example_url", "docs_shared"]
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS section_registry (
@@ -626,7 +697,8 @@ CREATE TABLE IF NOT EXISTS section_registry (
     section_key TEXT, name TEXT, config_path TEXT, source TEXT, cap INTEGER,
     match TEXT,                  -- label | prefix | label+prefix | none | url family
     docs INTEGER, with_body INTEGER, newest TEXT, newest_crawl TEXT,
-    staleness TEXT, example_url TEXT
+    staleness TEXT, example_url TEXT,
+    docs_shared INTEGER          -- of `docs`, how many are SHARED credit (see module doc)
 );
 CREATE INDEX IF NOT EXISTS idx_section_registry_site ON section_registry(site_key);
 CREATE TABLE IF NOT EXISTS section_registry_meta (k TEXT PRIMARY KEY, v TEXT);
@@ -638,6 +710,9 @@ def write_table(db_path: Path, rows: list[dict], meta: dict) -> None:
     conn.execute("PRAGMA busy_timeout=60000")
     try:
         conn.executescript(SCHEMA)
+        have = {r[1] for r in conn.execute("PRAGMA table_info(section_registry)")}
+        if "docs_shared" not in have:         # table built before 2026-11-30
+            conn.execute("ALTER TABLE section_registry ADD COLUMN docs_shared INTEGER")
         with conn:                            # one short transaction
             conn.execute("DELETE FROM section_registry")
             conn.executemany(
@@ -685,7 +760,12 @@ def main(argv=None) -> int:
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "today": today, "sites": n_site, "sections": n_sec,
         "sites_sections_unknown": sum(1 for r in rows if r["kind"] == "unknown"),
-        "sections_no_docs": sum(1 for r in rows if r["kind"] == "section" and not r["docs"]),
+        "sections_no_docs": sum(1 for r in rows if r["kind"] == "section"
+                                and r["staleness"] == "no docs matched"),
+        "sections_unattributable": sum(1 for r in rows if r["kind"] == "section"
+                                       and r["staleness"] == "not attributable"),
+        "sections_shared_only": sum(1 for r in rows if r["kind"] == "section" and r["docs"]
+                                    and r["docs"] == r.get("docs_shared")),
         "sections_stale": sum(1 for r in rows if r["kind"] == "section" and r["staleness"] == "stale"),
         "sites_not_scheduled": sum(1 for r in rows if r["kind"] == "site" and r["schedule"] == "not scheduled"),
         "import_errors": json.dumps(errors, ensure_ascii=False),
@@ -718,6 +798,7 @@ def main(argv=None) -> int:
     print(f"section registry: {meta['sites']} sites, {meta['sections']} configured sections, "
           f"{meta['sites_sections_unknown']} sites with sections unknown, "
           f"{meta['sections_no_docs']} sections with no docs matched, "
+          f"{meta['sections_unattributable']} not attributable, "
           f"{meta['sections_stale']} stale, {meta['sites_not_scheduled']} sites not scheduled "
           f"({'written' if args.write else 'dry run'}, {meta['seconds']}s)")
     return 0
