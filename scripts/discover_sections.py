@@ -93,6 +93,7 @@ IGNORE_PATH = re.compile(r"(/search|/login|/user/|/register|/english/|/en/|/site
 # An ARTICLE, not a column: t-date, /art/YYYY/, content_N, date directories, files.
 ARTICLE_PATH = re.compile(
     r"(/t\d{8}_\d+|/art/\d{4}/|content_\d+|/c_\d{6,}|/\d{6,8}/|/20\d\d-\d\d/|/20\d\d/\d\d/|"
+    r"/20\d\d/\d{4}/|/c\d{6,}/|/content\.s?html?$|/\d{4}-\d\d-\d\d/|\$\{|"
     r"post_\d+|art_\d+_\d+|/detail|/[0-9a-f]{24,}|\.(pdf|docx?|xlsx?|zip|rar|jpe?g|png|gif|mp4|wps)$)",
     re.I)
 # Landings worth ONE hop: their own column lists are what the homepage menu hides.

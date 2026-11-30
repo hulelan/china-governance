@@ -47,6 +47,10 @@ def test_normalize_to_the_registry_key(href, want):
     "/art/2026/11/24/art_1_2.html",                          # /art/ article
     "/zcwj/content_7086500.htm",                             # content_N
     "/upload/2026/a.pdf",                                    # file
+    "/chinatax/n810219/n810724/c5248617/content.html",       # TRS content page
+    "/safe/2017/0707/6082.html",                             # /YYYY/MMDD/ article
+    "/hudongjiaoliu/gkhf/2025-12-31/37509.html",             # dated directory
+    "/${url}",                                               # an unrendered template
     "https://www.gov.cn/zhengce/",                           # another site
     "/",                                                     # the root is not a column
     "/a/b/c/d/e/",                                           # deeper than MAX_DEPTH
