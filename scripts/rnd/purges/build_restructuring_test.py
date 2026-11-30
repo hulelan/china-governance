@@ -332,6 +332,59 @@ def expand_prov(events_by_system, persons):
     return out
 
 
+def exploratory(persons, all_events, as_of, start):
+    """Diagnostics added AFTER the pre-registered run (memo Revision 2). Not pre-registered."""
+    full = expand_prov(events_index(all_events), persons)
+    s2 = expand_prov(events_index(all_events, s2_only=True), persons)
+    no2018 = expand_prov(events_index([e for e in all_events if not e["id"].startswith("plan-2018")]), persons)
+    t1 = [p for p in persons if p["tier"] == "T1"]
+    out = {}
+
+    def brief(r):
+        return {k: r[k] for k in ("n", "hits", "expected", "excess_per_person", "ci95", "p_poisson_binomial",
+                                  "p_common_shift", "p_system_permutation")}
+
+    for w in (12, 24):
+        out["T1_S2_only_%d" % w] = brief(run_window(t1, s2, w, as_of, start, rng=random.Random(SEED)))
+        out["T1_without_2018_plan_%d" % w] = brief(run_window(t1, no2018, w, as_of, start, rng=random.Random(SEED)))
+        out["T1_year_clusters_%d" % w] = brief(run_window([dict(p, cluster=p["date"][:4]) for p in t1], full, w,
+                                                          as_of, start, rng=random.Random(SEED)))
+        mil = [p for p in persons if p["system"] == "MIL" and not p["date"].startswith("2025-10")]
+        out["MIL_without_2025_10_cluster_%d" % w] = brief(run_window(mil, full, w, as_of, start, rng=random.Random(SEED)))
+        out["T2_T3_%d" % w] = brief(run_window([p for p in persons if p["tier"] != "T1"], full, w, as_of, start,
+                                               rng=random.Random(SEED)))
+        # tier contrast: permute the T1 label among eligible persons, statistic = difference in mean (hit - base)
+        el = [p for p in persons if p["t"] + w <= as_of]
+        rows = [(1 if forward_hits(p["t"], w, full.get(p["system"], [])) else 0,
+                 base_rate(full.get(p["system"], []), w, start, as_of - w)) for p in el]
+        lab0 = [p["tier"] == "T1" for p in el]
+
+        def diff(lab):
+            a = [h - b for (h, b), l in zip(rows, lab) if l]
+            c = [h - b for (h, b), l in zip(rows, lab) if not l]
+            return sum(a) / len(a) - sum(c) / len(c)
+        obs, rng, lab, ge = diff(lab0), random.Random(SEED), lab0[:], 0
+        for _ in range(N_PERM):
+            rng.shuffle(lab)
+            ge += diff(lab) >= obs
+        out["tier_contrast_%d" % w] = {"n": len(el), "n_T1": sum(lab0), "diff_excess_T1_minus_rest": round(obs, 3),
+                                       "p_one_sided_label_permutation": round(ge / N_PERM, 4)}
+    r = run_window(t1, full, 24, as_of, start, rng=random.Random(SEED), n_perm=200, n_boot=200)
+    loo = {}
+    for row in r["persons"]:
+        rr = run_window([q for q in t1 if q["name"] != row["name"]], full, 24, as_of, start,
+                        rng=random.Random(SEED), n_perm=200, n_boot=200)
+        loo[row["name"]] = {"hits": rr["hits"], "expected": rr["expected"],
+                            "p_poisson_binomial": rr["p_poisson_binomial"]}
+    out["T1_leave_one_out_24"] = loo
+    eps = {}
+    for row in r["persons"]:
+        if row["matched"]:
+            eps.setdefault("%s first match %s" % (row["system"], row["matched"][0]), []).append(row["name"])
+    out["T1_episodes_24"] = eps
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ssh")
@@ -424,11 +477,12 @@ def main():
             results[name]["forward_vs_reverse_%d" % w] = {"forward_only": only_f, "reverse_only": only_r,
                                                           "both": len(fset & rset), "p_sign_two_sided": round(p, 4)}
 
+    expl = exploratory(persons, all_events, as_of, start)
     out = {"as_of": label(as_of), "span_start": SPAN_START, "seed": SEED, "n_perm": N_PERM, "n_boot": N_BOOT,
            "n_persons": len(persons), "persons": [{k: p[k] for k in ("name", "tier", "date", "system", "date_basis")}
                                                   for p in persons],
            "events_by_system": {k: [label(x) for x in v] for k, v in sorted(full.items()) if not k.startswith("PROV:")},
-           "results": results}
+           "results": results, "exploratory_not_preregistered": expl}
     json.dump(out, open(RESULTS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(changes, open(CHANGES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(sample, open(SAMPLE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
