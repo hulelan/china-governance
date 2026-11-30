@@ -1,0 +1,14 @@
+name_cn,birth_year,baike_url,in_seed,identity,reason
+何立峰,1955,https://baike.baidu.com/item/%E4%BD%95%E7%AB%8B%E5%B3%B0/6450914,yes,中共二十届中央政治局委员、国务院副总理,the bare /item/ URL now lands on a DISAMBIGUATION page (no bio); the stored page was that list so 0 career records
+李干杰,1964,https://baike.baidu.com/item/%E6%9D%8E%E5%B9%B2%E6%9D%B0/2185917,yes,中央政治局委员、中央书记处书记、中央统战部部长,the stored page (crawled 2026-04) was a 51 KB disambiguation shell with no bio; pinned to the lemma id so a re-crawl cannot land there again
+张杰,1958,https://baike.baidu.com/item/%E5%BC%A0%E6%9D%B0/836561,yes,光物理学家、中科院院士、上海交大原校长; 17th and 18th CC alternate,the bare /item/ URL is the singer 张杰 (中国内地男歌手); the stored page was his
+黎明,1927,https://baike.baidu.com/item/%E9%BB%8E%E6%98%8E/768452,yes,原冶金工业部副部长、宝钢集团董事长; 12th CC,the bare /item/ URL is the Hong Kong singer and actor 黎明; the stored page was his
+陈杰,1965,https://baike.baidu.com/item/%E9%99%88%E6%9D%B0/3890094,yes,第二十届中央候补委员、中国工程院院士 (北理工 / 同济 / 教育部 / 哈工大),checked 2026-11-30: this IS the seed's 陈杰 (b.1965 福清; 20th CC alternate) and the stored page is right. Pinned because 479 lemmas share the name and the Shanghai 陈杰 below must never replace him
+陈杰,1969,https://baike.baidu.com/item/%E9%99%88%E6%9D%B0/9674406,no,上海市委常委、副市长 (b.1969 苏州),not a CC member and not in the seed; added for the 陈吉宁 claims batch (named by 王钢蛋 as a complainant)
+朱忠明,1972,https://baike.baidu.com/item/%E6%9C%B1%E5%BF%A0%E6%98%8E,no,上海市委副书记、市长 (from 2026-09),not in the seed; added for the 陈吉宁 claims batch
+李政,1970,https://baike.baidu.com/item/%E6%9D%8E%E6%94%BF/9451419,no,上海市委常委、浦东新区区委书记,not in the seed; added for the 陈吉宁 claims batch. Default /item/ page is this lemma today; pinned by id
+魏小东,1961,https://baike.baidu.com/item/%E9%AD%8F%E5%B0%8F%E4%B8%9C/72310,no,北京市政协原主席 (investigated 2026-06),not in the seed; added for the 陈吉宁 claims batch
+戴彬彬,1968,https://baike.baidu.com/item/%E6%88%B4%E5%BD%AC%E5%BD%AC/967101,no,陕西省副省长 (北京市政府秘书长 2021-2023),not in the seed; added for the 陈吉宁 claims batch (forecast F1)
+胡海峰,1972,https://baike.baidu.com/item/%E8%83%A1%E6%B5%B7%E5%B3%B0/5421287,no,民政部副部长,not in the seed; added for the 陈吉宁 claims batch
+陈宇剑,1970,https://baike.baidu.com/item/%E9%99%88%E5%AE%87%E5%89%91/8613510,no,上海市原副市长 (investigated 2026-06),not in the seed; added for the 陈吉宁 claims batch
+夏林茂,1970,https://baike.baidu.com/item/%E5%A4%8F%E6%9E%97%E8%8C%82/443727,yes,第二十届中央候补委员、北京市原副市长 (investigated 2026-10),the stored page (2026-04) was a disambiguation shell with no bio; 0 career records
