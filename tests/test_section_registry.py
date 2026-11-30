@@ -452,8 +452,8 @@ UNSCHEDULED_ON_PURPOSE = {
     "guizhou": "blocked from NYC: list-only 2026-11-30, 500 s, 0 rows",
     "hainan": "blocked from NYC: list-only 2026-11-30, 333 s, 0 rows",
     "hebei": "blocked from NYC: list-only 2026-11-30, 673 s, 0 rows",
-    "sichuan": "blocked: 0 docs ever (same probe as guizhou)",
-    "tianjin": "blocked: 0 docs ever (same probe as guizhou)",
+    "sichuan": "blocked from NYC: list-only 2026-11-30, 499 s, 0 rows",
+    "tianjin": "blocked or misconfigured: list-only 2026-11-30, 29 s, 0 rows (fails fast; not read)",
     "chinalawtranslate": "broken from the droplet 2026-11-30: Cloudflare 520 on all 66 category "
                          "requests (0 posts), bare /wp-json/wp/v2/posts answers 200; fix the query first",
 }
