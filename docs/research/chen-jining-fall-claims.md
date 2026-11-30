@@ -354,3 +354,149 @@ The claims-site documents were listed with (droplet, read-only):
 Co-tenure came from `overlaps` joined to `officials` by `name_cn` for the 37 names in the
 data file's scope (27 present, 10 absent), and PRC co-presence from the trigram FTS
 (`doc_search MATCH '"<term>"'`, terms of 3+ characters only, foreign_media sites excluded).
+
+## Revision 1, 2026-11-30: officials.db rebuilt, ties re-checked, 胡清 and 荣丽 scanned
+
+*Appended. Sections 1 to 9 above stand as published on 2026-11-29. This section says what moved
+and why. Code: commits `5243205` (overlap rule) and `ff65d63` (officials added). The rebuilt
+file is `/root/cg-officials/officials.new.db` on the droplet; the live `officials.db` the
+web app reads is NOT replaced by this revision.*
+
+### R1.1 What changed in officials.db
+
+**The open-ended cap.** An open post (no end date) begun more than five years before the
+crawl used to count two years. That is why 陈吉宁-龚正 was missing (section 4.3). Now such a
+post runs to the bio's own crawl date when the bio shows it is current: it is the official's
+last dated line, it is written as an open range ("2020.07-"), it carries no end of its own
+("（至2022年12月）"), it began at most ten years before the crawl, the holder is at most 70,
+and the page cites a source at most 24 months old. Otherwise the old cap stands. [officials.db,
+measured on the live file]: 18,400 overlap rows became 18,409; 9 added, 0 removed, 11
+extended. Without the page-freshness condition the same rule added 46 rows, and about half
+came from stale bios (王作安, 王安顺, 江泽林, 王晓初 had all left the post years before the crawl
+[recalled]).
+
+**Hand-check of 15 changed rows (all 9 added, 6 of the 11 extended).** 13 are consistent with
+the bios and with what is known of the posts [officials.db; recalled]. 陈吉宁-龚正 is supported
+in the corpus too: 龚正 still appears as a Shanghai 市领导 on 2026-02-04 [corpus 12727609] and
+朱忠明 became acting mayor on 2026-09-04 [corpus 900126249], after the April crawl. The 2
+failures are one pre-existing parser defect, not the new rule: a narrative line such as
+"浙江省十四届人大三次会议依法选举刘捷为浙江省人民政府省长" is filed under 浙江省人大, so 梁黎明-刘捷 and
+罗红江-王予波 are paired in a provincial people's congress neither governor sat in.
+
+**Officials added or repaired** [officials.db]. baike.baidu.com returned HTTP 403 and a 百度安全验证
+page to the crawler from both the droplet and the Mac, so the pages were read in a browser and
+loaded from that capture. 196 of the 2,155 stored pages turned out to be Baike disambiguation
+lists, not biographies; every one parsed to 0 career records. That is why 何立峰 and 李干杰 had
+none.
+
+| person | before | after |
+|---|---|---|
+| 何立峰 (id 1478) | disambiguation list, 0 records | 44 records |
+| 李干杰 (1742) | disambiguation list, 0 records | 49 records |
+| 夏林茂 (2135) | disambiguation list, 0 records | 11 records |
+| 张杰 (1503) | the singer's page | the physicist (17th and 18th CC alternate), 9 records |
+| 黎明 (640) | the singer's page | the 冶金部 / 宝钢 黎明 (12th CC), 4 records |
+| 朱忠明, 李政, 陈杰 (Shanghai), 魏小东, 戴彬彬, 胡海峰, 陈宇剑 | absent | new rows 2182 to 2188, 10 to 29 records each |
+
+**A correction to section 3, and to how this was briefed.** officials.db id 2113 陈杰 is not a
+wrong page. It is the seed's 陈杰: born 1965, a 20th CC alternate, 同济 / 教育部 / 哈工大
+[officials.db; Baike lemma 3890094]. The Shanghai 陈杰 (born 1969, 市委常委、副市长) is a second
+man and not a CC member; he is now row 2184. Section 3's statement that the two are different
+people stands. The table could not hold both until its `name_cn UNIQUE` key was replaced by
+(name_cn, birth_year).
+
+The seven new rows are not CC members. They were added because this case names them, which
+makes officials.db a less uniform sample than "the CC" for anything computed over all rows.
+
+### R1.2 Ties whose documented status changed
+
+Computed with `scripts/rnd/claims/tie_status.py` over the old and the new file [officials.db].
+Co-tenure is co-presence in one body over the same months. It is not evidence of patronage,
+alliance or enmity (`ties_meta.reading`).
+
+| tie | as published | now | claims it bears on |
+|---|---|---|---|
+| 陈吉宁-龚正 | missed (cap) | 上海市委 2022-2026, 42 months | 26 |
+| 陈吉宁-朱忠明 | corpus only | 上海市委 2024-2026, 21 months | 24 |
+| 陈吉宁-李政 | corpus only | 上海市委 2023-2026, 33 months | 24 |
+| 陈吉宁-陈杰 (Shanghai) | corpus only | 上海市委 2025-2026, 10 months | 24 |
+| 陈吉宁-魏小东 | outlet assertion only (BBC, 大纪元) | 北京市委 2017-2021, 51 months | 22, 55 |
+| 陈吉宁-夏林茂 | corpus only | 北京市委 2021-2022, 16 months | 27 |
+| 陈吉宁-戴彬彬 | corpus only | 北京市政府 2021-2022, 13 months | 17 |
+| 陈吉宁-何立峰 | not computable | 中央政治局 2022-2026 (the Politburo only, like the others) | 23 |
+| 陈吉宁-李干杰 | not computable | 环境保护部 2015-2016, 21 months; 中央政治局 2022-2026 | none |
+| 蔡奇-魏小东 | not computable | 北京市委 2017-2021, 52 months | 32, 36 |
+| 李强-龚正 (上海市委) | 2020-2022, 28 months | 2020-2022, 33 months | none |
+
+Two readings follow, both [inferred]. First, BBC's claim 55 (魏小东 and 陈吉宁 in one Beijing
+standing committee) moves from an outlet's assertion to documented co-tenure; the 2017 to 2021
+years are the four in which 魏小东 ran the Beijing 组织部. Second, 陈吉宁-李干杰 is a tie the
+memo did not list: 李干杰 was vice minister and head of the 国家核安全局 under 陈吉宁 at
+环境保护部 from 2015-02 to 2016-10. No claim in the batch names 李干杰.
+
+**Ties that did not change, and one test this revision makes possible.** Every other row of
+the `ties` list is unchanged (陈希, 蔡奇, 王小洪, 胡和平, the other Politburo pairs, the Zhejiang
+and Guangdong pairs). With 何立峰's 44 records the "闽江五虎" grouping (claim 36) is now testable
+against officials.db, and it finds **no shared body** between 何立峰 and 蔡奇, 黄坤明, 王小洪 or
+陈希 in Fujian [officials.db]. All five served in Fujian, but in different cities and
+bureaus: 何立峰 in 厦门 / 泉州 / 福州 and the 福建省委 standing committee (2001-2009), 蔡奇 in the
+省委办公厅 and 三明 (to 1999), 黄坤明 in 龙岩 (to 1999), 王小洪 in the 福州 and 漳州 public
+security bureaus and the provincial 公安厅 (to 2011). The nearest contact is one city:
+何立峰 was 福州市委书记 2000-2005 while 王小洪 was 福州市公安局局长 1998-2002 [officials.db]. That
+is co-presence in a jurisdiction, which a body-key overlap cannot see; it is not a recorded
+working relationship. 魏小东 himself has no Fujian post at all; his career runs 中编办, 河南,
+北京. Likewise 朱忠明 (claim 19, "李强的旧部") shares no body key with 李强: 朱忠明 was in the
+浙江 财政厅 / 温州 / 审计厅 while 李强 was in the 浙江省委 and 省政府 [officials.db]. Same
+province and years, not the same body.
+
+**Limits of the new rows.** 胡海峰's captured bio starts in 2009-12, so claim 41 (清华大学副秘书长
+under 陈吉宁, 2009-2010) is neither confirmed nor contradicted by officials.db. 陈宇剑's
+"2023年12月，上海市人民政府党组成员、副市长，闵行区委书记" line is parsed to 闵行区委 only, so his
+上海市政府 tenure starts at 2025-03 instead of 2023-12, and runs open to the capture date
+although he was removed on 2026-06-26 (his bio records the removal as a narrative line, not as
+an end date). Neither touches a tie in the table above.
+
+The claims verifier (`verify_claims.py --check`) was re-run after these changes: 61 of 61 claim
+quotes and 27 of 27 evidence quotes still verify [corpus]. It reads documents.db only, so it
+cannot see officials.db; the table above is its officials.db counterpart.
+
+### R1.3 胡清 and 荣丽 in the corpus (the LIKE scan section 9 asked for)
+
+Both names are two characters, invisible to the trigram index, so the scan used `LIKE` over
+`title` and `body_text_cn` on the live documents.db opened read-only [corpus, measured
+2026-11-30]:
+
+    SELECT id, site_key, date_published, title, body_text_cn FROM documents
+    WHERE title LIKE '%胡清%' OR title LIKE '%荣丽%'
+       OR body_text_cn LIKE '%胡清%' OR body_text_cn LIKE '%荣丽%';
+
+**No title contains either name.** Bodies: 胡清 in 29 documents, 荣丽 in 9. Every hit was read
+in context. **Not one government, party or PRC media document refers to 陈吉宁's wife or to
+马兴瑞's wife.** All hits that do are on claims sites.
+
+| name | site | docs | what the string is |
+|---|---|---|---|
+| 胡清 | epochtimes 4, ntdtv 3, bbc 1, secretchina 1 | 9 | 陈吉宁's wife, 2026-11-24 to 2026-11-27 (the claims batch) |
+| 胡清 | stdaily 3, fj_sthjt 2 | 5 | 胡清华: a 天津大学 AI dean, and a 福建省生态环境厅 staff member |
+| 胡清 | js_mzt 2, wuxi 1, gmrb_theory 1, xjboz 1 | 5 | longer names: 胡清莉 (a welfare-home section chief), 胡清平 (twice, two people), 胡清升 (陕西统计局) |
+| 胡清 | aisixiang 6 | 6 | 胡清瑞 (a Qing 刑部 official), 胡清虚 (a Ming Daoist), 岳飞's officer 胡清, "波斯胡清洗" (波斯胡 + 清洗, not a name), and two scholarly authors named 胡清 |
+| 胡清 | rmlt 1, szns 1, qbitai 1, cppcc 1 | 4 | other people named 胡清: an 人民大学 doctoral student, a 南山区 人大 deputy (2023), the founder and CEO of 科塞尔医疗 (2026-01), a 人民政协报 correspondent |
+| 荣丽 | epochtimes 2 | 2 | 马兴瑞's wife (2026-11-14 and 2026-11-25) |
+| 荣丽 | liuzhou 3, ndrc 1, gov 1, xinhua 1, qstheory 1 | 7 | longer names: 荣丽伟 (柳州市委常委、秘书长, all 3 liuzhou), 刘荣丽, 冯荣丽, 周荣丽, 卢荣丽 |
+
+So the corpus cannot place either woman in any official record [corpus]. One hit is worth
+naming only to rule it out: the 科塞尔医疗 founder called 胡清 (qbitai 900073928). BBC's source
+says 陈吉宁's wife left a private company for university teaching when he became minister in
+2015 [corpus 900280275, outlet text]; nothing in the corpus connects that company founder to
+her, and a shared two-character name is not evidence. Section 3's status for both names
+stands: 胡清 "resolved in the claims texts only", 荣丽 "candidate, unverified".
+
+### R1.4 Reproduce
+
+    python3 scripts/compute_overlaps.py --db COPY.db
+    python3 scripts/rnd/officials/add_from_capture.py --db COPY.db --capture baike_capture_2026-11-30.txt
+    python3 scripts/rnd/claims/tie_status.py officials.db COPY.db data/claims/chen-jining-2026.json
+    python3 scripts/rnd/claims/verify_claims.py data/claims/chen-jining-2026.json --ssh root@104.236.88.45 --check
+
+The browser capture is kept beside the rebuilt file on the droplet
+(`/root/cg-officials/baike_capture_2026-11-30.txt`), not in the repository.
