@@ -340,8 +340,9 @@ def crawl(
     limit_per_cat: int | None = None,
     only_category: str | None = None,
     dry_run: bool = False,
+    db: str | None = None,
 ) -> int:
-    conn = init_db()
+    conn = init_db(db) if db else init_db()
     if not dry_run:
         store_site(
             conn,
@@ -438,12 +439,17 @@ def main() -> None:
         help="Crawl only this category",
     )
     p.add_argument("--dry-run", action="store_true", help="Don't write to DB")
+    p.add_argument("--db", type=str, help="SQLite path (default documents.db)")
     args = p.parse_args()
-    crawl(
+    n = crawl(
         limit_per_cat=args.limit,
         only_category=args.category,
         dry_run=args.dry_run,
+        db=args.db,
     )
+    if not n and not args.dry_run:
+        # every category failing (Cloudflare 520, 2026-11-30) used to exit 0 with "0 docs"
+        raise SystemExit("chinalawtranslate: 0 posts stored (all category requests failed?)")
 
 
 if __name__ == "__main__":

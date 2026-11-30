@@ -100,3 +100,30 @@ the gap is explicit; nothing was changed for them.
 Each new section has no held rows, so its first run walks its whole listing. Do the
 first run into a separate DB and merge, then let the nightly keep it current. See the
 branch report for the exact commands and sizes.
+
+## Follow-up 2026-11-30: the mini-site sections
+
+Each was probed from the droplet with the crawler's OWN lister and body extractor
+(`probe_section.py` uses govcms's, which reads none of these), then backfilled into a
+separate DB under `/mnt/cg_work/sections2/`. Counts are the backfill, from empty.
+
+| site | section | why it needed code | backfill |
+|---|---|---|---|
+| gov | 国务院政策例行吹风会 `/xinwen/<y>zccfh/<n>/` | mini-site per briefing; transcript one link away in three templates (wzsl.htm 2017-22, wzsl/ 2023, /zccfh/…/content_N.htm 2024-); 2017-19 number 1-9 zero-padded and start at 10; the 2023 template links ANOTHER briefing's 文字实录; early 2018 frames wz.htm | 347 briefings, 346 with transcript (avg 9.9k chars), 2017-11 to 2026-09; the one gap is 2017-11-10, whose wzsl.htm 404s at the source |
+| gov | 国务院联防联控机制新闻发布会 `/xinwen/gwylflkjz<n>/` | same walker, numbered without a year | 227 pressers, all with transcript (avg 11.8k chars), 2020-02 to 2023-02 |
+| mofcom | 新闻发布会 `/xwfbh/` | rows carry no `[date]` (zcfb parser read 0 rows); date from the title, NOT the 2023 re-post URL year or the 2024-06-05 PubDate; the 2008-22 archive's text is an iframe (`xwfbhzhibo/zhibo_<n>.html`) | 489 conferences, 489 with transcript, 2007-2026 |
+| ndrc | 新闻发布会 = 网上直播 `/xwdt/wszb/` | mini-site shell, text in `wzsl/wenzi.json`; rows carry `?code=&state=123`; 408 of 500 rows are china.com.cn / gov.cn (skipped) | 92 own mini-sites, 88 with transcript (avg 9.8k chars), 2016-02 to 2026-11 |
+| ndrc | 新闻发布 `/xwdt/xwfb/` | outside `/xxgk/zcfb/`; body div has two classes | 1,000 releases, 909 with body, 2017-12 to 2026-11 |
+| mee | 新闻发布 `/ywdt/xwfb/` | picture-list template + `neiright_JPZ_GK_CP` body | 500 releases, 484 with body, 2020-01 to 2026-11 |
+| miit | 新闻发布会 (4 sub-columns) | 5.5 KB script shells; rows from the jpaas unit API named in each shell; pre-2023 pages are a stub around a `/vipchatfront/` live iframe | 260 conferences (部 62 / 国新办 96 / 吹风会 25 / 其他 77), 242 with a >500-char transcript, 2008-11 to 2026-11; a few rows link to /xwfb/bldhd/ pages that now 404 |
+| spb, mod, mfa | 新闻发布会 / 例行记者会 / 吹风会 | config only (govcms section entries) | spb 6 + mod 30 press rows (`govcms_press.db`, which also holds 58 rows of their other sections); mfa 吹风会 54 rows / 27 transcripts back to 2006 (`govcms_mfa_cfhsl.db`) |
+
+**miit is not blocked**: its press columns and article pages answer from NYC with
+6-12k-char transcripts. The anti-bot stubs CLAUDE.md records are a property of other
+miit paths, not of the site.
+
+Still missing and reachable, each needing a dialect or walker (in the YAML): moe
+(/fbh/live/ mini-sites), spc (/zixun/xiangqing/<id>.html), csrc / mct (script-rendered),
+mem / mwr (mini-sites), samr's other 司局 columns, sh 沪府任, miit 司局 columns.
+Decisions, not gaps: gov 联播 and mofcom 首页新闻发布 (duplication), gov 图解 (images),
+xinhua /world/ and /money/ (measured, see crawlers/xinhua.py).

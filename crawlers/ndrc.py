@@ -12,10 +12,12 @@ Usage:
 """
 
 import argparse
+import json
 import re
 import time
 from urllib.parse import urljoin
 
+from crawlers.press_text import div_text
 from crawlers.base import (
     REQUEST_DELAY,
     add_body_ledger_args,
@@ -46,12 +48,52 @@ SECTIONS = {
     "ghwb":   "规划文本",       # Planning Documents
     "gg":     "公告",           # Announcements
     "tz":     "通知",           # Notices
+    # Press (added 2026-11-30). Outside /xxgk/zcfb/, so they carry a full path below.
+    "xwfb":   "新闻发布",       # releases: price adjustments, meetings, readouts (40 pages)
+    "wszb":   "新闻发布会",     # 网上直播: the 委 monthly + 专题 press conferences (20 pages)
 }
+
+# Sections whose listing is NOT /xxgk/zcfb/<key>/.
+SECTION_PATHS = {
+    "xwfb": "/xwdt/xwfb/",
+    "wszb": "/xwdt/wszb/",
+}
+# Listing pages walked per NIGHTLY run (the /xxgk/zcfb/ sections walk whole, as
+# before). An explicit --max-pages overrides this: the cap guards the nightly, not
+# the operator (the pbc --max-pages lesson, CLAUDE.md).
+NIGHTLY_PAGES = {"xwfb": 2, "wszb": 1}
+NDRC_HOST = "https://www.ndrc.gov.cn/"
+
+
+def pages_to_walk(section: str, total: int, max_pages: int = 0) -> int:
+    """An explicit max_pages wins; else the section's nightly cap; else all pages."""
+    if max_pages:
+        return min(total, max_pages)
+    return min(total, NIGHTLY_PAGES.get(section, total))
+
+
+def wszb_transcript(rows: list) -> str:
+    """wzsl/wenzi.json rows -> transcript text. Each row is one speaker turn:
+    {articleTitle: speaker, articleCon: html, articleRelTime: timestamp}."""
+    out = []
+    for r in rows:
+        con = re.sub(r"<br\s*/?>", "\n", r.get("articleCon", "") or "")
+        con = re.sub(r"<[^>]+>", "", con).replace("&nbsp;", " ").strip()
+        who = (r.get("articleTitle") or "").strip()
+        if con:
+            out.append(f"{who}：{con}" if who else con)
+    return "\n".join(out)
+
+
+def wszb_clean_url(url: str) -> str:
+    """Listing rows carry WeChat-login residue (…/cjjjdfbh/?code=&state=123), which
+    turns <mini-site>/wzsl/wenzi.json into a page that is not JSON."""
+    return url.split("?", 1)[0]
 
 
 def _section_url(section: str, page: int = 0) -> str:
     """Build listing page URL for a section."""
-    base = f"https://www.ndrc.gov.cn/xxgk/zcfb/{section}/"
+    base = "https://www.ndrc.gov.cn" + SECTION_PATHS.get(section, f"/xxgk/zcfb/{section}/")
     if page == 0:
         return base + "index.html"
     return base + f"index_{page}.html"
@@ -104,7 +146,9 @@ def _extract_body(html: str) -> str:
         # Fallback: try broader match
         m = re.search(r'<div\s+class="article_con">(.*?)</div>', html, re.DOTALL)
     if not m:
-        return ""
+        # 新闻发布 pages: class="article_con article_con_title" (two classes)
+        text = div_text(html, r"\barticle_con\b")
+        return text if len(text) > 20 else ""
     content = m.group(1)
     # Replace <br> with newlines for readability
     content = re.sub(r'<br\s*/?\s*>', '\n', content)
@@ -134,7 +178,8 @@ def _extract_doc_number(title: str) -> str:
     return ""
 
 
-def crawl_section(conn, section: str, section_name: str, fetch_bodies: bool = True):
+def crawl_section(conn, section: str, section_name: str, fetch_bodies: bool = True,
+                  max_pages: int = 0):
     """Crawl all listing pages in a section and fetch document details."""
     log.info(f"--- Section: {section_name} ({section}) ---")
 
@@ -146,7 +191,7 @@ def crawl_section(conn, section: str, section_name: str, fetch_bodies: bool = Tr
         log.error(f"Failed to fetch {first_url}: {e}")
         return 0
 
-    total_pages = _get_total_pages(html)
+    total_pages = pages_to_walk(section, _get_total_pages(html), max_pages)
     log.info(f"  {total_pages} listing pages")
 
     # Parse first page
@@ -163,6 +208,12 @@ def crawl_section(conn, section: str, section_name: str, fetch_bodies: bool = Tr
             log.warning(f"  Failed page {page}: {e}")
         time.sleep(REQUEST_DELAY)
 
+    if section == "wszb":
+        # 372 of 500 rows (2026-11-30) are china.com.cn / gov.cn live pages of 国新办
+        # conferences the 委 attended: other hosts, skipped. Own mini-sites only.
+        for it in all_items:
+            it["url"] = wszb_clean_url(it["url"])
+        all_items = [it for it in all_items if it["url"].startswith(NDRC_HOST)]
     log.info(f"  Found {len(all_items)} document links")
 
     # Fetch each document
@@ -205,6 +256,15 @@ def crawl_section(conn, section: str, section_name: str, fetch_bodies: bool = Tr
                 doc_html = fetch(doc_url)
                 meta = _extract_meta(doc_html)
                 body_text = _extract_body(doc_html)
+                if section == "wszb" and doc_url.endswith("/"):
+                    # mini-site: the page is a shell, the transcript is its JSON
+                    try:
+                        rows = json.loads(fetch(doc_url + "wzsl/wenzi.json")).get("data") or []
+                        body_text = wszb_transcript(rows) or body_text
+                        if rows and rows[0].get("articleRelTime"):
+                            meta.setdefault("PubDate", rows[0]["articleRelTime"][:10])
+                    except Exception as e:  # noqa: BLE001
+                        log.warning(f"  no wenzi.json for {doc_url}: {e}")
                 publisher = meta.get("ContentSource", "")
                 doc_number = doc_number or _extract_doc_number(meta.get("ArticleTitle", ""))
                 if meta.get("PubDate"):
@@ -252,7 +312,7 @@ def crawl_section(conn, section: str, section_name: str, fetch_bodies: bool = Tr
     return stored
 
 
-def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True):
+def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True, max_pages: int = 0):
     """Crawl all (or specified) NDRC sections."""
     if sections is None:
         sections = SECTIONS
@@ -260,7 +320,7 @@ def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True):
     store_site(conn, SITE_KEY, SITE_CFG)
     total = 0
     for section, name in sections.items():
-        total += crawl_section(conn, section, name, fetch_bodies)
+        total += crawl_section(conn, section, name, fetch_bodies, max_pages=max_pages)
         time.sleep(REQUEST_DELAY)
 
     log.info(f"=== NDRC total: {total} documents ===")
@@ -273,11 +333,15 @@ def main():
     parser.add_argument("--stats", action="store_true", help="Show database stats")
     parser.add_argument("--list-only", action="store_true",
                         help="List document URLs without fetching bodies")
+    parser.add_argument("--max-pages", type=int, default=0,
+                        help="Walk at most N listing pages per section; for xwfb/wszb an "
+                             "explicit value OVERRIDES the nightly cap (backfill)")
+    parser.add_argument("--db", type=str, help="SQLite path (default documents.db)")
     add_body_ledger_args(parser)
     args = parser.parse_args()
     apply_body_ledger_args(args)
 
-    conn = init_db()
+    conn = init_db(args.db) if args.db else init_db()
 
     if args.stats:
         show_stats(conn)
@@ -285,7 +349,7 @@ def main():
         return
 
     sections = {args.section: SECTIONS[args.section]} if args.section else None
-    crawl_all(conn, sections, fetch_bodies=not args.list_only)
+    crawl_all(conn, sections, fetch_bodies=not args.list_only, max_pages=args.max_pages)
     show_stats(conn)
     conn.close()
 

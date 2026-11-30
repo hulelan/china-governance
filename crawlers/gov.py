@@ -23,10 +23,12 @@ import argparse
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
 
+from crawlers.press_text import div_text
 from crawlers.base import (
     REQUEST_DELAY,
     fetch,
@@ -84,6 +86,7 @@ FEEDS = {
         "url": "https://www.gov.cn/lianbo/fabu/TONGYONGLIEBIAODRQ.json",  # ~700 rows, 2022-10-
         "refetch_bodyless": False,
         "articles_only": True,
+        "briefings": True,      # its 吹风会 / 联防联控 mini-site rows -> crawl_briefing
     },
 }
 
@@ -471,9 +474,19 @@ def crawl_feed(conn, feed_key: str, feed: dict, fetch_bodies: bool = True):
     entries = fetch_document_list(feed["url"])
     if feed.get("articles_only"):
         kept = [e for e in entries if _ARTICLE_URL_RE.match(e.get("URL", "") or "")]
+        briefings = [e for e in entries if briefing_series_of(e.get("URL", ""))]
         log.info(f"  articles_only: kept {len(kept)} of {len(entries)} "
-                 f"(dropped external video links and mini-site index pages)")
+                 f"(dropped external video links and mini-site index pages; "
+                 f"{len(briefings)} briefing mini-sites go to the transcript walker)")
         entries = kept
+        if feed.get("briefings") and fetch_bodies:
+            tally = {}
+            for e in briefings:
+                o = crawl_briefing(conn, e["URL"], title_hint=e.get("TITLE", ""))
+                tally[o] = tally.get(o, 0) + 1
+                if o != "held":
+                    time.sleep(REQUEST_DELAY)
+            log.info(f"  briefing transcripts: {tally}")
     stored = 0
     bodies = 0
 
@@ -566,6 +579,220 @@ def crawl_feed(conn, feed_key: str, feed: dict, fetch_bodies: bool = True):
     log.info(f"=== State Council {section_name}: {stored} documents, {bodies} bodies ===")
 
 
+# ---------------------------------------------------------------------------
+# 国务院政策例行吹风会 (and the 2020-22 联防联控机制 pressers): per-briefing MINI-SITES.
+#
+# Each briefing is a mini-site /xinwen/<year>zccfh/<n>/index.htm (or
+# /xinwen/gwylflkjz<n>/index.htm). The index page is a landing page (photos, links
+# to the policy being briefed); the TRANSCRIPT is one link away, and where it lives
+# changed three times (measured from the droplet 2026-11-30):
+#   2017-2022  /xinwen/<y>zccfh/<n>/wzsl.htm            text in <div class="online_list">
+#   2023       /xinwen/<y>zccfh/<n>/wzsl/               same online_list markup
+#   2024-      /zccfh/<y>[n]zccfh/<yyyymmdd>/wzsl/...   wzsl/ (online_list) or a
+#              .../wzsl/<yyyymm>/content_<id>.htm article (#UCAP-CONTENT)
+# Numbering is sequential per year, and 2017-2019 write 1-9 ZERO-PADDED (/09/ answers,
+# /9/ is a 404) and START AT 10 (21 in 2017): every lower bare number 404s.
+# TRAP: the 2023 index template carries a stale "文字实录" link to ANOTHER briefing
+# (/xinwen/2022zccfh/6/wzsl.htm) beside its own ./wzsl/, so "the first 文字实录 link"
+# is wrong. A transcript link is accepted only under the briefing's own directory or
+# under /zccfh/ (the 2024 layout), and the "全部文字" / "查看全文" anchors win.
+# Stored URL = the transcript page; relation = briefing_index=<index url>, which is
+# also the held-check, so the nightly and the backfill never fetch a briefing twice.
+# ---------------------------------------------------------------------------
+BRIEFING_SERIES = {
+    "zccfh": {"name": "国务院政策例行吹风会",
+              "index": "https://www.gov.cn/xinwen/{year}zccfh/{n}/index.htm"},
+    "gwylflkjz": {"name": "国务院联防联控机制新闻发布会",
+                  "index": "https://www.gov.cn/xinwen/gwylflkjz{n}/index.htm"},
+}
+BRIEFING_INDEX_RE = re.compile(
+    r"^https?://www\.gov\.cn/xinwen/(?:(\d{4})zccfh/(\d+)|gwylflkjz(\d+))/index\.htm$")
+_FULL_TEXT_ANCHORS = ("全部文字", "查看全文")
+
+
+def briefing_series_of(index_url: str) -> str:
+    m = BRIEFING_INDEX_RE.match(index_url or "")
+    if not m:
+        return ""
+    return "gwylflkjz" if m.group(3) else "zccfh"
+
+
+def extract_briefing_body(html: str) -> str:
+    """Transcript text from any of the three templates: #UCAP-CONTENT (2026 article
+    pages) first, else <div class="online_list"> (2017-2025 wzsl pages)."""
+    body = _extract_body(html)
+    if body:
+        return body
+    text = div_text(html, r"\bonline_list\b")
+    return text if len(text) > 200 else ""
+
+
+def briefing_transcript_url(index_html: str, index_url: str) -> str:
+    """The transcript link of one briefing index page, or ''."""
+    own_dir = index_url.rsplit("/", 1)[0] + "/"
+    best, fallback = "", ""
+    for href, text in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', index_html, re.S):
+        text = re.sub(r"<[^>]+>|\s+", "", text)
+        full = any(a in text for a in _FULL_TEXT_ANCHORS)
+        if "wzsl" not in href and not full:
+            continue
+        url = urllib.parse.urljoin(index_url, href)
+        if not (url.startswith(own_dir) or "/zccfh/" in url):
+            continue        # another briefing's transcript (the 2023 template residue)
+        if full:
+            return url
+        if "实录" in text and not fallback:
+            fallback = url
+        if not best:
+            best = url
+    return fallback or best
+
+
+def briefing_frame_url(page_html: str, page_url: str, index_url: str) -> str:
+    """Early-2018 transcript pages (wzsl.htm) are an empty frame around wz.htm in the
+    same briefing directory; the site-wide header/footer are iframes too, so only a
+    frame inside the briefing's own directory counts."""
+    own_dir = index_url.rsplit("/", 1)[0] + "/"
+    for src in re.findall(r'<iframe\b[^>]*\bsrc="([^"]+)"', page_html, re.I):
+        url = urllib.parse.urljoin(page_url, src)
+        if url.startswith(own_dir) and url != page_url:
+            return url
+    return ""
+
+
+def briefing_meta(index_html: str, series: str) -> dict:
+    """Title + date of one briefing, from its index page."""
+    out = {"title": "", "date": ""}
+    t = re.search(r"<title>(.*?)</title>", index_html, re.S)
+    page_title = re.sub(r"\s+", "", t.group(1)).split("_")[0] if t else ""
+    d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", page_title)
+    if d:
+        out["date"] = f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}"
+    else:
+        ts = re.search(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}", index_html)
+        out["date"] = ts.group(1) if ts else ""
+    name = BRIEFING_SERIES[series]["name"]
+    plain = re.sub(r"<[^>]+>", "", index_html)
+    # 2023-: "...请X介绍Y有关情况，并答记者问。"  2018: "...介绍Y。并答记者问。"
+    topic = re.search(r"举行" + name[:6] + r"[^。]{0,200}?介绍([^。]{2,90}?)"
+                      r"(有关(?:工作)?情况|[，。]\s*并答记者问|。)", plain)
+    if topic:
+        tail = topic.group(2) if topic.group(2).startswith("有关") else ""
+        out["title"] = f"{name}介绍{topic.group(1)}{tail}"
+    else:
+        out["title"] = page_title or name
+    return out
+
+
+def _cst_ts(date_str: str) -> int:
+    from datetime import timedelta, timezone
+    try:
+        return int(datetime.strptime(date_str[:10], "%Y-%m-%d")
+                   .replace(tzinfo=timezone(timedelta(hours=8))).timestamp())
+    except ValueError:
+        return 0
+
+
+def crawl_briefing(conn, index_url: str, title_hint: str = "", fetch_bodies: bool = True) -> str:
+    """One briefing mini-site -> one stored transcript row. Returns 'held', 'stored',
+    'nobody' (stored without text), 'missing' (index 404) or 'failed'."""
+    series = briefing_series_of(index_url) or "zccfh"
+    held = conn.execute(
+        "SELECT 1 FROM documents WHERE relation = ? AND body_text_cn != ''",
+        (f"briefing_index={index_url}",)).fetchone()
+    if held:
+        return "held"
+    try:
+        index_html = fetch(index_url)
+    except urllib.error.HTTPError as e:
+        return "missing" if e.code == 404 else "failed"
+    except Exception as e:  # noqa: BLE001
+        log.warning(f"  briefing index {index_url}: {e}")
+        return "failed"
+    meta = briefing_meta(index_html, series)
+    title = title_hint or meta["title"]
+    turl = briefing_transcript_url(index_html, index_url)
+    body, page_html = "", ""
+    if turl and fetch_bodies:
+        time.sleep(REQUEST_DELAY)
+        try:
+            page_html = fetch(turl)
+            body = extract_briefing_body(page_html)
+            frame = briefing_frame_url(page_html, turl, index_url)
+            if not body and frame:   # early 2018: wzsl.htm only frames wz.htm
+                time.sleep(REQUEST_DELAY)
+                page_html, turl = fetch(frame), frame
+                body = extract_briefing_body(page_html)
+            if not body:   # a wzsl/ list page: follow its own article link
+                own = turl if turl.endswith("/") else turl.rsplit("/", 1)[0] + "/"
+                for href in re.findall(r'href="([^"]*content_\d+\.html?)"', page_html):
+                    u = urllib.parse.urljoin(turl, href)
+                    if u.startswith(own):
+                        time.sleep(REQUEST_DELAY)
+                        page_html = fetch(u)
+                        body, turl = extract_briefing_body(page_html), u
+                        break
+        except Exception as e:  # noqa: BLE001
+            log.warning(f"  transcript {turl}: {e}")
+    if not body:                       # 2018-style index pages carry the text inline
+        inline = extract_briefing_body(index_html)
+        if inline:
+            body, turl, page_html = inline, index_url, index_html
+    url = turl or index_url
+    # an earlier bodiless row of this briefing may sit under a different transcript URL
+    existing = (conn.execute("SELECT id FROM documents WHERE relation = ? AND site_key = ?",
+                             (f"briefing_index={index_url}", SITE_KEY)).fetchone()
+                or conn.execute("SELECT id FROM documents WHERE url = ? AND url != ''",
+                                (url,)).fetchone())
+    doc_id = existing[0] if existing else next_id(conn)
+    raw = save_raw_html(SITE_KEY, doc_id, page_html) if page_html else ""
+    store_document(conn, SITE_KEY, {
+        "id": doc_id, "title": title, "publisher": "国务院新闻办公室",
+        "date_published": meta["date"], "date_written": _cst_ts(meta["date"]),
+        "body_text_cn": body, "url": url,
+        "classify_main_name": BRIEFING_SERIES[series]["name"],
+        "relation": f"briefing_index={index_url}", "raw_html_path": raw,
+    })
+    conn.commit()
+    return "stored" if body else "nobody"
+
+
+def briefing_index_urls(series: str, year: int = 0, max_n: int = 260):
+    """(n, candidate index URLs) of one series (one year for zccfh), in order. For
+    zccfh 1-9 are tried bare AND zero-padded (2017-2019 pad them)."""
+    tmpl = BRIEFING_SERIES[series]["index"]
+    for n in range(1, max_n + 1):
+        forms = [str(n)] + ([f"{n:02d}"] if n < 10 and series == "zccfh" else [])
+        yield n, [tmpl.format(year=year, n=f) for f in forms]
+
+
+def crawl_briefings(conn, series: str = "zccfh", years=(), max_new: int = 0,
+                    fetch_bodies: bool = True, gap: int = 12) -> dict:
+    """Walk a series' mini-sites by number (the backfill; the nightly instead routes
+    the 新闻发布 feed's own mini-site rows through crawl_briefing). A run of `gap`
+    consecutive 404s ends a year, counted only past n=24 (2017-2019 start at 10/21)."""
+    store_site(conn, SITE_KEY, SITE_CFG)
+    tally = {}
+    for year in (years or [0]):
+        misses = 0
+        for n, urls in briefing_index_urls(series, year):
+            outcome = "missing"
+            for u in urls:
+                outcome = crawl_briefing(conn, u, fetch_bodies=fetch_bodies)
+                if outcome != "held":
+                    time.sleep(REQUEST_DELAY)
+                if outcome != "missing":
+                    break
+            tally[outcome] = tally.get(outcome, 0) + 1
+            misses = misses + 1 if outcome == "missing" else 0
+            if misses >= gap and n > 24:
+                break
+            if max_new and tally.get("stored", 0) + tally.get("nobody", 0) >= max_new:
+                break
+        log.info(f"  {series} {year or ''}: {tally}")
+    return tally
+
+
 def main():
     parser = argparse.ArgumentParser(description="State Council Policy Crawler")
     parser.add_argument("--stats", action="store_true", help="Show database stats")
@@ -584,6 +811,13 @@ def main():
                         help="With --library: stop after N stored docs (0 = no cap)")
     parser.add_argument("--feed", action="append", choices=list(FEEDS),
                         help="Crawl only this JSON feed (repeatable). Default: all of FEEDS")
+    parser.add_argument("--briefings", choices=list(BRIEFING_SERIES),
+                        help="Walk a briefing series' mini-sites by number (backfill): "
+                             "zccfh = 国务院政策例行吹风会, gwylflkjz = 联防联控机制发布会")
+    parser.add_argument("--years", default="",
+                        help="With --briefings zccfh: comma list or range, e.g. 2017-2026")
+    parser.add_argument("--max-new", type=int, default=0,
+                        help="With --briefings: stop after N new rows")
     parser.add_argument("--db", type=str, help="Path to SQLite database (default: documents.db)")
     args = parser.parse_args()
 
@@ -591,6 +825,18 @@ def main():
 
     if args.stats:
         show_stats(conn)
+        conn.close()
+        return
+
+    if args.briefings:
+        years = []
+        for part in filter(None, args.years.split(",")):
+            a, _, b = part.partition("-")
+            years += list(range(int(a), int(b or a) + 1))
+        if args.briefings == "zccfh" and not years:
+            years = [datetime.now().year]
+        crawl_briefings(conn, args.briefings, years if args.briefings == "zccfh" else (),
+                        max_new=args.max_new, fetch_bodies=not args.list_only)
         conn.close()
         return
 

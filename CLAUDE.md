@@ -322,6 +322,14 @@ python3 -m crawlers.gkmlpt --stats              # Show DB stats
 python3 -m crawlers.ndrc                        # NDRC crawler
 python3 -m crawlers.gov                         # State Council crawler
 python3 -m crawlers.gov --feed yaowen          # one feed of gov.FEEDS: zuixin 政策文件 / yaowen 要闻 / fabu 新闻发布
+python3 -m crawlers.gov --briefings zccfh --years 2017-2026 --db X.db   # 国务院政策例行吹风会 transcripts by mini-site number
+python3 -m crawlers.gov --briefings gwylflkjz --db X.db                  # 2020-22 联防联控机制 pressers (nightly: the fabu feed routes its own mini-site rows)
+python3 -m crawlers.mofcom --section xwfbh --max-pages 33 --db X.db     # 商务部例行新闻发布会, whole column (489, 2007-); nightly = incremental
+python3 -m crawlers.ndrc --section wszb --max-pages 20 --db X.db        # 发改委 新闻发布会 (wzsl/wenzi.json); `xwfb` = 新闻发布. Nightly caps 1 / 2 pages
+python3 -m crawlers.mee --section xwfb --max-pages 84 --db X.db         # 生态环境部 新闻发布 (例行发布会实录); nightly_pages 2
+python3 -m crawlers.miit --section xwfbh_gxb --max-pages 5 --db X.db    # 工信部 新闻发布会 columns xwfbh_bu/gxb/cfh/qt (jpaas unit API); nightly 1 page
+# Press transcripts are mini-sites, not articles; the per-crawler traps are pinned in
+# tests/test_press_sections.py and listed in docs/working/press-conference-coverage.md.
 python3 scripts/build_section_registry.py --dry-run --site samr   # configured sections vs held, one site
 python3 scripts/build_section_registry.py --write                 # rebuild section_registry (nightly Phase 2c)
 python3 scripts/rnd/discovery/probe_section.py <list-url>         # DROPLET: rows / held / body lengths, writes nothing

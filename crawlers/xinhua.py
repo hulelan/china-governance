@@ -85,6 +85,12 @@ BROWSER_UA = (
 #     finance   d6a9…  1,000 items back to 2024-03    + 3c67… the 50 newest
 #     info      ecad…  1,000 items back to 2024-06
 #     legal     09a5…  1,000 items back to 2025-09
+#     local     5c59…  1,000 items back to 2025-10-14 (~4/day, 94% /local/)   [2026-11-30]
+#     comments  8e0f…  1,000 items back to 2025-07-30 (~3.8/day, 100% /comments/: 新华网评)
+# NOT added, measured the same day: /world/ (main list 8d52…, ~15/day of foreign news,
+# 2026-09-23 onward; not Chinese governance and the volume would triple the tier) and
+# /money/ (a173…/725e…, ~3/day, a mix of 金融 news and bank/insurer advertorials such as
+# 中华财险…理赔服务纪实; the financial press is already the finmedia tiers' job).
 # So the first run is a ~4,000-document backfill. MAX_NEW_PER_SECTION bounds a
 # nightly run; `--max-new 0` lifts it for the one-time backfill (run that with
 # --db into a separate file). `general` is listed FIRST for the same reason:
@@ -142,6 +148,17 @@ SECTIONS = {
         "name": "法治 (Legal channel)",
         "path_prefix": "legal",
         "datasource_id": "09a5e1e961ce4763bdb58e87a80363c5",
+    },
+    # Added 2026-11-30 (see the sizing table above).
+    "local": {
+        "name": "地方 (Local channel)",
+        "path_prefix": "local",
+        "datasource_id": "5c5939c2f07b4d9c96de44dad32eadc8",
+    },
+    "comments": {
+        "name": "评论 (Commentary: 新华网评 / 新华时评)",
+        "path_prefix": "comments",
+        "datasource_id": "8e0f870f8f8b4643a239608debe7f2ee",
     },
 }
 

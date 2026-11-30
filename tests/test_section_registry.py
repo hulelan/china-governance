@@ -430,11 +430,8 @@ def test_real_schedule_no_configured_central_ministry_is_left_unscheduled(real):
     sched = reg.parse_schedule(reg.DAILY_SYNC.read_text())
     deliberate = {
         "npc": "one-off metadata load of the national laws database",
-        "cnipa": "open: configured, never scheduled (found 2026-11-25)",
-        "dangyuan": "open: configured, never scheduled (found 2026-11-25)",
-        "mod": "open: configured, never scheduled (found 2026-11-25)",
-        "mohurd": "govmirror: gov.cn library mirror, run by hand",
-        "mca": "govmirror", "mnr": "govmirror", "nhc": "govmirror",
+        # cnipa + dangyuan: nightly since 2026-11-30. mod: nightly via the city3 group.
+        # mohurd/mca/mnr/nhc (govmirror): weekly since 2026-11-30.
     }
     off = {k for k, s in real.items()
            if s["admin_level"] == "central" and reg.schedule_for(s, sched) == "not scheduled"}
@@ -442,6 +439,35 @@ def test_real_schedule_no_configured_central_ministry_is_left_unscheduled(real):
     for k in ("samr", "gov", "mfa", "nea", "mofcom", "nda"):
         assert reg.schedule_for(real[k], sched) == "nightly", k
     assert reg.schedule_for(real["moe"], sched) == "weekly"
+
+
+# Every site still off the schedule, at ANY level, with the measured reason
+# (2026-11-30). A new unscheduled site fails here until someone writes its reason.
+UNSCHEDULED_ON_PURPOSE = {
+    "npc": "one-off metadata load of the national laws database; bodies need a CN vantage",
+    "caixin": "finmedia tier 3: hard paywall, rows would carry only the lede teaser",
+    "ccdi": "blocked: every path is a Wangsu seccaptcha slider page (typ=blacklist) from droplet and Mac",
+    # provinces: 0 docs ever held; a list-only run from the droplet on 2026-11-30 timed
+    # out section after section and stored 0 rows (guizhou 500 s, hainan 333 s, hebei 673 s)
+    "guizhou": "blocked from NYC: list-only 2026-11-30, 500 s, 0 rows",
+    "hainan": "blocked from NYC: list-only 2026-11-30, 333 s, 0 rows",
+    "hebei": "blocked from NYC: list-only 2026-11-30, 673 s, 0 rows",
+    "sichuan": "blocked from NYC: list-only 2026-11-30, 499 s, 0 rows",
+    "tianjin": "blocked or misconfigured: list-only 2026-11-30, 29 s, 0 rows (fails fast; not read)",
+    "chinalawtranslate": "broken from the droplet 2026-11-30: Cloudflare 520 on all 66 category "
+                         "requests (0 posts), bare /wp-json/wp/v2/posts answers 200; fix the query first",
+}
+
+
+def test_real_schedule_every_unscheduled_site_has_a_reason(real):
+    sched = reg.parse_schedule(reg.DAILY_SYNC.read_text())
+    off = {k for k, s in real.items() if isinstance(s, dict) and "module" in s
+           and reg.schedule_for(s, sched) == "not scheduled"}
+    assert off - set(UNSCHEDULED_ON_PURPOSE) == set(), f"unscheduled with no reason: {off - set(UNSCHEDULED_ON_PURPOSE)}"
+    for k in ("cnipa", "dangyuan", "mod"):
+        assert reg.schedule_for(real[k], sched) == "nightly", k
+    for k in ("amr", "cast", "cass", "isc", "sz_gazette", "mohurd"):
+        assert reg.schedule_for(real[k], sched) == "weekly", k
 
 
 # --------------------------------------------------------------------------- #
