@@ -87,3 +87,25 @@ def test_plan_tagging_needs_keyword_and_verb():
     ev = brt.tag_plans(changes, docs)
     assert sorted(e["systems"][0] for e in ev) == ["MIL", "PROV"]     # 统战 sentence has no verb
     assert all(e["evidence"][0]["quote"] in docs["1"]["body"] for e in ev)
+
+
+def test_person_span_sets_base_rate_and_shift_range():
+    # Revision 3: a tier sampled only in months 40..59 gets its base rate over that span.
+    as_of, start = 100, 0
+    ev = {"PROV:x": [50]}
+    p = {"name": "a", "t": 45, "system": "PROV:x", "cluster": "45", "span": (40, 59)}
+    r = brt.run_window([p], ev, 12, as_of, start, rng=random.Random(1), n_perm=50, n_boot=50)
+    assert r["persons"][0]["base_rate"] == round(brt.base_rate([50], 12, 40, 59), 3)   # 10/20
+    assert r["expected"] == 0.5
+    # common shift stays inside 40..59: months 40..49 have the event ahead, 50..59 do not
+    assert r["p_common_shift"] == 0.5
+
+
+def test_no_span_is_the_preregistered_global_span():
+    as_of, start = 100, 0
+    ev = {"MIL": [30, 70]}
+    base = [{"name": str(i), "t": 20 + 7 * i, "system": "MIL", "cluster": str(i)} for i in range(6)]
+    a = brt.run_window(base, ev, 12, as_of, start, rng=random.Random(3), n_perm=100, n_boot=100)
+    b = brt.run_window([dict(p, span=(start, None)) for p in base], ev, 12, as_of, start,
+                       rng=random.Random(3), n_perm=100, n_boot=100)
+    assert a == b

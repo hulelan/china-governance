@@ -320,3 +320,241 @@ against the Ministry of National Defense's own releases.
 - The sharpest reading the data supports: **the removals at the very top coincided with the
   opening phase of each reform cycle, and the mass removals below them did not.** Whether rank,
   timing within the leadership term, or both is doing the work cannot be told from 11 cases.
+
+## Revision 3, 2026-11-30: pre-registration of the 2017-2022 extension (written and committed before any extended-sample result was computed)
+
+Recorded as a revision because sections 1 and 2 are not edited. At the time of this commit the
+extended sample and the event list are fixed in `fall_sample.json` and
+`institutional_changes.json`, and no fall in the extended sample has been matched to any event.
+The only runs made after Revision 2 are a reproduction of the Revision 2 results by the
+modified script (byte-identical output) and synthetic unit tests.
+
+### 3.1 What was added, and from where
+
+- **In all, 127 persons are added (18 T3, 109 T4), for 193 in the extended sample** [inferred].
+- **T3 extension, CC expellees of the missing plenums.** The 18th CC Seventh Plenum confirmed 12
+  expulsions (孙政才 is already T1, so 11 are new) [web, not in corpus:
+  gov.cn/zhuanti/2017-10/14/content_5231758.htm, quote "确认中央政治局之前作出的给予孙政才、黄兴国、
+  孙怀山、吴爱英、苏树林、王三运、项俊波、王建平、田修思、李云峰、杨崇勇、莫建成开除党籍处分"; ingested to
+  the scratch DB]. The 19th CC Seventh Plenum confirmed 3 (傅政华, 沈德咏, 张敬华) [corpus 900269692]. Fall dates
+  come from the CCDI investigation notices (Internet Archive copies and reprints); for 吴爱英,
+  王建平 and 田修思 no notice before the plenum was found and the plenum date is a late-bound
+  fallback, as for the five of section 1.3.
+  The 19th CC Third, Fourth and Fifth Plenum communiques were fetched from gov.cn and confirm no
+  expulsion (the Fourth gives 刘士余 留党察看); the Sixth is held [corpus 900220120] and has none.
+  The 19th CC First and Second Plenums were not checked [recalled: none]. So the 19th Central
+  Committee lost only 3 members by plenum-confirmed expulsion, all in 2021 to 2022.
+- **T4, a new tier: centrally managed cadres (中管干部) expelled from the Party whose fall is in
+  2017-01 to 2022-12, not already in T1 to T3.** **109 persons**: 13 with a fall in 2017, 22 in 2018, 17 in 2019, 17 in 2020, 17 in 2021, 23 in 2022; 9 at 正部级 and 100 at 副部级; by system 81 PROV, 5 FIN, 4 SOE_OTHER, 3 DISC, 3 POLLEG, 2 each PROP, SOE, MKTREG, NDRC, 1 each MOF, MASS, TRANSPORT, INDUSTRY, EDU [inferred, counted from `fall_sample.json`]. Enumerated from the two English
+  Wikipedia lists of officials implicated in the campaign (2012-2017 and 2017-2022, raw wikitext of
+  2026-11-30), which list only CCDI-opened cases at 副部级 and above. Wikipedia is the enumeration
+  aid only: every row was re-sourced to an official text, the CCDI or Xinhua release as reprinted
+  on news.cn, xinhuanet.com, people.com.cn, 12371.cn, chinanews, cctv, gov.cn or thepaper, or, where
+  no reprint was found, an Internet Archive copy of the ccdi.gov.cn page (ccdi.gov.cn itself was not
+  contacted). Each row carries a first-action URL and an expulsion URL, each with a quote checked
+  as an exact substring of the fetched page on 2026-11-30. Reprints on mapped hosts (165 pages)
+  were ingested into the scratch DB `/mnt/cg_work/purges/documents_purges.db` (not merged) and
+  are labelled [scratch db]; the script re-verifies all 176 such quotes against that DB (0
+  failures). 93 quotes rest on Internet Archive copies and are labelled [web, not in corpus].
+  **This is not a census.** Wikipedia omits some cases (苟仲文, 2022, is one we know of), and the
+  military is absent: below the CC, PLA cases of 2017 to 2022 were not announced case by case.
+- **The 17 undated Fifth Plenum persons.** An official action earlier than the plenum was found for
+  4 (张林 and 李伟, removed as NPC deputies, announced 2025-09-12 and 2026-02-26; 李云泽, removed by
+  the Sichuan congress, announced 2026-06-26; 钟绍军, announced 2026-08-28) [web, not in corpus:
+  npc.gov.cn and news.cn announcements]. Only 张林 and 李伟 fall early enough to enter any window.
+  The other 13 have no official trace before the plenum that we could find and stay excluded.
+
+### 3.2 Rules fixed now, before any result
+
+1. **Tier span.** T4 falls can only occur in 2017-01 to 2022-12, so a T4 person's base rate, and
+   his placebo dates under the common-shift null, run over that span, not over 2012-11 onward.
+   Without this the T4 base rate would be computed over a calendar in which T4 falls could not
+   occur, and the 2018 and 2023 provincial rounds (2 events in 72 sampled months against 2 in
+   157) would read as an excess that is a property of the sampling window. The uniform-span run
+   is reported as a sensitivity cell. Code: `run_window` `span`; test
+   `test_person_span_sets_base_rate_and_shift_range`, and `test_no_span_is_the_preregistered_global_span`
+   pins that the original run is unchanged.
+2. **New central systems** for posts the section 1.3 list did not cover: PROP (propaganda, CAC,
+   press and broadcasting, culture and tourism), NATRES, MKTREG (market regulation, quality
+   inspection, food and drugs, IP), NPC (an NPC sinecure held more than 3 years after the line
+   post), MASS (科协 and other mass organisations), NDRC (incl. the grain reserve bureau), SOE_OTHER
+   (non-energy, non-financial central SOEs). Their keywords are in `institutional_changes.json`; the
+   plans are tagged for them by the unchanged clause rule. SOE_OTHER has no events and its persons
+   contribute nothing to H or to E.
+3. **Readings of the 1.3 rules, made explicit.** A sinecure defers to the line post when the fall is
+   within 3 years of LEAVING the line post. A retired person, including one described as having
+   once held (曾任) a sinecure, takes his last line post. A provincial court, procuratorate or
+   public-security post is PROV. A university run by the Ministry of Education is EDU even when it
+   carries a city name. Every rule assignment and the four hand overrides, each with a reason, are in
+   `fall_sample.json` (`system_basis`).
+4. **A removal the source states as a resignation is not an action against the person.** The fall
+   date then falls back to the expulsion announcement and is flagged `expulsion fallback` (one
+   person, 陈国强). The fallback-dropped sensitivity cell drops these and the plenum fallbacks.
+5. **Non-expelled persons are not T4.** T4 is defined by expulsion. Six sourced persons given
+   留党察看 or 撤销党内职务 (陈质枫, 刘士余, 李庆奎, 赵仕杰, 李佳, 李泽峰) are listed in
+   `rev3_excluded`; six 2017 rows Wikipedia itself records as not expelled (李立国, 杨焕宁, 陈传书,
+   窦玉沛, 李建波, 王仲田) were not sourced.
+6. **The military gap (memo 2.5), hand-checked.** All 390 Ministry of National Defense releases
+   from 2025-09-10 to 2026-11-30 in four sections (例行新闻发布, 权威发布, 例行记者会, 专题记者会)
+   were fetched and every sentence with a structural phrase read. One candidate: the October 2026
+   regular press conference reports a CMC decision that some academies' internal colleges are
+   "新组建或改建" and that 士官学校 become 军士（警士）学院 [scratch db, mod.gov.cn
+   .../lxjzh_246940/16496949.html, quote "新组建或改建部分内设学院"]. **Decision: excluded from the
+   primary event list** under section 1.4, because it creates and renames sub-units inside academies,
+   not a service, theatre, CMC organ, the PAP, or a unit at academy level (the 2017-07 precedent
+   re-formed whole academies). It enters only the sensitivity cells `ext_*_with_mil_2026_10`. It is
+   decisive for those cells: 2026-10 is exactly 12 months after the 2025-10-17 cluster.
+7. **The three judgment calls of 2.6, resolved.** All three stay as assigned, because the
+   pre-registered rule decides each and the alternatives were checked to move no cell: 马兴瑞 (fell
+   2026-04, eligible only at 6 months) held 中央农村工作领导小组副组长 at the fall, which is not a
+   sinecure under the 1.3 definition (an NPC or CPPCC committee post or CPPCC seat), so AGRI; neither
+   AGRI nor PROV:xj has an event in 2026-05 to 2026-10. 易会满 (fell 2025-09) left the CSRC 19 months
+   before, within 3 years, so FIN; neither FIN nor UF has an event after 2025-09. 孙绍骋 (fell
+   2026-01) left Inner Mongolia within 3 years, so PROV:nm; neither PROV nor NPC has an event after
+   2026-01. Recorded per person in `fall_sample.json` (`judgment_call`).
+
+### 3.3 Tests and predictions
+
+**P6, extended pooled test (primary for the extension).** All tiers, T4 on its span, W = 12,
+forward, p from the common-shift null. Prediction: **H1 not supported**, excess within ±0.10 per
+person and p ≥ 0.05, as in 2.2. Reason: the extension adds mostly provincial deputies, whose own
+system restructures only in the 2018 and 2023 rounds, and on its own span the base rate already
+prices that calendar.
+Secondary cells, all reported: W = 6 and 24; the reverse direction; `ext_all_uniform_span`
+(every person on the 2012-11 span); `ext_excl_fallback_dates`; `ext_corpus_events_only`;
+`ext_T1_T2_T3` (the original tiers with the rev3 T3 rows); `ext_T3_rev3_only`; `ext_T4`;
+`ext_MIL`, `ext_PROV`, `ext_other_central`; `ext_all_with_mil_2026_10` and
+`ext_MIL_with_mil_2026_10` (the hand-check candidate of 3.2 point 6). Output:
+`data/purges/restructuring_results_ext.json`, by `build_restructuring_test.py --extended`.
+
+**P7, confirmatory out-of-sample test of the rank finding of 2.4.** The 2.4 lead was found on
+副国级+ falls. There is no 副国级+ fall in 2017 to 2022 outside the sample already used (孙政才 and
+杨晶 are T1, 房峰辉 and 张阳 T2), so a test on new 副国级+ falls is impossible. The hypothesis is
+therefore tested at the highest rank the new falls contain: **persons new in Revision 3, fall in
+2017-01 to 2022-12, rank 正部级 or above** (cell `oos_top`, 17 persons: 9 T4 and 8 T3 rev3), with base rates and
+placebo shifts over 2017-01 to 2022-12.
+- Primary cell: **forward, W = 24**, the window of the 2.4 lead.
+- **Supported** if the excess per person is ≥ +0.15 AND p (common shift) ≤ 0.10.
+  **Refuted** if the excess is ≤ 0. **Inconclusive** otherwise.
+- Secondary: W = 12; the contrast of `oos_top` against `oos_rest` (副部级) by label permutation;
+  the forward-versus-reverse sign test.
+- **Prediction: not supported** (refuted or inconclusive). Reason: point 4 of 2.4, the term-start
+  confound. If rank itself mattered, the top new falls of 2019 to 2021, far from any plan, would
+  hit; we expect them to miss, and the top falls of 2017 and 2022 to hit only where a plan follows.
+- The four in-sample 2017-2018 top persons are reported separately (`in_sample_top_2017_2022`) and
+  are not part of the test.
+
+**P8, term timing, descriptive.** Among new falls of 2019-01 to 2021-02 (no comprehensive plan
+within 24 months ahead for any system), forward hits at W = 12 will come only from the SOE (2019-12)
+and AGRI (2021-02) targeted events; we predict at most 3 such hits.
+
+Code and data frozen by this commit: `scripts/rnd/purges/build_fall_extension.py` (assembles
+T3 rev3 and T4 from the sourcing files, applies the system rules and overrides),
+`build_restructuring_test.py` (`--extended`, `span`, `verify_scratch`), `fall_sample.json`,
+`institutional_changes.json`; `scripts/ingest_urls.py` gained explicit host rows for the
+people.com.cn channels, two Xinhua regional hosts, m.news.cctv.com and www.mod.gov.cn.
+
+Anything learned after this commit is appended as Revision 4.
+
+## Revision 4, 2026-11-30: results of the 2017-2022 extension
+
+Run once, after the Revision 3 commit (f415211), by `build_restructuring_test.py --extended`;
+output `data/purges/restructuring_results_ext.json`. Every number in this section is
+**[inferred]**, computed from the frozen inputs, whose own labels are given in Revision 3. The
+quote check passed with 0 failures (70 corpus, 27 officials.db, 176 scratch db).
+
+### 4.1 P6, the extended pooled test: null, as predicted
+
+193 persons; censoring leaves 190 eligible at 6 months, 180 at 12 and 162 at 24.
+
+| window, forward | n | H | E | excess per person (95% CI) | p, common shift | p, Poisson-binomial |
+|---|---|---|---|---|---|---|
+| 6 months | 190 | 20 | 27.3 | −0.04 (−0.09 to 0.03) | 0.82 | 0.95 |
+| **12 months (primary)** | **180** | **48** | **49.4** | **−0.01 (−0.11 to 0.10)** | **0.61** | 0.63 |
+| 24 months | 162 | 81 | 74.3 | +0.04 (−0.07 to 0.15) | 0.12 | 0.16 |
+
+**P6 held.** Adding 127 falls, 109 of them below the Central Committee, leaves the answer of 2.2
+unchanged: falls are not followed by restructuring of the fallen official's own system more
+often than the calendar predicts. The reverse direction is also at base (33 of 180 against 35.5
+at 12 months). Persons with a change on one side only split 40 after and 25 before at 12 months
+(sign test p = 0.08), a lean toward "after" that does not reach the pre-registered standard.
+
+The new tier alone is flat: T4, 28 of 109 against 31.6 at 12 months (−0.03, p shift 0.89) and
+51 against 51.1 at 24. So is PROV, the bulk of it (24 of 109 against 29.0 at 12 months).
+
+**The span rule of 3.2 point 1 mattered, in the direction stated before the run.** With every
+person on the 2012-11 span (`ext_all_uniform_span`) the same falls read as an excess: +0.07 at 12
+months (48 against 34.8, p shift 0.08) and +0.14 at 24 (81 against 58.8, p shift 0.04). That
+excess is a property of the sampling window, which holds two provincial rounds in six years
+against two in thirteen, not of the falls.
+
+### 4.2 P7, the confirmatory out-of-sample rank test: inconclusive
+
+`oos_top`: the 17 new persons at 正部级 or above with a fall in 2017-01 to 2022-12, on that span.
+
+| window, forward | n | H | E | excess (95% CI) | p, common shift | p, Poisson-binomial | reverse H / E |
+|---|---|---|---|---|---|---|---|
+| 12 months | 17 | 10 | 5.1 | +0.29 (−0.01 to 0.53) | 0.07 | 0.01 | 4 / 3.7 |
+| **24 months (primary)** | **17** | **12** | **8.1** | **+0.23 (−0.03 to 0.43)** | **0.25** | 0.04 | 7 / 7.0 |
+
+By the pre-registered rule (supported if excess ≥ +0.15 AND p shift ≤ 0.10; refuted if excess
+≤ 0) the primary cell is **inconclusive**: the excess clears the bar, the clustering-robust p does
+not. **P7 as predicted ("not supported") held, but only in its weaker branch:** the direction of
+the 2.4 lead replicated out of sample, and the test that respects the clustering of falls could
+not distinguish it from calendar alignment. The secondary contrast against the 103 new 副部级
+falls on the same span (`oos_rest`, +0.02 at 24 months) is positive at every window
+(difference in excess +0.18, +0.31, +0.21 at 6, 12 and 24 months; one-sided label-permutation p
+0.03, 0.006, 0.05), with the exchangeability caveat of 2.4 point 5.
+
+**Where the top-rank hits fall, which is the reason the common-shift p stays high:**
+
+| fall | top-rank persons | hits at 24 months |
+|---|---|---|
+| 2017-03 to 2018-09 | 孙怀山, 王三运, 项俊波, 吴爱英, 王建平, 田修思, 鲁炜, 刘新齐, 努尔·白克力 | 9 of 9 (the 2017-07 to 2018-03 changes and, for 努尔·白克力, the 2019-12 pipeline company) |
+| 2019-01 to 2021-02 | 赵正永, 秦光荣, 胡怀邦, 王富玉 | 0 of 4 |
+| 2021-10 to 2022-07 | 傅政华, 沈德咏, 肖亚庆, 盛光祖 | 3 of 4 (the 2023 plan; 盛光祖's TRANSPORT is not tagged by it) |
+
+Every top-rank hit is a fall in the eighteen months before a comprehensive plan, and every
+top-rank fall in the middle of the term misses. That is the pattern the prediction named (P7,
+reason) and point 4 of 2.4 described. What makes rank look predictive is that **the top falls
+are bunched in the run-up to a Party congress**: 8 of the 17 fell in 2017, against 13 of the 103
+副部级 falls [inferred]. The 18th Central Committee's own members were removed before the 19th
+Congress and confirmed at its last plenum, and the 2018 plan followed five months later. Rank
+and timing within the term are confounded in these data, and the common-shift null, which keeps
+the bunching, cannot separate them. Three of the nine 2017 hits rest on the plenum-fallback date
+(吴爱英, 王建平, 田修思); without them 9 of 14 hit against 7.0 expected [inferred, exploratory].
+
+### 4.3 P8 and the other cells
+
+- **P8 held**: of 38 new falls between 2019-01 and 2021-02, one has an own-system change within
+  12 months (云公民, SOE, 2019-12 pipeline company).
+- The original tiers with their 18 new rows (`ext_T1_T2_T3`): +0.03 at 12 months (p shift 0.41),
+  +0.13 at 24 (30 of 53 against 23.3, p shift 0.03). The 24-month cell is driven by the new
+  18-7 and 19-7 expellees (`ext_T3_rev3_only`: 13 of 14 hit within 24 months against 5.8
+  expected), who are the same pre-congress bunch as in 4.2. It is a secondary cell and is read
+  the same way.
+- Central systems other than MIL and PROV: +0.19 at 24 months (26 of 44 against 17.7, p shift
+  0.01); in this sample central officials, too, are concentrated in 2017 and 2021-22.
+- **The military hand-check candidate (3.2 point 6) is decisive for MIL, not for the pool.**
+  With the October 2026 academy decision counted, MIL at 12 months goes from 8 of 23 (−0.05) to
+  16 of 23 against 9.5 (+0.28, p shift 0.14), because it lands exactly 12 months after the
+  2025-10-17 cluster; the pooled 12-month cell goes from −0.01 to +0.03 (p shift 0.19). Under the
+  section 1.4 rule it stays excluded, so section 2.5 stands with a qualification: the MND did
+  announce a CMC structural decision in the twelfth month, below the level the rule counts.
+- Dropping the four fallback-dated persons, or using corpus-verified events only, moves the
+  12-month pooled excess by at most 0.005.
+
+### 4.4 Headline
+
+- **With 2017 to 2022 added, the pooled answer is still null**: 48 of 180 falls followed within
+  12 months by an own-system restructuring against 49.4 expected, excess −0.01 (−0.11 to 0.10),
+  p 0.61 [inferred].
+- **The rank lead of 2.4 replicates in direction out of sample but not in significance**: 12 of
+  17 new 正部级+ falls followed within 24 months against 8.1 expected, excess +0.23, p 0.25 on
+  the clustering-robust null; inconclusive by the pre-registered rule [inferred].
+- **The data point to timing, not rank**: every top-rank hit is a fall shortly before a
+  comprehensive plan, every mid-term top-rank fall misses, and top-rank falls are bunched before
+  congresses. Separating rank from term timing needs top-rank falls in mid-term years, and the
+  record has few: 4 in 2019 to 2021 here [inferred].
+- **Not a census**, as Revision 3 says: Wikipedia-enumerated CCDI cases at 副部级+, no PLA
+  officers below the CC, and 13 Fifth Plenum expellees still undated.
