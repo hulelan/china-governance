@@ -11,7 +11,8 @@
   ],
   "keyword_revisions": [
    "2026-11-30, before any result was computed: S1 tagging moved from sentence to clause level (keyword and verb must share a clause split on ，：), because sentence level tagged 2023 UF and POLLEG from the plan's preamble.",
-   "2026-11-30, same reason: 依法治国 removed from the POLLEG keywords; it matched the 2023 plan's statement of principles (坚持全面依法治国的原则) rather than any political-legal body."
+   "2026-11-30, same reason: 依法治国 removed from the POLLEG keywords; it matched the 2023 plan's statement of principles (坚持全面依法治国的原则) rather than any political-legal body.",
+   "2026-11-30, Revision 3, before any extended-sample result: keyword sets added for seven central systems needed by T4 posts (PROP, NATRES, MKTREG, NPC, MASS, NDRC, MOF). They are tagged from the plan texts by the same clause rule; no S2 sweep was made for them beyond the original title sweep, which covered all central bodies. SOE_OTHER (non-energy, non-financial central SOEs) has no keywords and no events, so its persons add nothing to H or E."
   ]
  },
  "structural_verbs": [
@@ -126,6 +127,49 @@
    "教育部",
    "科学技术部",
    "科技部"
+  ],
+  "PROP": [
+   "宣传部",
+   "新闻出版",
+   "广播电视",
+   "电影",
+   "网信",
+   "网络安全和信息化",
+   "文化和旅游"
+  ],
+  "NATRES": [
+   "自然资源部",
+   "国土资源",
+   "生态环境部",
+   "环境保护部",
+   "林业",
+   "草原局",
+   "海洋局"
+  ],
+  "MKTREG": [
+   "市场监督管理",
+   "质量监督检验检疫",
+   "工商行政管理",
+   "食品药品监督",
+   "知识产权局"
+  ],
+  "NPC": [
+   "全国人大"
+  ],
+  "MASS": [
+   "科学技术协会",
+   "总工会",
+   "共青团",
+   "妇联"
+  ],
+  "NDRC": [
+   "发展和改革委员会",
+   "发展改革委",
+   "粮食和物资储备",
+   "粮食局"
+  ],
+  "MOF": [
+   "财政部"
   ]
  },
  "prov_keyword": "地方机构改革",
@@ -503,9 +547,70 @@
    ],
    "date_basis": "corpus (retrospective, 2022)",
    "source": "S2"
+  },
+  {
+   "id": "mil-2026-10-academies",
+   "date": "2026-10",
+   "systems": [
+    "MIL"
+   ],
+   "sensitivity_only": true,
+   "change": "CMC decision announced by the MND spokesman: some academy internal colleges newly formed or re-formed; 士官学校 renamed 军士（警士）学院.",
+   "rule_decision": "Excluded from the primary event list under section 1.4: it creates and renames sub-units inside academies, not a service, theatre, CMC organ, the PAP or a unit at academy level (the 2017-07 precedent re-formed whole academies). Entered only in the pre-registered sensitivity cells ext_*_with_mil_2026_10. Found by the Revision 3 hand-check of 390 MND releases 2025-09-10 to 2026-11-30.",
+   "evidence": [
+    {
+     "label": "scratch db",
+     "url": "http://www.mod.gov.cn/gfbw/xwfyr/lxjzh_246940/16496949.html",
+     "quote": "新组建或改建部分内设学院",
+     "verified": true,
+     "scratch_doc_id": 53
+    }
+   ],
+   "date_basis": "MND regular press conference, October 2026",
+   "source": "S2"
   }
  ],
  "derived_plan_events": [
+  {
+   "id": "plan-2013/MKTREG",
+   "date": "2013-03",
+   "systems": [
+    "MKTREG"
+   ],
+   "source": "S1",
+   "change": "国务院机构改革和职能转变方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900111162,
+     "quote": "我们现在组建的国家食品药品监督管理总局，",
+     "verified": true,
+     "doc_date": "2013-03-12",
+     "site": "bj"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2013/MOF",
+   "date": "2013-03",
+   "systems": [
+    "MOF"
+   ],
+   "source": "S1",
+   "change": "国务院机构改革和职能转变方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900042689,
+     "quote": "由财政部代表国务院履行出资人职责，",
+     "verified": true,
+     "doc_date": "2013-03-15",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
   {
    "id": "plan-2013/TRANSPORT",
    "date": "2013-03",
@@ -687,6 +792,106 @@
    "date_basis": "plan publication month"
   },
   {
+   "id": "plan-2018/MKTREG",
+   "date": "2018-03",
+   "systems": [
+    "MKTREG"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（三十四）组建国家市场监督管理总局。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/MOF",
+   "date": "2018-03",
+   "systems": [
+    "MOF"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "以及国家发展和改革委员会的农业投资项目、财政部的农业综合开发项目、国土资源部的农田整治项目、水利部的农田水利建设项目等管理职责整合，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/NATRES",
+   "date": "2018-03",
+   "systems": [
+    "NATRES"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（二十四）组建自然资源部。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/NDRC",
+   "date": "2018-03",
+   "systems": [
+    "NDRC"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "国家发展和改革委员会的组织编制主体功能区规划职责，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/NPC",
+   "date": "2018-03",
+   "systems": [
+    "NPC"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（二十一）组建全国人大社会建设委员会。",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
    "id": "plan-2018/POLLEG",
    "date": "2018-03",
    "systems": [
@@ -699,6 +904,26 @@
      "label": "corpus",
      "doc_id": 900164761,
      "quote": "最高人民检察院查处贪污贿赂、失职渎职以及预防职务犯罪等反腐败相关职责整合，",
+     "verified": true,
+     "doc_date": "2018-03-21",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2018/PROP",
+   "date": "2018-03",
+   "systems": [
+    "PROP"
+   ],
+   "source": "S1",
+   "change": "深化党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900164761,
+     "quote": "（四）中央全面深化改革领导小组、中央网络安全和信息化领导小组、中央财经领导小组、中央外事工作领导小组改为委员会。",
      "verified": true,
      "doc_date": "2018-03-21",
      "site": "gov"
@@ -887,6 +1112,86 @@
    "date_basis": "plan publication month"
   },
   {
+   "id": "plan-2023/MKTREG",
+   "date": "2023-03",
+   "systems": [
+    "MKTREG"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "将国家知识产权局由国家市场监督管理总局管理的国家局调整为国务院直属机构。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/NATRES",
+   "date": "2023-03",
+   "systems": [
+    "NATRES"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "将科学技术部的组织拟订科技促进社会发展规划和政策职责分别划入国家发展和改革委员会、生态环境部、国家卫生健康委员会等部门。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/NDRC",
+   "date": "2023-03",
+   "systems": [
+    "NDRC"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "将科学技术部的组织拟订科技促进社会发展规划和政策职责分别划入国家发展和改革委员会、生态环境部、国家卫生健康委员会等部门。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/NPC",
+   "date": "2023-03",
+   "systems": [
+    "NPC"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "（六）组建全国人大常委会代表工作委员会。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
    "id": "plan-2023/POLLEG",
    "date": "2023-03",
    "systems": [
@@ -899,6 +1204,26 @@
      "label": "corpus",
      "doc_id": 12651280,
      "quote": "国家信访局由国务院办公厅管理的国家局调整为国务院直属机构。",
+     "verified": true,
+     "doc_date": "2023-03-16",
+     "site": "gov"
+    }
+   ],
+   "date_basis": "plan publication month"
+  },
+  {
+   "id": "plan-2023/PROP",
+   "date": "2023-03",
+   "systems": [
+    "PROP"
+   ],
+   "source": "S1",
+   "change": "党和国家机构改革方案",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12651280,
+     "quote": "将中央网络安全和信息化委员会办公室承担的研究拟订数字中国建设方案、协调推动公共服务和社会治理信息化、协调促进智慧城市建设、协调国家重要信息资源开发利用与共享、推动信息资源跨行业跨部门互联互通等职责，",
      "verified": true,
      "doc_date": "2023-03-16",
      "site": "gov"

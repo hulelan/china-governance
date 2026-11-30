@@ -109,10 +109,24 @@ def run_window(persons, events_by_system, w, as_of, start, direction="forward", 
     br_end = end if direction == "forward" else as_of
     cache = {}
 
+    # Revision 3 (pre-registered 2026-11-30): a person may carry span = (first, last) month
+    # in which a fall of his TIER could have been sampled (T4 exists only for 2017-01 to
+    # 2022-12). His base rate and his common-shift placebo dates then run over that span,
+    # capped at the censoring bound. With no span every person gets the global span and the
+    # function is exactly the pre-registered one.
+    def span_of(p):
+        s, e = p.get("span") or (start, None)
+        cap = br_end if e is None else min(e, br_end)
+        return s, cap
+
+    def b_span(sys_, s, e):
+        key = (sys_, s, e)
+        if key not in cache:
+            cache[key] = base_rate(events_by_system.get(sys_, []), w, s, e, direction)
+        return cache[key]
+
     def b(sys_):
-        if sys_ not in cache:
-            cache[sys_] = base_rate(events_by_system.get(sys_, []), w, start, br_end, direction)
-        return cache[sys_]
+        return b_span(sys_, start, br_end)
 
     def h_of(ts, systems):
         return sum(1 for t, s in zip(ts, systems) if f(t, w, events_by_system.get(s, [])))
@@ -123,16 +137,24 @@ def run_window(persons, events_by_system, w, as_of, start, direction="forward", 
     ts = [p["t"] for p in elig]
     ss = [p["system"] for p in elig]
     H = h_of(ts, ss)
-    ps = [b(s) for s in ss]
+    spans = [span_of(p) for p in elig]
+    ps = [b_span(s, sp[0], sp[1]) for s, sp in zip(ss, spans)]
     E = sum(ps)
-    rows = [{"name": p["name"], "fall": label(p["t"]), "system": p["system"], "base_rate": round(b(p["system"]), 3),
-             "matched": [label(e) for e in f(p["t"], w, events_by_system.get(p["system"], []))]} for p in elig]
+    rows = [{"name": p["name"], "fall": label(p["t"]), "system": p["system"], "base_rate": round(pb, 3),
+             "matched": [label(e) for e in f(p["t"], w, events_by_system.get(p["system"], []))]}
+            for p, pb in zip(elig, ps)]
 
-    # Null 2: common circular shift over the placebo span (all shifts enumerated).
-    L = end - start + 1
+    # Null 2: common circular shift over the placebo span (all shifts enumerated). Each
+    # person shifts by k within his own span; with one global span this is the original.
+    shift_spans = []
+    for p in elig:
+        s, e = p.get("span") or (start, None)
+        e = end if e is None else min(e, end)
+        shift_spans.append((s, e - s + 1))
+    L = max(n_ for _s, n_ in shift_spans)
     shift_h = []
     for k in range(L):
-        sh = [start + ((t - start + k) % L) for t in ts]
+        sh = [s + ((t - s + k) % n_) for t, (s, n_) in zip(ts, shift_spans)]
         shift_h.append(h_of(sh, ss))
     p_shift = sum(1 for x in shift_h if x >= H) / L
 
@@ -188,10 +210,26 @@ def t1_t2_persons(officials, systems):
     return out
 
 
-def t3_persons(sample):
+def t3_persons(sample, extended=False):
+    """T3 rows. Rows marked added='rev3' (Revision 3: the 18th CC 7th and 19th CC 7th plenum
+    expellees and the 17 dates filled after the Revision 2 run) enter only the extended run."""
     return [{"name": r["name"], "tier": "T3", "date": r["date"], "t": m(r["date"]), "system": r["system"],
-             "date_basis": r.get("date_basis", r["date_evidence"]["label"]), "flag_pre_congress": False}
-            for r in sample["T3"]]
+             "date_basis": r.get("date_basis", r["date_evidence"]["label"]), "flag_pre_congress": False,
+             "rank": r.get("rank", ""), "added": r.get("added", "")}
+            for r in sample["T3"] if extended or r.get("added") != "rev3"]
+
+
+T4_SPAN = ("2017-01", "2022-12")
+
+
+def t4_persons(sample):
+    """T4 (Revision 3): centrally managed cadres expelled from the Party whose fall falls in
+    2017-01 to 2022-12. They exist only in that window, so their placebo span is that window."""
+    span = (m(T4_SPAN[0]), m(T4_SPAN[1]))
+    return [{"name": r["name"], "tier": "T4", "date": r["date"], "t": m(r["date"]), "system": r["system"],
+             "date_basis": r.get("date_basis", "first action"), "flag_pre_congress": False,
+             "rank": r.get("rank", ""), "added": "rev3", "span": span}
+            for r in sample.get("T4", [])]
 
 
 SENT_SPLIT = re.compile(r"(?<=[。；;\n])")
@@ -310,9 +348,13 @@ def baike_by_name_text(n):
 
 # ---------------------------------------------------------------- main
 
-def events_index(events, corpus_only=False, s2_only=False):
+def events_index(events, corpus_only=False, s2_only=False, include_sensitivity=False):
+    """Events marked sensitivity_only (Revision 3: found by the hand-check, excluded by the
+    section 1.4 rule) enter only when include_sensitivity is set."""
     idx = {}
     for e in events:
+        if e.get("sensitivity_only") and not include_sensitivity:
+            continue
         if s2_only and e.get("source") == "S1":
             continue
         if corpus_only and not any(v.get("label") == "corpus" and v.get("verified") for v in e["evidence"]):
@@ -385,6 +427,155 @@ def exploratory(persons, all_events, as_of, start):
     return out
 
 
+_SCRATCH = r'''
+import json, sqlite3, sys
+urls = %s
+c = sqlite3.connect("file:%s?mode=ro", uri=True)
+out = {}
+for u in urls:
+    r = c.execute("SELECT id, title, body_text_cn FROM documents WHERE url=? AND url != ''", (u,)).fetchone()
+    if r:
+        out[u] = {"id": r[0], "title": r[1], "body": r[2]}
+sys.stdout.write(json.dumps(out, ensure_ascii=False))
+'''
+
+
+def verify_scratch(a, sample):
+    """Evidence labelled 'scratch db' must be an exact substring of the title or body of the row
+    held at that URL in the scratch DB (documents ingested for Revision 3, not yet merged)."""
+    evs = list(walk(sample, "scratch db"))
+    if not evs:
+        return []
+    if not a.ssh:
+        return [("scratch db", "needs --ssh", "")]
+    urls = sorted({e["url"] for e in evs})
+    p = subprocess.run(["ssh", a.ssh, "%s/.venv/bin/python3 -" % a.remote_dir],
+                       input=(_SCRATCH % (json.dumps(urls), a.scratch_db)).encode(), capture_output=True)
+    if p.returncode != 0:
+        sys.exit("scratch fetch failed:\n" + p.stderr.decode()[-2000:])
+    held = json.loads(p.stdout.decode())
+    fails = []
+    for e in evs:
+        d = held.get(e["url"])
+        q = e.get("quote") or ""
+        ok = bool(d and q and (q in (d["title"] or "") or q in (d["body"] or "")))
+        e["verified"] = ok
+        if ok:
+            e["scratch_doc_id"] = d["id"]
+        else:
+            fails.append(("scratch db", e["url"], q))
+    return fails
+
+
+RESULTS_EXT = D / "restructuring_results_ext.json"
+OOS = ("2017-01", "2022-12")
+IN_SAMPLE_TOP = {"孙政才", "杨晶", "房峰辉", "张阳"}
+
+
+def run_extended(officials, sample, changes, as_of, start):
+    """Revision 3, pre-registered in the memo before this function was first run."""
+    persons = (t1_t2_persons(officials, sample["T1_T2_systems"]) + t3_persons(sample, extended=True)
+               + t4_persons(sample))
+    for p in persons:
+        p["cluster"] = label(p["t"])
+        p.setdefault("rank", "")
+        p.setdefault("added", "")
+    all_events = changes["derived_plan_events"] + changes["targeted"]
+    full = expand_prov(events_index(all_events), persons)
+    corpus_only = expand_prov(events_index(all_events, corpus_only=True), persons)
+    with_sens = expand_prov(events_index(all_events, include_sensitivity=True), persons)
+    lo, hi = m(OOS[0]), m(OOS[1])
+
+    def in_oos(p):
+        return lo <= p["t"] <= hi
+
+    def oos_span(ps):
+        return [dict(p, span=(lo, hi)) for p in ps]
+
+    def no_span(ps):
+        return [{k: v for k, v in p.items() if k != "span"} for p in ps]
+
+    new = lambda p: p["added"] == "rev3"                                     # noqa: E731
+    subsets = {
+        # P6, primary: everyone, T4 on its own span
+        "ext_all": (lambda ps: ps, full),
+        "ext_all_uniform_span": (lambda ps: no_span(ps), full),
+        "ext_excl_fallback_dates": (lambda ps: [p for p in ps if "fallback" not in p["date_basis"]], full),
+        "ext_corpus_events_only": (lambda ps: ps, corpus_only),
+        "ext_all_with_mil_2026_10": (lambda ps: ps, with_sens),
+        "ext_MIL_with_mil_2026_10": (lambda ps: [p for p in ps if p["system"] == "MIL"], with_sens),
+        "ext_T1_T2_T3": (lambda ps: [p for p in ps if p["tier"] != "T4"], full),
+        "ext_T3_rev3_only": (lambda ps: [p for p in ps if p["tier"] == "T3" and new(p)], full),
+        "ext_T4": (lambda ps: [p for p in ps if p["tier"] == "T4"], full),
+        "ext_MIL": (lambda ps: [p for p in ps if p["system"] == "MIL"], full),
+        "ext_PROV": (lambda ps: [p for p in ps if p["system"].startswith("PROV:")], full),
+        "ext_other_central": (lambda ps: [p for p in ps if p["system"] != "MIL" and not p["system"].startswith("PROV:")], full),
+        # P7, confirmatory out-of-sample test of the rank finding: new persons, fall in 2017-2022,
+        # rank 正部级 or above, all on the 2017-01..2022-12 span. Primary cell: forward 24.
+        "oos_top": (lambda ps: oos_span([p for p in ps if new(p) and in_oos(p) and p["rank"] == "正部级"]), full),
+        "oos_rest": (lambda ps: oos_span([p for p in ps if new(p) and in_oos(p) and p["rank"] != "正部级"]), full),
+        "oos_all_new": (lambda ps: oos_span([p for p in ps if new(p) and in_oos(p)]), full),
+        "in_sample_top_2017_2022": (lambda ps: oos_span([p for p in ps if p["name"] in IN_SAMPLE_TOP]), full),
+    }
+    results = {}
+    from math import comb
+    for name, (sel, evs) in subsets.items():
+        ps = sel(persons)
+        results[name] = {"n_persons": len(ps)}
+        for w in WINDOWS:
+            for direction in ("forward", "reverse"):
+                results[name]["%s_%d" % (direction, w)] = run_window(ps, evs, w, as_of, start, direction,
+                                                                     rng=random.Random(SEED))
+            fw, rv = results[name]["forward_%d" % w], results[name]["reverse_%d" % w]
+            if fw.get("n"):
+                fset = {r["name"] for r in fw["persons"] if r["matched"]}
+                rset = {r["name"] for r in rv["persons"] if r["matched"]}
+                k, nd = len(fset - rset), len(fset ^ rset)
+                pv = min(1.0, 2 * sum(comb(nd, i) for i in range(0, min(k, nd - k) + 1)) / 2 ** nd) if nd else 1.0
+                results[name]["forward_vs_reverse_%d" % w] = {"forward_only": k, "reverse_only": len(rset - fset),
+                                                              "both": len(fset & rset), "p_sign_two_sided": round(pv, 4)}
+    # P7 contrast: top minus rest in mean (hit - base), label permutation, 2017-2022 span.
+    contrast = {}
+    for w in WINDOWS:
+        el = [p for p in oos_span([p for p in persons if new(p) and in_oos(p)]) if p["t"] + w <= as_of]
+        rows = [(1 if forward_hits(p["t"], w, full.get(p["system"], [])) else 0,
+                 base_rate(full.get(p["system"], []), w, lo, min(hi, as_of - w))) for p in el]
+        lab0 = [p["rank"] == "正部级" for p in el]
+        if not any(lab0) or all(lab0):
+            continue
+
+        def diff(lab):
+            x = [h - b for (h, b), l in zip(rows, lab) if l]
+            y = [h - b for (h, b), l in zip(rows, lab) if not l]
+            return sum(x) / len(x) - sum(y) / len(y)
+        obs, rng, lab, ge = diff(lab0), random.Random(SEED), lab0[:], 0
+        for _ in range(N_PERM):
+            rng.shuffle(lab)
+            ge += diff(lab) >= obs
+        contrast["forward_%d" % w] = {"n": len(el), "n_top": sum(lab0), "diff_excess_top_minus_rest": round(obs, 3),
+                                      "p_one_sided_label_permutation": round(ge / N_PERM, 4)}
+    out = {"as_of": label(as_of), "span_start": SPAN_START, "t4_span": list(T4_SPAN), "oos_span": list(OOS),
+           "seed": SEED, "n_perm": N_PERM, "n_boot": N_BOOT, "n_persons": len(persons),
+           "persons": [{k: p[k] for k in ("name", "tier", "rank", "date", "system", "date_basis", "added")}
+                       for p in persons],
+           "events_by_system": {k: [label(x) for x in v] for k, v in sorted(full.items()) if not k.startswith("PROV:")},
+           "results": results, "oos_rank_contrast": contrast}
+    json.dump(out, open(RESULTS_EXT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(changes, open(CHANGES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(sample, open(SAMPLE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("%-26s %-10s %4s %4s %6s %7s %-15s %6s %6s %6s" % ("subset", "window", "n", "H", "E", "excess", "ci95", "p_pb", "p_shift", "p_perm"))
+    for name, rs in results.items():
+        for key, r in rs.items():
+            if not isinstance(r, dict) or key.startswith("forward_vs") or not r.get("n"):
+                continue
+            print("%-26s %-10s %4d %4d %6.2f %7.3f %-15s %6.3f %6.3f %6.3f" % (
+                name, key, r["n"], r["hits"], r["expected"], r["excess_per_person"], r["ci95"],
+                r["p_poisson_binomial"], r["p_common_shift"], r["p_system_permutation"]))
+    print("rank contrast:", contrast)
+    print("wrote", RESULTS_EXT)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ssh")
@@ -394,6 +585,10 @@ def main():
     ap.add_argument("--as-of", default=None, help="YYYY-MM; default fall_sample meta.as_of")
     ap.add_argument("--events-only", action="store_true",
                     help="verify quotes and write the derived plan events; do not run the test")
+    ap.add_argument("--extended", action="store_true",
+                    help="Revision 3 run: add the rev3 T3 rows and T4, write restructuring_results_ext.json")
+    ap.add_argument("--scratch-db", default="/mnt/cg_work/purges/documents_purges.db",
+                    help="(with --ssh) DB holding the documents ingested for Revision 3, checked by URL")
     a = ap.parse_args()
     if bool(a.ssh) == bool(a.db):
         ap.error("give exactly one of --ssh or --db")
@@ -416,6 +611,8 @@ def main():
     for e in changes["targeted"]:
         e["source"] = "S2"
     fails = verify(changes, docs) + verify({"T3": sample["T3"]}, docs, baike_items)
+    if a.extended:
+        fails += verify_scratch(a, {"sample": sample, "changes": changes})
     print("quotes checked: %d corpus, %d officials.db; failures: %d" % (
         sum(1 for _ in walk(changes, "corpus")) + sum(1 for _ in walk(sample, "corpus")), len(baike_items), len(fails)))
     for f in fails:
@@ -431,6 +628,8 @@ def main():
             print("  S1", e["id"], e["date"], e["evidence"][0]["quote"][:90])
         print("wrote", CHANGES, "(events only; test not run)")
         return 0
+    if a.extended:
+        return run_extended(officials, sample, changes, as_of, start)
     persons = t1_t2_persons(officials, sample["T1_T2_systems"]) + t3_persons(sample)
     for p in persons:
         p["cluster"] = label(p["t"])

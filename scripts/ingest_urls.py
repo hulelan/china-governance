@@ -76,17 +76,26 @@ HOSTS = {
     "www.sasac.gov.cn":      ("sasac",    "SASAC / 国务院国资委", CN_GOV),
     "www.12371.cn":          ("dangyuan", "CPC Members Network / 共产党员网", CN_GOV),
     "www.ndrc.gov.cn":       ("ndrc",     "National Development and Reform Commission", CN_GOV),
+    "www.mod.gov.cn":        ("mod",      "国防部", CN_GOV),
     # 最高人民法院 press releases (court.gov.cn/fabu/xiangqing/): the Court's own
     # announcements of first-instance sentences of senior officials. Same body as
     # the existing `spc` site key, so the same key.
     "www.court.gov.cn":      ("spc",      "Supreme People's Court (最高人民法院)", CN_GOV),
     # --- Chinese state media already in the corpus ---
     "www.news.cn":           ("xinhua",   "Xinhua / 新华社", CN_MEDIA),
+    "hb.news.cn":            ("xinhua",   "Xinhua / 新华社", CN_MEDIA),
+    "bj.news.cn":            ("xinhua",   "Xinhua / 新华社", CN_MEDIA),
     "english.news.cn":       ("xinhua_en", "Xinhua English", CN_MEDIA),
     "www.xinhuanet.com":     ("xinhua",   "Xinhua / 新华网", CN_MEDIA),
     "www.qstheory.cn":       ("qstheory", "Qiushi (求是网)", CN_MEDIA),
     "lw.xinhuanet.com":      ("xinhua_lw", "Outlook Weekly / 新华社《瞭望》", CN_MEDIA),
     "politics.people.com.cn": ("people",  "People's Daily / 人民网", CN_MEDIA),
+    # 人民网 channels that reprint 中央纪委国家监委 releases verbatim (purges memo, Revision 3).
+    "fanfu.people.com.cn":   ("people",   "People's Daily / 人民网", CN_MEDIA),
+    "society.people.com.cn": ("people",   "People's Daily / 人民网", CN_MEDIA),
+    "legal.people.com.cn":   ("people",   "People's Daily / 人民网", CN_MEDIA),
+    "cpc.people.com.cn":     ("people",   "People's Daily / 人民网", CN_MEDIA),
+    "dangjian.people.com.cn": ("people",  "People's Daily / 人民网", CN_MEDIA),
     "finance.people.com.cn": ("people",   "People's Daily / 人民网", CN_MEDIA),
     "paper.people.com.cn":   ("people_rmrb", "People's Daily print / 人民日报", CN_MEDIA),
     # --- Chinese media newly configured ---
@@ -118,6 +127,7 @@ HOSTS = {
     "news.cnr.cn":           ("cnr",      "China National Radio / 央广网", CN_MEDIA),
     "tech.cnr.cn":           ("cnr",      "China National Radio / 央广网", CN_MEDIA),
     "news.cctv.com":         ("cctv",     "CCTV / 央视网", CN_MEDIA),
+    "m.news.cctv.com":       ("cctv",     "CCTV / 央视网", CN_MEDIA),
     "local.cctv.com":        ("cctv",     "CCTV / 央视网", CN_MEDIA),
     "finance.sina.com.cn":   ("sina",     "Sina Finance / 新浪财经", CN_MEDIA),
     "legal.gmw.cn":          ("gmw",      "Guangming Online / 光明网", CN_MEDIA),
