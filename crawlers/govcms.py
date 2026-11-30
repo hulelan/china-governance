@@ -1704,12 +1704,86 @@ def _list_articles(page_html: str, page_url: str) -> list:
     return out
 
 
+# --- zone circuit breaker (section triage, 2026-11-30) ---------------------------
+# Every Chongqing host (*.cq.gov.cn) started timing out from the droplet around
+# 2026-09. Each dead section cost ~80 s (3 urllib retries at 20 s + one curl_cffi
+# attempt), the 40 cq_ bureaus come mid-way through the dept group, and the group's
+# 1800 s cap killed the run THERE every night: the 22 district sites after them
+# (bjd_ / njd_ / whd_ / szd_ / wxd_) were never reached, so their sections went stale
+# from early September while the nightly reported the group as having run.
+# A ZONE is the administrative parent of a host (cgj.cq.gov.cn -> cq.gov.cn). After
+# ZONE_TRIP consecutive NETWORK failures (timeouts / resets / TLS, never an HTTP
+# status: a 404 is a live host) across at least two hosts of one zone, every further
+# fetch in that zone is refused for the rest of the run. Any success resets the count.
+ZONE_TRIP = 4
+_zone_lock = threading.Lock()
+_zone_state: dict = {}      # zone -> {"fails": int, "hosts": set, "tripped": bool}
+
+
+class ZoneTripped(Exception):
+    """Raised instead of fetching a URL whose zone has tripped this run."""
+
+
+def zone_of(url: str) -> str:
+    host = (urlparse(url).hostname or "").lower()
+    labels = host.split(".")
+    if len(labels) >= 3 and labels[-2:] in (["gov", "cn"], ["edu", "cn"], ["org", "cn"], ["com", "cn"]):
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+def is_network_failure(exc: BaseException) -> bool:
+    import urllib.error
+    if isinstance(exc, urllib.error.HTTPError):
+        return False            # the server answered: host alive
+    return isinstance(exc, (urllib.error.URLError, OSError, TimeoutError))
+
+
+def zone_tripped(url: str) -> bool:
+    with _zone_lock:
+        st = _zone_state.get(zone_of(url))
+        return bool(st and st["tripped"])
+
+
+def _zone_record(url: str, exc: BaseException = None) -> None:
+    z = zone_of(url)
+    with _zone_lock:
+        st = _zone_state.setdefault(z, {"fails": 0, "hosts": set(), "tripped": False})
+        if exc is None or not is_network_failure(exc):
+            st["fails"], st["hosts"] = 0, set()
+            return
+        st["fails"] += 1
+        st["hosts"].add(urlparse(url).hostname or "")
+        if not st["tripped"] and st["fails"] >= ZONE_TRIP and len(st["hosts"]) >= 2:
+            st["tripped"] = True
+            log.warning(f"  ZONE {z} tripped after {st['fails']} consecutive network "
+                        f"failures on {len(st['hosts'])} hosts; skipping it for this run")
+
+
+def tripped_zones() -> list:
+    with _zone_lock:
+        return sorted(z for z, st in _zone_state.items() if st["tripped"])
+
+
+def _zfetch(url: str, **kw) -> str:
+    """fetch() behind the zone breaker."""
+    if zone_tripped(url):
+        raise ZoneTripped(zone_of(url))
+    try:
+        h = fetch(url, **kw)
+    except Exception as e:
+        _zone_record(url, e)
+        raise
+    _zone_record(url)
+    return h
+
+
 def _discover_sections(base: str, root: str, max_sub: int = 15) -> list:
     """Return sub-paths carrying t-date lists. A leaf (root itself lists articles)
     returns immediately; a landing expands into its OWN children only (not nav)."""
     root_abs = urljoin(base, root)
     try:
-        h = fetch(root_abs, headers=UA)
+        h = _zfetch(root_abs, headers=UA)
     except Exception as e:
         log.warning(f"  discover {root}: {e}")
         return []
@@ -1721,7 +1795,7 @@ def _discover_sections(base: str, root: str, max_sub: int = 15) -> list:
         if not u.startswith(root_abs) or u.rstrip("/") == root_abs.rstrip("/"):
             continue
         try:
-            if _list_articles(fetch(u, headers=UA), u):
+            if _list_articles(_zfetch(u, headers=UA), u):
                 hits.append(u[len(base):])
         except Exception:
             pass
@@ -1770,7 +1844,7 @@ def _pages(base: str, section: str, deep: bool, max_pages: int, cfg: dict = None
     max_pages = int(cfg.get("max_pages", max_pages))
     first = urljoin(base, section)
     try:
-        first_html = fetch(first, headers=UA)
+        first_html = _zfetch(first, headers=UA)
         yield first, first_html
     except Exception as e:
         log.warning(f"  {section}: {e}")
@@ -1786,7 +1860,7 @@ def _pages(base: str, section: str, deep: bool, max_pages: int, cfg: dict = None
         for n in range(start + 1, start + max_pages + 1):
             u = urljoin(base, f"{prefix}{n}{ext}")
             try:
-                html = fetch(u, headers=UA)
+                html = _zfetch(u, headers=UA)
             except Exception:
                 return
             if len(html) < 600 or not _list_articles(html, u):  # broken stub / empty → stop
@@ -1799,7 +1873,7 @@ def _pages(base: str, section: str, deep: bool, max_pages: int, cfg: dict = None
     for n in range(start, start + max_pages):
         u = urljoin(first, f"index_{n}{page_ext}")
         try:
-            html = fetch(u, headers=UA)
+            html = _zfetch(u, headers=UA)
         except Exception:
             return
         if len(html) < 600 or not _list_articles(html, u):  # broken stub → stop
@@ -1923,6 +1997,9 @@ def _site_pages(base: str, cfg: dict, deep: bool, max_pages: int):
         sections.extend(leaves or [root])
     sections = list(dict.fromkeys(sections))
     for section in sections:
+        if zone_tripped(urljoin(base + "/", section.lstrip("/"))):
+            log.warning(f"  {section}: zone {zone_of(base)} tripped, remaining sections skipped")
+            return
         for page_url, html in _pages(base, section, deep, max_pages, cfg):
             rows = _list_articles(html, page_url)
             if not rows:
@@ -1946,6 +2023,9 @@ def crawl_site(conn, site_key, cfg, fetch_bodies=True, deep=False, max_pages=30,
     # body-quality probe for a new site without crawling it whole.
     wlock = write_lock if write_lock is not None else nullcontext()
     base = cfg["base_url"].rstrip("/")
+    if zone_tripped(base):
+        log.warning(f"[{site_key}] skipped: zone {zone_of(base)} tripped earlier in this run")
+        return 0
     with wlock:
         store_site(conn, site_key, cfg)
         conn.commit()
@@ -1981,7 +2061,7 @@ def crawl_site(conn, site_key, cfg, fetch_bodies=True, deep=False, max_pages=30,
             body, dh, meta = "", None, {}
             if fetch_bodies:
                 try:
-                    dh = fetch(it["url"], headers=UA)
+                    dh = _zfetch(it["url"], headers=UA)
                     body = _extract_body(dh)
                     meta = _extract_metadata_table(dh)
                     # The article's own CMS stamp (<meta PubDate>) beats the list-row
@@ -2027,6 +2107,10 @@ def main():
     ap.add_argument("--limit", type=int, default=0,
                     help="stop after storing N new docs (per site; 0 = unbounded) — body-quality probe")
     ap.add_argument("--db")
+    ap.add_argument("--max-pages", type=int, default=30,
+                    help="--deep pagination cap per section (default 30; a site's own max_pages wins)")
+    ap.add_argument("--only", help="with --group: comma-separated site keys, a subset of the group "
+                                   "(a backfill of the sites a capped nightly never reached)")
     ap.add_argument("--self-test-dates", action="store_true",
                     help="run the article publish-date extraction cases (_DATE_TESTS) and exit")
     args = ap.parse_args()
@@ -2041,6 +2125,13 @@ def main():
     if args.group:
         # crawl all sites tagged with this group, in parallel, into one DB.
         keys = [k for k, c in SITES.items() if c.get("group") == args.group]
+        if args.only:
+            want = {x.strip() for x in args.only.split(",") if x.strip()}
+            bad = want - set(keys)
+            if bad:
+                print(f"--only names sites not in group {args.group!r}: {sorted(bad)}")
+                sys.exit(2)
+            keys = [k for k in keys if k in want]
         if not keys:
             print(f"No sites tagged group={args.group!r}")
             return
@@ -2056,7 +2147,8 @@ def main():
             conn.execute("PRAGMA busy_timeout=60000")
             try:
                 crawl_site(conn, k, SITES[k], fetch_bodies=not args.list_only,
-                           deep=args.deep, write_lock=write_lock, limit=args.limit)
+                           deep=args.deep, write_lock=write_lock, limit=args.limit,
+                           max_pages=args.max_pages)
                 return (k, "ok")
             except Exception as e:  # one dept failing must not abort the group
                 return (k, f"FAILED {type(e).__name__}: {e}")
@@ -2070,6 +2162,9 @@ def main():
             for fut in as_completed(futs):
                 k, status = fut.result()
                 print(f"  [{args.group}] {k}: {status}")
+        if tripped_zones():
+            print(f"[{args.group}] zones tripped this run (unreachable, skipped): "
+                  f"{', '.join(tripped_zones())}")
         show_stats(init_db(args.db) if args.db else init_db())
         return
     if not args.site or args.site not in SITES:
@@ -2086,7 +2181,7 @@ def main():
         return
     conn = init_db(args.db) if args.db else init_db()
     crawl_site(conn, args.site, cfg, fetch_bodies=not args.list_only, deep=args.deep,
-               limit=args.limit)
+               limit=args.limit, max_pages=args.max_pages)
     show_stats(conn)
 
 

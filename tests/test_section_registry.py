@@ -641,3 +641,122 @@ def test_page_renders_through_the_real_route(tmp_path, rows, monkeypatch):
         r2 = client.get("/admin/sections", params={"level": "all", "issues": 1})
         assert r2.status_code == 200 and "sections unknown" in r2.text and "no crawler" in r2.text
         assert client.get("/admin/sections", params={"site": "samr"}).status_code == 200
+
+
+# --------------------------------------------------------------------------- #
+# 6. matching fixes from the 2026-11 section triage
+#    (docs/working/section-triage-2026-11.md: of 259 "no docs matched", ~110 were a
+#    crawler that records no section label and ~20 were plain matching misses)
+# --------------------------------------------------------------------------- #
+
+def _triage_build(tmp_path, modules, docs, today=TODAY):
+    conn = make_db(tmp_path / "tri.db", docs)
+    rows = reg.build_rows(conn, reg.collect(modules=modules), [], today=today)
+    conn.close()
+    return rows
+
+
+def _sec(rows, site, name):
+    return next(r for r in rows if r["site_key"] == site and r["kind"] == "section" and r["name"] == name)
+
+
+def test_sections_sharing_one_label_all_get_credit(tmp_path):
+    """npc declares four category codes all named 地方法规; only the first could ever
+    match, so three sections read 'no docs matched' while 26k documents were held."""
+    npc = fake_module("npc", SITE_KEY="npc", SITE_CFG={"name": "NPC"},
+                      CATEGORIES={222: "地方法规", 230: "地方法规", 310: "修改、废止的决定（地方法规）"})
+    b = "正文" * 50
+    rows = _triage_build(tmp_path, [npc], [
+        ("npc", "a", 0, "2026-11-20", b, "地方法规", "https://flk.npc.gov.cn/detail?id=1", "x"),
+        ("npc", "b", 0, "2026-11-21", b, "地方法规", "https://flk.npc.gov.cn/detail?id=2", "x"),
+    ])
+    first, second = [r for r in rows if r["kind"] == "section" and r["name"] == "地方法规"]
+    assert first["docs"] == 2 and first["docs_shared"] == 0 and first["match"] == "label"
+    assert second["docs"] == 2 and second["docs_shared"] == 2 and second["match"] == "shared"
+    assert _sec(rows, "npc", "修改、废止的决定（地方法规）")["docs"] == 0
+
+
+def test_url_prefix_of_another_section_gets_shared_credit(tmp_path):
+    """jilin: the /szyw/zwlb/ listing aggregates /yaowen/ articles, so every /yaowen/
+    URL was already held (labelled /szyw/zwlb/) when the /yaowen/ listing was walked."""
+    m = fake_module("govcms", SITES={"jilin": {
+        "name": "吉林", "base_url": "http://www.jl.gov.cn", "admin_level": "provincial",
+        "sections": ["/yaowen/", "/szyw/zwlb/"]}})
+    b = "正文" * 50
+    rows = _triage_build(tmp_path, [m], [
+        ("jilin", "a", 0, "2026-11-24", b, "/szyw/zwlb/", "http://www.jl.gov.cn/yaowen/202611/t20261124_1.html", "x"),
+        ("jilin", "b", 0, "2026-11-23", b, "/szyw/zwlb/", "http://www.jl.gov.cn/szyw/zwlb/202611/t20261123_2.html", "x"),
+    ])
+    yw, zw = _sec(rows, "jilin", "/yaowen/"), _sec(rows, "jilin", "/szyw/zwlb/")
+    assert zw["docs"] == 2 and zw["docs_shared"] == 0
+    assert yw["docs"] == 1 and yw["docs_shared"] == 1 and yw["staleness"] == "fresh"
+    # the PRIMARY counts still reconcile with the site total
+    site = next(r for r in rows if r["site_key"] == "jilin" and r["kind"] == "site")
+    prim = sum(r["docs"] - (r["docs_shared"] or 0) for r in rows
+               if r["site_key"] == "jilin" and r["kind"] in ("section", "unattributed"))
+    assert prim == site["docs"] == 2
+
+
+def test_label_that_is_a_leaf_path_matches_its_root(tmp_path):
+    """govcms stores the DISCOVERED leaf path as the label; its articles may sit on an
+    off-tree /art/ path, so only the label says which configured root found them."""
+    m = fake_module("govcms", SITES={"js_x": {
+        "name": "厅", "base_url": "https://x.jiangsu.gov.cn", "admin_level": "provincial",
+        "sections": ["/col/col1/index.html"]}})
+    rows = _triage_build(tmp_path, [m], [
+        ("js_x", "a", 0, "2026-11-20", "正文" * 50, "/col/col1/sub/",
+         "https://x.jiangsu.gov.cn/art/2026/11/20/art_9_1.html", "x")])
+    s = _sec(rows, "js_x", "/col/col1/index.html")
+    assert s["docs"] == 1 and s["match"] == "label-path"
+
+
+def test_one_segment_section_matches_a_subdomain(tmp_path):
+    """ifeng's regional channels are hlj.ifeng.com etc., not /hlj/ on the main host."""
+    m = fake_module("ifeng", SITE_KEY="ifeng", SITE_CFG={"name": "ifeng", "base_url": "https://tech.ifeng.com"},
+                    REGIONAL_CHANNELS=["hlj", "ah"])
+    b = "正文" * 50
+    rows = _triage_build(tmp_path, [m], [
+        ("ifeng", "a", 0, "2026-11-26", b, "媒体报道", "https://hlj.ifeng.com/c/8yMWJndAx6N", "x"),
+        ("ifeng", "b", 0, "2026-11-26", b, "媒体报道", "https://tech.ifeng.com/c/8yRrW0l2Fu0", "x"),
+    ])
+    assert _sec(rows, "ifeng", "hlj")["docs"] == 1
+    assert _sec(rows, "ifeng", "ah")["docs"] == 0
+
+
+def test_unlabelled_site_zero_section_is_not_attributable(tmp_path):
+    """people / finmedia / chinalawtranslate store no section label: a zero there is
+    'not attributable', not 'no docs matched'. A site holding NOTHING keeps the alarm."""
+    people = fake_module("people", SITE_KEY="people", SITE_CFG={"name": "People"},
+                         SECTIONS={"sl": ("社论", "8213/49160/49179")})
+    feeds = fake_module("finmedia", SITES={"yicai": {
+        "name": "第一财经", "admin_level": "media",
+        "sections": ["https://www.yicai.com/", "https://www.yicai.com/news/"]}})
+    empty = fake_module("govcms", SITES={"al": {"name": "阿里", "base_url": "https://www.al.gov.cn",
+                                                "admin_level": "municipal", "sections": ["/"]}})
+    b = "正文" * 50
+    rows = _triage_build(tmp_path, [people, feeds, empty], [
+        ("people", "a", 0, "2026-11-26", b, "媒体报道", "http://opinion.people.com.cn/n1/2026/1126/c1003-1.html", "x"),
+        ("yicai", "b", 0, "2026-11-26", b, "", "https://www.yicai.com/news/102.html", "x"),
+    ])
+    assert _sec(rows, "people", "社论")["staleness"] == "not attributable"
+    assert _sec(rows, "yicai", "https://www.yicai.com/")["staleness"] == "not attributable"   # front page
+    assert _sec(rows, "yicai", "https://www.yicai.com/news/")["docs"] == 1                    # a real dir
+    assert _sec(rows, "al", "/")["staleness"] == "no docs matched"                            # holds nothing
+
+
+def test_write_table_migrates_a_pre_triage_table(tmp_path, rows):
+    """A section_registry built before docs_shared existed gains the column in place."""
+    db = tmp_path / "old.db"
+    c = sqlite3.connect(str(db), timeout=30)
+    c.execute("PRAGMA busy_timeout=30000")
+    c.execute("CREATE TABLE section_registry (site_key TEXT NOT NULL, site_name TEXT, admin_level TEXT, "
+              "module TEXT, schedule TEXT, kind TEXT NOT NULL, section_key TEXT, name TEXT, "
+              "config_path TEXT, source TEXT, cap INTEGER, match TEXT, docs INTEGER, with_body INTEGER, "
+              "newest TEXT, newest_crawl TEXT, staleness TEXT, example_url TEXT)")
+    c.commit()
+    c.close()
+    reg.write_table(db, rows, {"built_at": "t"})
+    c = sqlite3.connect(str(db), timeout=30)
+    assert c.execute("SELECT COUNT(*) FROM section_registry WHERE docs_shared IS NOT NULL").fetchone()[0] == \
+        sum(1 for r in rows if r.get("docs_shared") is not None)
+    c.close()

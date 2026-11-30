@@ -15,6 +15,7 @@ Usage:
 
 import argparse
 import re
+from pathlib import Path
 import subprocess
 import time
 
@@ -108,8 +109,31 @@ SECTIONS = {
 }
 
 
+_HTTP_ONLY_HOSTS: set[str] = set()
+
+
+def http_fallback(url: str) -> str:
+    """The plain-http twin of an https URL ('' when there is none).
+
+    Since about 2026-05-08 every https request to www.sz.gov.cn / fgw.sz.gov.cn /
+    www.lg.gov.cn from the droplet fails the TLS handshake (curl rc=35, the same
+    SM2-certificate failure CLAUDE.md records as BAD_ECPOINT for Shenzhen attachment
+    hosts), so all nine sections stored nothing for seven months while the nightly
+    reported "0 documents". http:// still answers on www.sz.gov.cn (section triage,
+    2026-11-30). Only the FETCH is downgraded: stored URLs keep their https form, so
+    dedup against the 2,761 rows already held is unchanged."""
+    return "http://" + url[len("https://"):] if url.startswith("https://") else ""
+
+
 def _fetch(url: str, timeout: int = 20, retries: int = 3) -> str:
-    """Fetch via curl — .gov.cn sites have TLS issues with Python's SSL."""
+    """Fetch via curl — .gov.cn sites have TLS issues with Python's SSL.
+
+    A TLS handshake failure (curl rc=35) on https is retried ONCE over http instead of
+    burning the remaining retries on a handshake that cannot succeed."""
+    switched = False
+    host = url.split("/")[2] if "://" in url else ""
+    if host in _HTTP_ONLY_HOSTS and http_fallback(url):
+        url, switched = http_fallback(url), True
     for attempt in range(retries):
         try:
             result = subprocess.run(
@@ -118,6 +142,11 @@ def _fetch(url: str, timeout: int = 20, retries: int = 3) -> str:
             )
             if result.returncode == 0 and len(result.stdout) > 100:
                 return result.stdout
+            if result.returncode == 35 and not switched and http_fallback(url):
+                url, switched = http_fallback(url), True
+                _HTTP_ONLY_HOSTS.add(host)          # remember: one wasted handshake per host
+                log.info(f"  TLS handshake failed (rc=35); {host} over http from now on")
+                continue
             if attempt < retries - 1:
                 log.warning(f"  Retry {attempt+1}/{retries} for {url}: curl rc={result.returncode}")
                 time.sleep(2 ** attempt)
@@ -129,6 +158,7 @@ def _fetch(url: str, timeout: int = 20, retries: int = 3) -> str:
                 time.sleep(2 ** attempt)
             else:
                 raise RuntimeError(f"curl timeout for {url}")
+    raise RuntimeError(f"curl failed for {url}")
 
 
 def _section_url(base_url: str, path: str, page: int = 0) -> str:
@@ -348,9 +378,11 @@ def main():
     parser.add_argument("--stats", action="store_true", help="Show database stats")
     parser.add_argument("--list-only", action="store_true",
                         help="List URLs without fetching bodies")
+    parser.add_argument("--db", help="write to this SQLite file instead of documents.db "
+                                     "(the separate-DB + merge_db.py workflow)")
     args = parser.parse_args()
 
-    conn = init_db()
+    conn = init_db(Path(args.db)) if args.db else init_db()
 
     if args.stats:
         show_stats(conn)
