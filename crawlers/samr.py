@@ -127,6 +127,15 @@ SECTIONS = {
         "tag_id": "ajax分页",
         "referer": "/ggjgs/tzgg/index.html",
     },
+    # 行政处罚决定 (added 2026-11-30, section triage). Probed: 58 rows over 3 pages,
+    # 2022-02 to 2026-11, 0 held. The article is a SHORT notice (130-470 chars: case,
+    # investigating bureau, outcome) and the 决定书 itself is the attached PDF, which
+    # `_extract_attachments` records so extract_pdf_text.py can fill it later.
+    "xzcfjd": {
+        "name": "行政处罚决定",
+        "page_id": "17b480e9786f4327b56375c311795bf3",
+        "referer": "/zw/xzcfjd/index.html",
+    },
     "bzjss_zqyj": {
         "name": "标准技术司-征求意见",
         "page_id": "c556a93c7baf431dada20ec9fdca5cb1",

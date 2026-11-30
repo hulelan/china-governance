@@ -27,6 +27,10 @@ Usage:
     python -m crawlers.chinatax                 # all categories, incremental
     python -m crawlers.chinatax --max-docs 500  # bounded backfill chunk
     python -m crawlers.chinatax --list-only     # metadata only, skip bodies
+    python -m crawlers.chinatax --news sabg --max-pages 58 --db X.db   # 税案通报, whole column
+
+Since 2026-11-30 the bare run also walks the www news columns in NEWS_CHANNELS
+(税案通报, 新闻发布会) to NEWS_NIGHTLY_PAGES; see the block above crawl_news.
 """
 import argparse
 import html as H
@@ -219,15 +223,121 @@ def crawl(conn, fetch_bodies=True, max_docs=None, full=False):
     return stored
 
 
+# --- www.chinatax.gov.cn news columns (added 2026-11-30, section triage) -------------
+# Not the fgk library: plain server-rendered lists at /chinatax/manuscriptList/<code>,
+# 20 rows a page, "共N页" in the pager, newest first. Articles are
+# /chinatax/n810219/.../c<id>/content.html on www (no C3VK challenge from the droplet).
+# The lists print http:// URLs while the column landing prints relative ones, so
+# the URL is normalized to https before the held check.
+#   c102025  税案通报  ~58 pages (~1,160 cases: 虚开 / 骗税 / 偷逃税 enforcement notices)
+#   n1865308 新闻发布会 transcripts (bodies 9-13k chars)
+# Named *_CHANNELS so scripts/build_section_registry.py reads it as a section container.
+NEWS_CHANNELS = {
+    "sabg": ("c102025", "税案通报"),
+    "xwfbh": ("n1865308", "新闻发布会"),
+}
+NEWS_NIGHTLY_PAGES = 2
+WWW = "https://www.chinatax.gov.cn"
+_NEWS_ROW_RE = re.compile(
+    r'<a\s+href="((?:https?://www\.chinatax\.gov\.cn)?/chinatax/[^"]*/c\d+/content\.html)"[^>]*>'
+    r'(.*?)</a>\s*<span[^>]*>\s*\[?\s*(\d{4}-\d{2}-\d{2})', re.S)
+_NEWS_PAGES_RE = re.compile(r"共\s*(\d+)\s*页")
+
+
+def _news_list_url(code, label, page):
+    q = urllib.parse.urlencode({"_isAgg": 0, "_pageSize": 20, "_template": "index",
+                                "_channelName": label, "page": page})
+    return f"{WWW}/chinatax/manuscriptList/{code}?{q}"
+
+
+def _parse_news_list(html):
+    """-> ([{url, title, date}], total_pages). Pure; pinned in tests."""
+    rows, seen = [], set()
+    for m in _NEWS_ROW_RE.finditer(html):
+        path = re.sub(r"^https?://www\.chinatax\.gov\.cn", "", m.group(1))
+        url = WWW + path
+        if url in seen:
+            continue
+        seen.add(url)
+        rows.append({"url": url, "title": H.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip(),
+                     "date": m.group(3)})
+    pm = _NEWS_PAGES_RE.search(html)
+    return rows, int(pm.group(1)) if pm else 1
+
+
+def crawl_news(conn, key, max_pages=NEWS_NIGHTLY_PAGES, fetch_bodies=True):
+    """Walk one www news column; stop after a page with no new rows."""
+    from crawlers.govcms import _extract_body   # the probe's extractor (2-13k chars measured)
+    code, label = NEWS_CHANNELS[key]
+    store_site(conn, SITE_KEY, CFG)
+    # www answers the C3VK challenge shell too once a run gets going: the first backfill
+    # with a plain fetch() stored 20 rows of which 17 were shells (no body) and then
+    # parsed page 2 to 0 rows. _Session solves and reuses the cookie.
+    sess = _Session()
+    stored, page, total = 0, 1, 1
+    while page <= min(max_pages, total):
+        try:
+            rows, total = _parse_news_list(sess.get(_news_list_url(code, label, page)))
+        except Exception as e:
+            log.warning(f"[{SITE_KEY}:{key}] page {page}: {e}")
+            break
+        if not rows:
+            log.warning(f"[{SITE_KEY}:{key}] page {page} parsed to 0 rows")
+            break
+        new = 0
+        for r in rows:
+            if conn.execute("SELECT 1 FROM documents WHERE url IN (?, ?) AND url != ''",
+                            (r["url"], r["url"].replace("https://", "http://"))).fetchone():
+                continue
+            new += 1
+            doc_id = next_id(conn)
+            body, raw, nm = "", "", None
+            if fetch_bodies:
+                try:
+                    art = sess.get(r["url"])
+                    if _C3VK_RE.search(art) and len(art) < 1500:
+                        log.warning(f"  challenge shell persisted for {r['url']}; not stored")
+                        continue
+                    body = _extract_body(art)
+                    nm = _DOCNUM_RE.search(body[:400])
+                    raw = save_raw_html(SITE_KEY, doc_id, art)
+                except Exception as e:
+                    log.warning(f"  body {r['url']}: {e}")
+                time.sleep(0.5)
+            store_document(conn, SITE_KEY, {
+                "id": doc_id, "title": r["title"],
+                "document_number": nm.group(1) if nm else "",
+                "date_published": r["date"], "body_text_cn": body, "url": r["url"],
+                "classify_main_name": label, "raw_html_path": raw, "admin_level": "central",
+            })
+            stored += 1
+        conn.commit()
+        log.info(f"[{SITE_KEY}:{key}] page {page}/{total}: {len(rows)} rows, {new} new")
+        if new == 0:
+            break
+        page += 1
+    log.info(f"[{SITE_KEY}:{key}] done: {stored} new docs")
+    return stored
+
+
 def main():
     ap = argparse.ArgumentParser(description="国家税务总局 (STA) 政策法规库 crawler")
+    ap.add_argument("--news", choices=list(NEWS_CHANNELS),
+                    help="one www news column only (税案通报 sabg / 新闻发布会 xwfbh); skips fgk")
+    ap.add_argument("--max-pages", type=int, default=NEWS_NIGHTLY_PAGES,
+                    help=f"news-column pages to walk (default {NEWS_NIGHTLY_PAGES}; sabg has ~58)")
     ap.add_argument("--list-only", action="store_true", help="metadata only, skip bodies")
     ap.add_argument("--max-docs", type=int, help="cap docs this run (bounded backfill)")
     ap.add_argument("--full", action="store_true", help="page every category fully (resumable backfill; no early-exit)")
     ap.add_argument("--db")
     args = ap.parse_args()
     conn = init_db(args.db) if args.db else init_db()
-    crawl(conn, fetch_bodies=not args.list_only, max_docs=args.max_docs, full=args.full)
+    if args.news:
+        crawl_news(conn, args.news, args.max_pages, fetch_bodies=not args.list_only)
+    else:
+        crawl(conn, fetch_bodies=not args.list_only, max_docs=args.max_docs, full=args.full)
+        for key in NEWS_CHANNELS:
+            crawl_news(conn, key, args.max_pages, fetch_bodies=not args.list_only)
     show_stats(conn)
 
 

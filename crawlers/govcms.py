@@ -59,8 +59,11 @@ SITES = {
     "mwr": {
         "name": "Ministry of Water Resources (水利部)",
         "base_url": "http://www.mwr.gov.cn", "admin_level": "central",
-        "sections": ["/zw/zcfg/fl/", "/zw/zcfg/xzfg/", "/zw/zcfg/bmgz/",
-                     "/zw/zcfg/gfxwj/", "/zw/slzx/slyw/"],
+        # 2026-11-30: /zw/zcfg/xzfg/ and /zw/slzx/slyw/ were dead (394-byte stubs);
+        # replaced by 行政法规和法规性文件, 通知公示, 政策解读 and 水利要闻 (/xw/slyw/), probed
+        # 23 / 25 / 9 / 25 rows, 0 held, bodies 417-9,699 chars.
+        "sections": ["/zw/zcfg/fl/", "/zw/zcfg/xzfghfgxwj/", "/zw/zcfg/bmgz/",
+                     "/zw/zcfg/gfxwj/", "/zw/tzgg/tzgs/", "/zw/zcjd/", "/xw/slyw/"],
     },
     "mfa": {
         # 外交部 — plain t-date dialect (A): /<section>/YYYYMM/tYYYYMMDD_ID.shtml.
@@ -86,12 +89,17 @@ SITES = {
                      # (./YYYYMM/t…shtml, 2019-02 to 2024-09: a low-volume series); the
                      # 2026-11-25 "only nav links" reading came from sorting by date,
                      # which put the ~19 驻外团处 nav links (2026-01-13) on top.
-                     "/web/wjdt_674879/cfhsl_674891/"],
+                     "/web/wjdt_674879/cfhsl_674891/",
+                     # 条约文件 (added 2026-11-30): tytj_674911/ is a JS redirect shell
+                     # (810 bytes) to tyfg_674913/, which lists 59 t-date rows, 19 held.
+                     "/web/ziliao_674904/tytj_674911/tyfg_674913/"],
     },
     "mct": {
         "name": "Ministry of Culture & Tourism (文旅部)",
         "base_url": "http://www.mct.gov.cn", "admin_level": "central",
-        "sections": ["/whzx/ggtz/"],
+        # + 政府信息公开 公告/通知/通报/批复 on the zwgk host (2026-11-30; absolute URL,
+        # urljoin keeps it). 15 rows, 3 held; bodies need the gsj_htmlcon_bot container.
+        "sections": ["/whzx/ggtz/", "https://zwgk.mct.gov.cn/zfxxgkml/503/507/index_3081.html"],
     },
     "nbs": {
         "name": "National Bureau of Statistics (国家统计局)",
@@ -107,7 +115,9 @@ SITES = {
     "mara": {
         "name": "Ministry of Agriculture & Rural Affairs (农业农村部)",
         "base_url": "http://www.moa.gov.cn", "admin_level": "central",
-        "sections": ["/gk/zcfg/"],
+        # + 通知公告 and 农业农村部规章库 (2026-11-30): 20 rows / 5 held and 16 rows / 0
+        # held. Rows link out to /govpublic/<dept>/ articles; bodies 254-3,039 chars.
+        "sections": ["/gk/zcfg/", "/gk/tzgg_1/", "/gk/nyncbgzk/"],
     },
     "mot": {
         "name": "Ministry of Transport (交通运输部)",
@@ -137,7 +147,8 @@ SITES = {
     "npc_dbgz": {  # 全国人大 代表工作: 议案建议 + 报告. t-date dialect A, index_N.html pagination (30/page).
         "name": "NPC Deputies' Work: Bills, Suggestions & Reports (全国人大 议案建议/报告)",
         "base_url": "http://www.npc.gov.cn", "admin_level": "central", "group": "feedback",
-        "sections": ["/npc/c2/c185/c12492/", "/npc/c2/c12435/c12491/"],
+        # + 执法检查 (2026-11-30): 30 rows, 0 held; rows point into kgfb / c30834 etc.
+        "sections": ["/npc/c2/c185/c12492/", "/npc/c2/c12435/c12491/", "/c2/c184/c722/"],
     },
     "jsrd": {  # 江苏省人大: 建议办理, 视察调研, 执法检查报告, 理论研究会 成果集萃, 研究室. t-date .shtml, index_N.shtml.
         "name": "Jiangsu Provincial People's Congress (江苏省人大)",
@@ -227,7 +238,9 @@ SITES = {
         # (ccontent dialect K). Central SOE regulator (chip/telecom/AI/energy giants).
         "name": "State-owned Assets Supervision & Admin Commission (国资委)",
         "base_url": "http://www.sasac.gov.cn", "admin_level": "central",
-        "sections": ["/n2588035/n2588320/n2588335/index.html"],
+        # + 新闻发布 n2588119 (2026-11-30): 33 rows, 3 held. Rows carry no date; the
+        # article's _PUB_DATE fills it. It is SASAC's news column, not press transcripts.
+        "sections": ["/n2588035/n2588320/n2588335/index.html", "/n2588025/n2588119/index.html"],
     },
     "tc260": {
         # 全国网络安全标准化技术委员会 (网安标委) — portal CMS: /portal/article/<cat>/<id>
@@ -273,7 +286,10 @@ SITES = {
         # law links — the crawler keeps only native mem.gov.cn t-date docs).
         "name": "Ministry of Emergency Management (应急管理部)",
         "base_url": "https://www.mem.gov.cn", "admin_level": "central",
-        "sections": ["/fw/flfgbz/fg/", "/fw/flfgbz/", "/gk/"],   # +信息公开 (section sweep: 126 arts, 1% held)
+        "sections": ["/fw/flfgbz/fg/", "/fw/flfgbz/", "/gk/",   # +信息公开 (section sweep: 126 arts, 1% held)
+                     # 行政执法公示 (2026-11-30): 5 rows, 1 held, bodies 1-5k chars
+                     # (涉企行政检查清单, 事前公示). A short list, not a case register.
+                     "/fw/xzzfgs/"],
     },
     "moj": {
         # 司法部 — t-date dialect A. Reachable ONLY with cookie replay of the openresty
@@ -281,8 +297,13 @@ SITES = {
         # to base.fetch(). Drafts data/tech administrative regs. Use news + 法律法规规章
         # (the 政务公开 notice landing is JS-rendered).
         "name": "Ministry of Justice (司法部)",
-        "base_url": "http://www.moj.gov.cn", "admin_level": "central",
-        "sections": ["/pub/sfbgw/flfggz/flfggzxzfg/", "/pub/sfbgw/gwxw/xwyw/index.html",
+        "base_url": "https://www.moj.gov.cn", "admin_level": "central",
+        # 2026-11-30: the 行政法规 path (/flfggz/flfggzxzfg/, either prefix) is a 130-byte
+        # JS redirect to the xzfg.moj.gov.cn 国家行政法规库 SEARCH app, not a WAF stub, so
+        # it never listed a row; replaced by 部门规章 (/flfggz/flfggzbmgz/: 12 rows, 2 held,
+        # 3-7.5k chars). http only 302s to https, so base_url is https. 要闻 and 立法意见
+        # 征集 kept (11/12 and 12/12 already held: they work).
+        "sections": ["/flfggz/flfggzbmgz/", "/pub/sfbgw/gwxw/xwyw/index.html",
                      "/pub/sfbgw/lfyjzj/lflfyjzj/"],
     },
     # ── Round-2 central bureaus (2026-08-11) ─────────────────────────────────
@@ -313,8 +334,12 @@ SITES = {
         # col pages (col1053 is a redirect shell — avoid).
         "name": "National Cultural Heritage Administration (国家文物局)",
         "base_url": "http://www.ncha.gov.cn", "admin_level": "central",
+        # 2026-11-30: col2318 / col2096 were dead (907 / 838-byte shells). Replaced by
+        # 政策解读 col1961, 部门规章 col2406 and 规范性文件 col2407, whose recordsets are
+        # entity-ESCAPED in the page (see _list_articles); totals 131 / 10 / 56.
         "sections": ["/col/col2664/index.html", "/col/col2666/index.html",
-                     "/col/col2318/index.html", "/col/col2096/index.html"],
+                     "/col/col1961/index.html", "/col/col2406/index.html",
+                     "/col/col2407/index.html"],
     },
     "natcm": {
         # 国家中医药管理局 — datepath dialect O: /<cat>/YYYY-MM-DD/<numid>.html. The /a/<cat>/
@@ -328,7 +353,8 @@ SITES = {
         # Capital-flow / fintech policy.
         "name": "State Administration of Foreign Exchange (国家外汇管理局)",
         "base_url": "https://www.safe.gov.cn", "admin_level": "central",
-        "sections": ["/safe/zcfg/index.html"],
+        # + 政策法规解读 (2026-11-30): 20 rows, 0 held, bodies 542-2,312 chars.
+        "sections": ["/safe/zcfg/index.html", "/safe/zcfgjd/index.html"],
     },
     "nfsra": {
         # 国家粮食和物资储备局 — content dialect C, but the server-rendered lists are the
@@ -1452,6 +1478,14 @@ _BODY_CONTAINERS = [
     r'class="[^"]*TRS_UEDITOR',
     r'class="[^"]*TRS_Editor',
     r'class=TRS_Editor',                     # UNQUOTED attr (cass.cn / amr.org.cn TRS templates)
+    # 文旅部 zwgk.mct.gov.cn (2026-11-30): the body is div.gsj_htmlcon_bot and its
+    # id="Zoom" is only the ATTACHMENT list inside it, so id="Zoom" alone read 0-42
+    # chars. Listed before id="Zoom" so this template takes the whole body.
+    r'class="gsj_htmlcon_bot"',
+    # 水利部 /zwgk/gknr/ statute pages (2026-11-30): div.gknb_content with UPPERCASE <P>
+    # tags, which the <p>-scoring fallback (case-sensitive) cannot see: 14 of 23
+    # 行政法规和法规性文件 rows read 0 chars.
+    r'class="gknb_content"',
     r'id="zoom"', r'id="Zoom"',
     r'class="[^"]*\bview\b[^"]*TRS',
     r'class="[^"]*xxgk[-_]?content',
@@ -1573,6 +1607,26 @@ def _extract_body(html: str) -> str:
 
 
 def _list_articles(page_html: str, page_url: str) -> list:
+    """`_list_articles_raw`, retried ONCE on the entity-unescaped page when the raw
+    page yields nothing. 国家文物局 (ncha) /col/ pages ship their Hanweb recordset as
+    escaped text (`&lt;a ... href=&quot;/art/2023/3/24/art_2407_198.html&quot;`, added
+    2026-11-30), so no `<a href="...">` regex can see a row. Only a zero-row page is
+    retried, so every page that parsed before parses byte-identically now. The retry
+    also turns SINGLE-quoted hrefs into double-quoted ones: ncha's 政策解读 col1961
+    prints `href='/art/2026/9/1/art_1961_204629.html'` inside the escaped CDATA."""
+    rows = _list_articles_raw(page_html, page_url)
+    if not rows:
+        alt = H.unescape(page_html) if "&quot;" in page_html or "&lt;a" in page_html else page_html
+        alt = _SQ_HREF.sub(r'href="\1"', alt)
+        if alt != page_html:
+            rows = _list_articles_raw(alt, page_url)
+    return rows
+
+
+_SQ_HREF = re.compile(r"href='([^'\"<>]*)'")
+
+
+def _list_articles_raw(page_html: str, page_url: str) -> list:
     """Extract [{url,title,date}] from a section list page. Handles both article
     URL dialects (t-date and /art/); date comes from the row if present, else the
     URL itself (tYYYYMMDD or /art/YYYY/M/D/)."""

@@ -438,3 +438,155 @@ sections:
     status: blocked
     found: 2026-11-30
     note: "Configured but never scheduled, hold 0 documents, and time out from the droplet (hebei, guizhou, sichuan, hainan; tianjin lists 0 rows). Also timing out: qianjiang, linxia, changdu, naqu, nfsra, shannan, wuhai, yichang, yueyang, zibo. 403 from the droplet: baiyin, changzhi, gnzrmzf, lf, mva, nantong, shuangyashan; chengdu 412."
+
+  # ------------------------------------------- section-discovery top 20 (2026-11-30)
+  # docs/working/section-triage-2026-11.md §6. Each row was probed from the droplet with
+  # scripts/rnd/discovery/probe_section.py (or the crawler's own parser where govcms
+  # cannot read the list). Parsing pinned in tests/test_discovered_sections.py.
+  - site_key: csrc
+    name: 稽查执法 (enforcement notices)
+    path: /csrc/c100200/common_list.shtml
+    example_url: https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml
+    status: added
+    found: 2026-11-30
+    note: "crawlers/csrc.py SECTIONS jczf. 19 pages x 18 rows (~340), 0 held. The articles use the detail-news template, which the zcfgk extractor read as 4 characters of chrome; _column_body_of reads it (median ~500 chars). Backfill run to a scratch DB for the lead to merge."
+  - site_key: csrc
+    name: 新闻发布会 (press transcripts)
+    path: /csrc/c100029/common_list.shtml
+    example_url: https://www.csrc.gov.cn/csrc/c100029/c7473708/content.shtml
+    status: added
+    found: 2026-11-30
+    note: "SECTIONS xwfbh. 19 pages, 5 of 18 held on page 1, transcripts 4.5-13.5k chars. Newest row 2024-04-12: a closed series, walked once."
+  - site_key: csrc
+    name: 证监会要闻 (live list)
+    path: /csrc/xwfb/index.shtml
+    example_url: https://www.csrc.gov.cn/csrc/c100028/common_xq_list.shtml
+    status: missing
+    found: 2026-11-30
+    note: "The static c100028/common_list.shtml stops at 2021-12-10; the live list loads from common_xq_list by script. 23 of 24 rows on the xwfb landing are already held via other paths, so the gap is small."
+  - site_key: samr
+    name: 行政处罚决定 (penalty decisions)
+    path: /zw/xzcfjd/
+    example_url: https://www.samr.gov.cn/zw/xzcfjd/art/2026/art_3b93c6a46a8b47c89853ce1460ff6939.html
+    status: added
+    found: 2026-11-30
+    note: "crawlers/samr.py section xzcfjd (ColId 17b480e9…). 58 rows total, 2022-02 to 2026-11, 0 held; all 58 crawled with bodies (130-470 chars, a notice per case). The 决定书 itself is the attached PDF (attachments_json), so extract_pdf_text.py is the next step. Not large: the triage's 'take the most recent ~1,000' did not apply."
+  - site_key: chinatax
+    name: 税案通报 (tax-case bulletins)
+    path: /chinatax/n810219/c102025/common_listwyc.html
+    example_url: https://www.chinatax.gov.cn/chinatax/n810219/c102025/c5253028/content.html
+    status: added
+    found: 2026-11-30
+    note: "crawlers/chinatax.py NEWS_CHANNELS sabg, read from /chinatax/manuscriptList/c102025 (58 pages x 20). www serves the C3VK challenge shell under load (first run: 17 of 20 bodiless, page 2 empty), so it goes through _Session. Backfill: newest 20 pages."
+  - site_key: chinatax
+    name: 新闻发布会
+    path: /chinatax/n810219/n1865308/common_xwfb_list.html
+    example_url: https://www.chinatax.gov.cn/chinatax/n810219/n810724/c5248617/content.html
+    status: added
+    found: 2026-11-30
+    note: "NEWS_CHANNELS xwfbh (manuscriptList/n1865308, 4 pages, ~79 transcripts 2021-2026, 9-13k chars)."
+  - site_key: npc_dbgz
+    name: 法律草案征求意见 (draft-law public comment)
+    path: /flcaw/
+    example_url: http://www.npc.gov.cn/flcaw/userIndex.html?lid=ff8081819ff541ea01a03d7b3d7e4871
+    status: added
+    found: 2026-11-30
+    note: "New module crawlers/npc_flcaw.py: JSON API flca-list (5 open + 394 closed drafts, 2008-) and flca/<id>/flcasm/ (the 草案说明, stored as body). Comment window and comment / commenter counts in relation. The draft text itself (flmls/) is a per-article node tree and is NOT stored."
+  - site_key: npc_dbgz
+    name: 执法检查 (law-enforcement inspections)
+    path: /c2/c184/c722/
+    example_url: http://www.npc.gov.cn/c2/kgfb/202611/t20261126_458997.html
+    status: added
+    found: 2026-11-30
+    note: "govcms npc_dbgz section. 30 rows, 0 held, bodies 314-1,704 chars (rows point into kgfb / c30834 news columns)."
+  - site_key: npc_dbgz
+    name: 新闻发布会
+    path: /c2/c12834/
+    example_url: http://www.npc.gov.cn/c2/c12834/c12836/
+    status: missing
+    found: 2026-11-30
+    note: "Not a list of articles: rows are 直播 links to china.com.cn / news.cn / people.com.cn and /wszb/ mini-sites (one per press conference). govcms lists 0 rows on both the landing and c12836. Needs a mini-site walker like gov.py --briefings."
+  - site_key: moj
+    name: 行政法规
+    path: /flfggz/flfggzxzfg/
+    example_url: http://xzfg.moj.gov.cn/search2.html
+    status: missing
+    found: 2026-11-30
+    note: "The 130-byte page under BOTH prefixes is a JS redirect to the xzfg.moj.gov.cn 国家行政法规库 search app, not a WAF stub. Removed from govcms moj; 部门规章 /flfggz/flfggzbmgz/ (12 rows, 2 held, 3-7.5k chars) added in its place. The library would need its own crawler."
+  - site_key: mwr
+    name: 行政法规和法规性文件 / 通知公示 / 政策解读 / 水利要闻
+    path: /zw/zcfg/xzfghfgxwj/ , /zw/tzgg/tzgs/ , /zw/zcjd/ , /xw/slyw/
+    example_url: http://www.mwr.gov.cn/zwgk/gknr/202510/t20251001_2081132.html
+    status: added
+    found: 2026-11-30
+    note: "Replace the dead /zw/zcfg/xzfg/ and /zw/slzx/slyw/ (394-byte stubs). 23 / 25 / 9 / 25 rows, 0 held. The statute pages put the body in div.gknb_content with UPPERCASE <P>, which govcms could not read (14 of 23 bodiless until the container was added). 19 already-held mwr /zwgk/gknr/ rows are bodiless for the same reason: backfill_from_html.py --site mwr can now recover them where raw HTML exists."
+  - site_key: mara
+    name: 通知公告 + 规章库
+    path: /gk/tzgg_1/ , /gk/nyncbgzk/
+    example_url: https://www.moa.gov.cn/gk/nyncbgzk/gzk/202609/t20260930_6488317.htm
+    status: added
+    found: 2026-11-30
+    note: "govcms mara. 20 rows / 5 held and 16 rows / 0 held; bodies 254-3,039 chars (one 规章 page is a 90-char attachment stub)."
+  - site_key: nhsa
+    name: 政策法规 / 政策解读 / 通知公告
+    path: /col/col104/
+    example_url: https://www.nhsa.gov.cn/art/2026/9/15/art_104_22141.html
+    status: added
+    found: 2026-11-30
+    note: "ALREADY CRAWLED: 45 of 45 listed rows held (crawlers/trs.py discovers the policy columns). A registry matching artefact, not a gap. trs reads page 0 only; deeper pagination is unreliable (see trs.py)."
+  - site_key: cac
+    name: 政策法规 tree (法律 / 行政法规 / 部门规章 / 司法解释 / 规范性文件 / 政策文件 / 政策解读)
+    path: /wxzw/zcfg/A093703index_1.htm
+    example_url: https://www.cac.gov.cn/wxzw/zcfg/A09370303index_1.htm
+    status: added
+    found: 2026-11-30
+    note: "ALREADY CRAWLED: the JsonList API channel A093703 aggregates its seven children A09370301-07 (8 / 14 / 38 / 6 / 30 / 16 / 349 rows), and every row of every child's first 100 is held. The HTML tree lists 0 rows because it is script-rendered."
+  - site_key: safe
+    name: 政策法规解读
+    path: /safe/zcfgjd/index.html
+    example_url: https://www.safe.gov.cn/safe/2026/0929/27937.html
+    status: added
+    found: 2026-11-30
+    note: "govcms safe. 20 rows, 0 held, bodies 542-2,312 chars."
+  - site_key: mct
+    name: 政府信息公开 公告 / 通知 / 通报 / 批复
+    path: https://zwgk.mct.gov.cn/zfxxgkml/503/507/index_3081.html
+    example_url: https://zwgk.mct.gov.cn/zfxxgkml/whsczhzf/202611/t20261126_967779.html
+    status: added
+    found: 2026-11-30
+    note: "govcms mct (absolute URL section). 15 rows, 3 held. Body is div.gsj_htmlcon_bot; the id=Zoom inside it is the attachment list, so bodies read 0-42 chars until the container was added (now 88-362: short notices whose substance is the attached .docx)."
+  - site_key: mct
+    name: 公告通知 (www)
+    path: /whzx/ggtz/
+    example_url: http://www.mct.gov.cn/whzx/ggtz/
+    status: broken
+    found: 2026-11-30
+    note: "The configured mct section lists 0 rows (32 KB page, no t-date row parses). Unchanged here; the zwgk section above is the working route to the same notices."
+  - site_key: mem
+    name: 行政执法公示
+    path: /fw/xzzfgs/
+    example_url: https://www.mem.gov.cn/fw/xzzfgs/202608/t20260810_680062.shtml
+    status: added
+    found: 2026-11-30
+    note: "govcms mem. Only 5 rows, 1 held (涉企行政检查清单, 事前公示清单; 1-5k chars). It publishes lists, not a case-by-case penalty register."
+  - site_key: ncha
+    name: 政策解读 / 部门规章 / 规范性文件
+    path: /col/col1961/ , /col/col2406/ , /col/col2407/
+    example_url: http://www.ncha.gov.cn/art/2026/8/28/art_2406_201.html
+    status: added
+    found: 2026-11-30
+    note: "Replace the dead col2318 / col2096 (838-907-byte shells) and the triage's col2237 landing. The Hanweb recordset is entity-ESCAPED in the page (col1961 also single-quotes its hrefs), so govcms listed 0 rows until _list_articles retried zero-row pages unescaped. 60 / 10 / 56 rows, 0 held, bodies 1.7-10k chars."
+  - site_key: sasac
+    name: 新闻发布 (news column)
+    path: /n2588025/n2588119/index.html
+    example_url: http://www.sasac.gov.cn/n2588025/n2588119/c36267417/content.html
+    status: added
+    found: 2026-11-30
+    note: "govcms sasac. 33 rows, 3 held, 750-950 chars. It is SASAC's general news column (SOE launches, APEC), not press-conference transcripts; the n2588025 landing also links 央企联播 / 地方扫描 / 媒体聚焦, not added."
+  - site_key: mfa
+    name: 条约文件
+    path: /web/ziliao_674904/tytj_674911/tyfg_674913/
+    example_url: https://www.mfa.gov.cn/web/ziliao_674904/tytj_674911/tyfg_674913/202605/t20260514_11910416.shtml
+    status: added
+    found: 2026-11-30
+    note: "The triage URL tytj_674911/ is an 810-byte JS redirect to tyfg_674913/, which lists 59 t-date rows, 19 held."

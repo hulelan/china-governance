@@ -262,6 +262,9 @@ run_crawler "govcms (city3 group)" python3 -m crawlers.govcms --group city3 --de
 # Feedback institutions (人大 议案建议办理, 政协 提案, provincial 人大; group=feedback). These are
 # the bottom-up-channel sources from docs/research/bottom-up-channel.md.
 run_crawler "govcms (feedback group)" python3 -m crawlers.govcms --group feedback
+# 全国人大 法律草案征求意见 (added 2026-11-30): a JSON API, open drafts + the newest page of
+# closed ones, with comment counts. ~6 requests on a held night.
+run_crawler_t 300 "npc_flcaw (draft-law comment record)" python3 -m crawlers.npc_flcaw
 
 for crawler in beijing shanghai jiangsu suzhou heilongjiang; do
     run_crawler "$crawler" python3 -m crawlers.$crawler
