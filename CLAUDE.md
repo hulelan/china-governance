@@ -450,7 +450,12 @@ python3 -m crawlers.finmedia --tier 7 --nightly     # what daily_sync runs
 # every level so it never becomes an instrument's canonical copy; web source_type
 # 'government' excludes foreign_media (it used to count it); discourse speaker() is None.
 # All pinned in tests/test_claims_sources.py. Extracted claims go in data/claims/ (schema
-# in data/claims/README.md; nothing extracted yet).
+# in data/claims/README.md). First batch 2026-11-29: data/claims/chen-jining-2026.json (61 claims,
+# 17 pre-registered forecasts), verified by scripts/rnd/claims/verify_claims.py --ssh root@104.236.88.45
+# (exact-substring quotes, outlet == site_key, closed enums; exits 1 and writes nothing on a
+# failure; tests/test_claims_verifier.py). Memo: docs/research/chen-jining-fall-claims.md. Finding
+# to keep: 43 of 61 claims are 大纪元's and one pseudonymous source (梁文江) supplies 20, so the
+# tier is one insider channel plus overseas analysts; 联合早报 held 0 陈吉宁 articles.
 
 # Structural outlets (2026-11-25): 13 outlets the research briefs cited and the corpus
 # missed, as recurring CHANNEL crawls. Same module; the registry is DATA in
@@ -858,6 +863,10 @@ Tables: `officials`, `career_records`, `overlaps`.
   Known limits: narrative biographies (pre-1980s figures) parse poorly; ministry-level keys
   are coarse (two people in different departments of 财政部 "overlap"); some pages are the
   WRONG PERSON (黎明 640 and 张杰 are the singers), unmeasured.
+  **Open-ended cap hides CURRENT co-tenure (found 2026-11-29):** a post with no end that began more
+  than 5 years before the crawl counts only 2 years, so 龚正's 上海市长 (from 2020-07) ends 2022-07 and
+  陈吉宁-龚正 in Shanghai (2022-2026) is absent from `overlaps`. Also: the officials.db 陈杰 (id 2113)
+  is the 同济 / 哈工大 陈杰, not 上海副市长 陈杰; 何立峰 and 李干杰 have 0 career records.
 - **Seed input**: `~/Downloads/CPC_Elite_Leadership_Database.xlsx` (manual,
   Mac-local, NOT in the repo). The crawler reads this list to know whom to crawl.
 - **NOT part of the daily pipeline** — `daily_sync.sh` only checkpoints it, never

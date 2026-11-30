@@ -1,0 +1,3792 @@
+{
+ "meta": {
+  "batch": "chen-jining-2026",
+  "created": "2026-11-29",
+  "extracted_by": "hand:claude",
+  "scope": "Every stored document on a foreign_media / claims site (plus cdt, hk01) whose title or body names 陈吉宁 (96 documents on 2026-11-29: epochtimes 39, ntdtv 32, secretchina 14, dw 5, bbc 2, rfa 2, voa 1, rthk 1), plus pre-fall documents on the same outlets about 魏小东, 陈希, 荣丽, 黄坤明 and 何立峰. Claims were selected for relations between named people (patronage, faction, who brought whom down, who is next) and for checkable predictions; descriptive restatements of the official notice were not recorded.",
+  "notes": [
+   "Every claim is the outlet's (or its relayed speaker's) assertion. Nothing here is a finding of fact.",
+   "zaobao (16 stored rows) holds NO 陈吉宁 article; theinitium (2 rows) none either. The batch therefore has no Singapore or Hong Kong voice, and is dominated by 大纪元 and its affiliate 新唐人.",
+   "Two web searches (2026-11-29) for zaobao / 端传媒 / 香港01 coverage returned nothing dated after 2026-11-24, so no URL was ingested; the search index lags the event.",
+   "Schema extensions used here are documented in data/claims/README.md: source_class, relation, sourcing value social_media, top-level names_resolved / ties / forecasts, evidence label outlet_text."
+  ]
+ },
+ "names_resolved": [
+  {
+   "name": "陈吉宁",
+   "status": "resolved",
+   "identity": "中央政治局委员、上海市委书记; under investigation from 2026-11-24",
+   "officials_db_id": 1767,
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900265582,
+     "quote": "陈吉宁涉嫌严重违纪违法，目前正接受中央纪委国家监委审查调查",
+     "verified": true,
+     "where": "body",
+     "site": "chinapeace",
+     "url": "http://www.chinapeace.gov.cn/chinapeace/c100007/2026-11/24/content_12864633.shtml",
+     "doc_date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "name": "刘国中",
+   "status": "resolved",
+   "identity": "政治局委员、国务院副总理",
+   "officials_db_id": 1730,
+   "evidence": []
+  },
+  {
+   "name": "马兴瑞",
+   "status": "resolved",
+   "identity": "former 政治局委员、新疆党委书记; expelled 2026-07",
+   "officials_db_id": 1534,
+   "evidence": []
+  },
+  {
+   "name": "李希",
+   "status": "resolved",
+   "identity": "政治局常委、中纪委书记",
+   "officials_db_id": 1431,
+   "evidence": []
+  },
+  {
+   "name": "何立峰",
+   "status": "resolved",
+   "identity": "政治局委员、国务院副总理",
+   "officials_db_id": 1478,
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "present, but 0 career_records rows: no co-tenure can be computed for him"
+    }
+   ]
+  },
+  {
+   "name": "蔡奇",
+   "status": "resolved",
+   "identity": "政治局常委、中央办公厅主任; 中央党校校长 from 2026-06 (per outlets)",
+   "officials_db_id": 1795,
+   "evidence": []
+  },
+  {
+   "name": "黄坤明",
+   "status": "resolved",
+   "identity": "政治局委员、广东省委书记",
+   "officials_db_id": 1642,
+   "evidence": []
+  },
+  {
+   "name": "朱忠明",
+   "status": "resolved_in_corpus",
+   "identity": "上海市委副书记、市长 (acting from 2026-09); not in officials.db",
+   "officials_db_id": null,
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900284022,
+     "quote": "市委副书记、市长朱忠明出席并座谈交流",
+     "verified": true,
+     "where": "body",
+     "site": "yicai",
+     "url": "https://www.yicai.com/news/103458252.html",
+     "doc_date": "2026-11-27"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900136712,
+     "quote": "市委书记陈吉宁，市委副书记、代市长朱忠明",
+     "verified": true,
+     "where": "body",
+     "site": "shb_edu",
+     "url": "https://edu.sh.gov.cn/xwzx_bsxw/20260910/7e25f7154d284a55a508c809ad1d05d9.html",
+     "doc_date": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "name": "李政",
+   "status": "candidate, identity inferred",
+   "identity": "上海市委常委、浦东新区区委书记 (2026), 上海市副市长 (2023), earlier 崇明区区长. The rumour (王钢蛋) names a Shanghai 李政 without a post; this is the only senior Shanghai official of that name in the corpus, so the match is inferred, not stated. Not in officials.db.",
+   "officials_db_id": null,
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900211412,
+     "quote": "上海市委常委、浦东新区区委书记李政",
+     "verified": true,
+     "where": "body",
+     "site": "stdaily",
+     "url": "https://www.stdaily.com/web/gdxw/2026-11/06/content_609971.html",
+     "doc_date": "2026-11-06"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 12690193,
+     "quote": "副市长李政出席市政府新闻发布会",
+     "verified": true,
+     "where": "body",
+     "site": "sh",
+     "url": "https://www.shanghai.gov.cn/nw12344/20230615/328ea17db94546ac8e8709f567bec705.html",
+     "doc_date": "2023-06-15"
+    }
+   ]
+  },
+  {
+   "name": "陈杰",
+   "status": "candidate, identity inferred",
+   "identity": "上海市委常委、副市长. The officials.db row 陈杰 (id 2113, b.1965, 同济大学校长 2018-2022, 教育部副部长, 哈尔滨工业大学党委书记 from 2024) is a DIFFERENT person, so officials.db holds no record of the Shanghai 陈杰. As with 李政, the rumour's referent is inferred from 'Shanghai' alone.",
+   "officials_db_id": null,
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900207605,
+     "quote": "上海市委常委、副市长陈杰分别致辞",
+     "verified": true,
+     "where": "body",
+     "site": "yicai",
+     "url": "https://m.yicai.com/news/103419082.html",
+     "doc_date": "2026-10-30"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 12695617,
+     "quote": "上海市副市长陈杰",
+     "verified": true,
+     "where": "body",
+     "site": "most",
+     "url": "https://www.most.gov.cn/kjbgz/202509/t20250921_194759.html",
+     "doc_date": "2025-09-21"
+    }
+   ]
+  },
+  {
+   "name": "Hu Qing",
+   "name_cn": "胡清",
+   "status": "resolved in the claims texts; not in the PRC corpus",
+   "identity": "陈吉宁's wife; environmental scientist, 中国节能 executive 2011-2015, then 南方科技大学 (per BBC citing 《中国新闻周刊》, and 大纪元)",
+   "officials_db_id": null,
+   "evidence": [
+    {
+     "label": "outlet_text",
+     "doc_id": 900280275,
+     "quote": "其夫人胡清同样是环境科学背景",
+     "note": "BBC中文 citing 《中国新闻周刊》",
+     "verified": true,
+     "where": "body",
+     "site": "bbc",
+     "url": "https://www.bbc.com/zhongwen/articles/ck7v27vn9659o/simp",
+     "doc_date": "2026-11-24"
+    },
+    {
+     "label": "outlet_text",
+     "doc_id": 900283137,
+     "quote": "陈吉宁的妻子胡清也参与了相关利益勾兑",
+     "note": "大纪元 / 梁文江",
+     "verified": true,
+     "where": "body",
+     "site": "epochtimes",
+     "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+     "doc_date": "2026-11-25"
+    }
+   ],
+   "note": "胡清 is 2 characters; no PRC-corpus search for her was run (trigram cannot see it; LIKE not run in the nightly window)."
+  },
+  {
+   "name": "Rong Li",
+   "name_cn": "荣丽",
+   "status": "candidate, unverified",
+   "identity": "马兴瑞's wife, according to 大纪元 only. Not in officials.db; no official text names her; 马兴瑞's 2026-07 disposal notice speaks of 亲属 without naming anyone (per 大纪元).",
+   "officials_db_id": null,
+   "evidence": [
+    {
+     "label": "outlet_text",
+     "doc_id": 900283152,
+     "quote": "配合查马兴瑞他老婆荣丽",
+     "note": "大纪元 / 梁文江",
+     "verified": true,
+     "where": "body",
+     "site": "epochtimes",
+     "url": "https://www.epochtimes.com/gb/26/11/14/n14888806.htm",
+     "doc_date": "2026-11-14"
+    }
+   ]
+  },
+  {
+   "name": "Wei Xiaodong",
+   "name_cn": "魏小东",
+   "status": "resolved_in_corpus",
+   "identity": "北京市政协党组书记、主席; under investigation (2026-06); 全国政协委员 status revoked. Earlier 北京市委常委、组织部长 (per outlets). Not in officials.db.",
+   "officials_db_id": null,
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900207059,
+     "quote": "北京市政协党组书记、主席魏小东被查",
+     "note": "ce page; its date_published (2013-02-17) is a stale CMS date",
+     "verified": true,
+     "where": "body",
+     "site": "ce",
+     "url": "http://district.ce.cn/zt/rwk/rw/rspd/201302/17/t20130217_766061.shtml",
+     "doc_date": "2013-02-17"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900031433,
+     "quote": "会议审议通过关于撤销魏小东、侯贵松政协第十四届全国委员会委员资格的决定",
+     "verified": true,
+     "where": "body",
+     "site": "stdaily",
+     "url": "https://www.stdaily.com/web/2026-06/22/content_535527.html",
+     "doc_date": "2026-06-22"
+    }
+   ]
+  },
+  {
+   "name": "Cai Ai",
+   "status": "probably 蔡奇, inferred",
+   "identity": "No '蔡爱' string occurs in any of the 581 claims-site documents; every rumour text that the user's list matches names 蔡奇. Treated as 蔡奇, which is an inference.",
+   "officials_db_id": 1795,
+   "evidence": []
+  },
+  {
+   "name": "陈希",
+   "status": "resolved",
+   "identity": "former 政治局委员、中组部部长 (2017-2023); 中央党校校长 to 2026-06 (per outlets)",
+   "officials_db_id": 1566,
+   "evidence": [],
+   "note": "A different 陈希 (三亚市长, b.1976) appears in PRC 2026-11 appointment notices (900262558); do not conflate."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "chen-jining-2026-1",
+   "outlet": "epochtimes",
+   "doc_id": 900283150,
+   "speaker": "汤明 (化名), 北京消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "汤明 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "other",
+   "relation": {
+    "kind": "summoned_by",
+    "a": "陈吉宁",
+    "b": "中共中央办公厅"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "10月29日中共二十届五中全会刚刚结束，陈吉宁就被中央办公厅叫走了",
+   "claim_en": "[translation] As soon as the Fifth Plenum ended on 29 October, Chen Jining was called away by the General Office.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "A summons, not an investigation claim; the same source leaned toward a personnel talk. The stored page is the article as republished with a 2026-11-24 editor's note; date_published is 2026-10-31.",
+   "claim_date": "2026-10-29",
+   "corroboration": {
+    "status": "unresolved",
+    "official_doc_id": 900265582,
+    "official_date": "2026-11-24",
+    "other_outlets": [
+     "ntdtv"
+    ],
+    "note": "The investigation was announced 24 days after this article's date; the summons itself appears in no official document."
+   },
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/10/31/n14880485.htm",
+   "doc_date": "2026-10-31"
+  },
+  {
+   "claim_id": "chen-jining-2026-2",
+   "outlet": "epochtimes",
+   "doc_id": 900283150,
+   "speaker": "汤明 (化名), 北京消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "汤明 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "recommended_by",
+    "a": "陈吉宁",
+    "b": "陈希; 蔡奇"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": "former 中组部部长; 中央党校校长 to 2026-06"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "patron",
+     "post_at_claim": "政治局常委、中办主任"
+    }
+   ],
+   "claim_zh": "是陈希和蔡奇两个人推荐他，主要是陈希",
+   "claim_en": "[translation] It was Chen Xi and Cai Qi who recommended him, mainly Chen Xi.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "Conflicts with the same outlet's 2026-11-25 source (梁文江), who says Chen and Cai were on bad terms.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/10/31/n14880485.htm",
+   "doc_date": "2026-10-31"
+  },
+  {
+   "claim_id": "chen-jining-2026-3",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "brought_down_by",
+    "a": "陈吉宁",
+    "b": "蔡奇; 丁薛祥 (推动); 李强 (配合)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "accuser",
+     "post_at_claim": "政治局常委、中办主任"
+    },
+    {
+     "name_cn": "丁薛祥",
+     "role": "accuser",
+     "post_at_claim": "政治局常委、常务副总理"
+    },
+    {
+     "name_cn": "李强",
+     "role": "associate",
+     "post_at_claim": "政治局常委、总理"
+    }
+   ],
+   "claim_zh": "此次事件由蔡奇、丁薛祥推动，李强配合",
+   "claim_en": "[translation] The affair was driven by Cai Qi and Ding Xuexiang, with Li Qiang cooperating.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-4",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "detained",
+   "relation": {
+    "kind": "detained_by",
+    "a": "陈吉宁",
+    "b": "中央警卫局, without prior CCDI knowledge"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "李希",
+     "role": "associate",
+     "post_at_claim": "政治局常委、中纪委书记"
+    }
+   ],
+   "claim_zh": "被中央警卫局直接动手抓捕，中纪委书记李希事前甚至不知情",
+   "claim_en": "[translation] He was seized directly by the Central Guard Bureau; CCDI secretary Li Xi did not even know beforehand.",
+   "hedge": "reported",
+   "confidence": "high",
+   "claim_date": "2026-11-24",
+   "corroboration": {
+    "status": "unresolved",
+    "official_doc_id": 900265582,
+    "official_date": "2026-11-24",
+    "other_outlets": [
+     "ntdtv",
+     "secretchina"
+    ],
+    "note": "The investigation is official; the detaining body and Li Xi's ignorance are not stated in any official text."
+   },
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-5",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "policy_internal",
+   "relation": {
+    "kind": "psc_vote",
+    "a": "政治局常委会",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "常委会上，处理陈吉宁的意见获得至少四票支持",
+   "claim_en": "[translation] At the Standing Committee meeting, handling Chen received at least four votes.",
+   "hedge": "reported",
+   "confidence": "high",
+   "claim_date": "2026-11-24",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-6",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "appointment",
+   "relation": {
+    "kind": "slated_for_post",
+    "a": "陈吉宁",
+    "b": "国务院常务副总理 (21st PSC)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "陈吉宁原本已被安排在下一届政治局常委会中出任国务院常务副总理",
+   "claim_en": "[translation] Chen had been slated to become executive vice premier in the next Standing Committee.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-7",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "not_protege_of",
+    "a": "陈吉宁",
+    "b": "蔡奇 (protégé of 陈希 instead)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "associate",
+     "post_at_claim": "政治局常委、中办主任"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": "former 中组部部长"
+    }
+   ],
+   "claim_zh": "你不用听外界说他和蔡奇好，他和蔡奇关系不好。他就是陈希的人，他跟蔡奇没关系。",
+   "claim_en": "[translation] Ignore talk that he and Cai Qi are close; they are on bad terms. He is Chen Xi's man and has nothing to do with Cai Qi.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "Directly contradicts claim 2 (same outlet, different pseudonymous source) and 蔡慎坤's 'partner' framing.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-8",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "beneficiary_of_fall",
+    "a": "蔡奇; 李强; 张国清",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "李强",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "张国清",
+     "role": "associate",
+     "post_at_claim": "政治局委员、副总理"
+    }
+   ],
+   "claim_zh": "蔡奇和李强搞他这一下，包括联合张国清他们，这个东西是有利益的",
+   "claim_en": "[translation] Cai Qi and Li Qiang going after him, together with Zhang Guoqing and others, serves their interests.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-9",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "appointment",
+   "relation": {
+    "kind": "excluded_from_post",
+    "a": "蔡奇",
+    "b": "国家副主席 (after the 21st Congress)"
+   },
+   "persons": [
+    {
+     "name_cn": "蔡奇",
+     "role": "subject",
+     "post_at_claim": "政治局常委、中办主任"
+    }
+   ],
+   "claim_zh": "蔡奇可能接不了，基本上定了是不能给蔡奇",
+   "claim_en": "[translation] Cai Qi probably cannot take it [the vice-presidency]; it is basically decided it will not go to him.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-10",
+   "outlet": "epochtimes",
+   "doc_id": 900280316,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "kompromat_on_family",
+    "a": "蔡奇",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "蔡奇",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "中纪委那边，蔡奇儿子的黑材料不少",
+   "claim_en": "[translation] On the CCDI side there is plenty of compromising material on Cai Qi's son.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895208.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-11",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "rival_interest",
+    "a": "陈吉宁",
+    "b": "李强; 蔡奇 (Shanghai interest network)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "李强",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "触动了李强、蔡奇等人在上海原有的利益网络",
+   "claim_en": "[translation] It disturbed the existing Shanghai interest network of Li Qiang, Cai Qi and others.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-12",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "reported_on",
+    "a": "上海市委常委会",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "不是一个人举报他，是下面整个上海常委",
+   "claim_en": "[translation] It was not one person who reported him, it was the whole Shanghai standing committee below him.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-13",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "complaint_channel",
+    "a": "蔡奇; 李强",
+    "b": "陈吉宁 (complaints passed to Xi, not via CCDI)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "accuser",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "李强",
+     "role": "accuser",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "所有人都有意见，然后通过蔡奇和李强这边搞到老大（习）那儿去",
+   "claim_en": "[translation] Everyone had complaints, and they got them to the boss (Xi) through Cai Qi and Li Qiang.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-14",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "faction_member",
+    "a": "上海官场",
+    "b": "李强"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "李强",
+     "role": "patron",
+     "post_at_claim": "总理; 上海市委书记 2017-2022"
+    }
+   ],
+   "claim_zh": "他没法动，都是李强的人",
+   "claim_en": "[translation] He could not move anyone; they are all Li Qiang's people.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-15",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "detained",
+   "relation": {
+    "kind": "detained",
+    "a": "胡清",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "胡清",
+     "role": "subject",
+     "post_at_claim": "陈吉宁's wife; 南方科技大学"
+    },
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "抓完他，就把他老婆给扣了",
+   "claim_en": "[translation] Once they had him, they detained his wife.",
+   "hedge": "reported",
+   "confidence": "high",
+   "corroboration": {
+    "status": "unchecked",
+    "official_doc_id": null,
+    "official_date": null,
+    "other_outlets": [
+     "ntdtv",
+     "secretchina"
+    ],
+    "note": "No official text mentions any family member as of 2026-11-29."
+   },
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-16",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "other",
+   "relation": {
+    "kind": "family_business",
+    "a": "胡清",
+    "b": "陈吉宁 (环保部 projects)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "胡清",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "他当环保部长的时候，很多项目都是他老婆拿的",
+   "claim_en": "[translation] When he was environment minister, many projects went to his wife.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "Family-business allegation.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-17",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "protege_of",
+    "a": "戴彬彬",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "戴彬彬",
+     "role": "subject",
+     "post_at_claim": "陕西省副省长"
+    },
+    {
+     "name_cn": "陈吉宁",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "这个人是跟陈吉宁特别好的人。你关注一下吧，这个人要被处理了。",
+   "claim_en": "[translation] This man is very close to Chen Jining. Watch him; he is going to be dealt with.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-18",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "implicated_with",
+    "a": "陈吉宁's secretary; 上海国资委主任; 住建; 金融管理局",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "他秘书带走了。上海国资委的主任，上海那个住建部门，然后上海金融管理局，这几个人可能会有问题了。",
+   "claim_en": "[translation] His secretary was taken away. The Shanghai SASAC director, the housing department and the financial regulator may have problems.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-19",
+   "outlet": "epochtimes",
+   "doc_id": 900283137,
+   "speaker": "大纪元 (outlet voice)",
+   "attribution_chain": [
+    "大纪元"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protege_of",
+    "a": "朱忠明",
+    "b": "李强"
+   },
+   "persons": [
+    {
+     "name_cn": "朱忠明",
+     "role": "protege",
+     "post_at_claim": "上海市委副书记、市长"
+    },
+    {
+     "name_cn": "李强",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "朱忠明被视为李强的旧部",
+   "claim_en": "[translation] Zhu Zhongming is regarded as Li Qiang's former subordinate.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895219.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-20",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "蒋罔正 (时评人, X)",
+   "attribution_chain": [
+    "大纪元",
+    "蒋罔正 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "rival_of",
+    "a": "陈吉宁",
+    "b": "刘国中 (as 习远平's proxy), 21st PSC contest"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "刘国中",
+     "role": "associate",
+     "post_at_claim": "政治局委员、副总理"
+    },
+    {
+     "name_cn": "习远平",
+     "role": "patron",
+     "post_at_claim": "习近平's brother"
+    }
+   ],
+   "claim_zh": "一、涉及到和习远平党内代理人刘国中的二十一大常委斗争",
+   "claim_en": "[translation] One: it involves the 21st-Congress Standing Committee contest with Liu Guozhong, Xi Yuanping's proxy in the Party.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-21",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "蒋罔正 (时评人, X)",
+   "attribution_chain": [
+    "大纪元",
+    "蒋罔正 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "other",
+   "relation": {
+    "kind": "implicated_with",
+    "a": "胡清",
+    "b": "荣丽 (马兴瑞's wife)"
+   },
+   "persons": [
+    {
+     "name_cn": "胡清",
+     "role": "subject",
+     "post_at_claim": "陈吉宁's wife"
+    },
+    {
+     "name_cn": "荣丽",
+     "role": "associate",
+     "post_at_claim": "马兴瑞's wife (per 大纪元)"
+    },
+    {
+     "name_cn": "马兴瑞",
+     "role": "associate",
+     "post_at_claim": "expelled 2026-07"
+    }
+   ],
+   "claim_zh": "四、胡清涉马兴瑞妻子荣丽的问题",
+   "claim_en": "[translation] Four: Hu Qing is involved in the problems of Rong Li, Ma Xingrui's wife.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-22",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "蒋罔正 (时评人, X)",
+   "attribution_chain": [
+    "大纪元",
+    "蒋罔正 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "other",
+   "relation": {
+    "kind": "implicated_with",
+    "a": "陈吉宁",
+    "b": "魏小东 case"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "魏小东",
+     "role": "associate",
+     "post_at_claim": "北京市政协主席, investigated 2026-06"
+    }
+   ],
+   "claim_zh": "五、陈吉宁涉魏小东案",
+   "claim_en": "[translation] Five: Chen Jining is involved in the Wei Xiaodong case.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-23",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "王钢蛋 (X account), citing 内部大佬",
+   "attribution_chain": [
+    "大纪元",
+    "王钢蛋 (X)",
+    "内部大佬"
+   ],
+   "sourcing": "social_media",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "implicated_with",
+    "a": "陈吉宁's fall",
+    "b": "刘国中; 李希; 何立峰; 蔡奇; 黄坤明"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "刘国中",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "李希",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "何立峰",
+     "role": "associate",
+     "post_at_claim": "政治局委员、副总理"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "黄坤明",
+     "role": "associate",
+     "post_at_claim": "政治局委员、广东省委书记"
+    }
+   ],
+   "claim_zh": "背后牵扯刘国中、李希、何立峰、蔡奇、黄坤明",
+   "claim_en": "[translation] Behind it are Liu Guozhong, Li Xi, He Lifeng, Cai Qi and Huang Kunming.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "note": "The source of the user's list of central names. The post does not say on which side each stands.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-24",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "王钢蛋 (X account), citing 内部大佬",
+   "attribution_chain": [
+    "大纪元",
+    "王钢蛋 (X)",
+    "内部大佬"
+   ],
+   "sourcing": "social_media",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "reported_on",
+    "a": "朱忠明; 李政; 陈杰",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "朱忠明",
+     "role": "accuser",
+     "post_at_claim": "上海市委副书记、市长"
+    },
+    {
+     "name_cn": "李政",
+     "role": "accuser",
+     "post_at_claim": "上海市委常委、浦东新区区委书记 (identity inferred)"
+    },
+    {
+     "name_cn": "陈杰",
+     "role": "accuser",
+     "post_at_claim": "上海市委常委、副市长 (identity inferred)"
+    }
+   ],
+   "claim_zh": "上海这边，朱忠明、李政、陈杰早就向北京告过他",
+   "claim_en": "[translation] On the Shanghai side, Zhu Zhongming, Li Zheng and Chen Jie had long since complained about him to Beijing.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-25",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "蔡慎坤 (独立时评人, X)",
+   "attribution_chain": [
+    "大纪元",
+    "蔡慎坤 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protege_of; partner_in_office",
+    "a": "陈吉宁",
+    "b": "陈希 (recommender); 蔡奇 (Beijing partner)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "associate",
+     "post_at_claim": "北京市委书记 2017-2022"
+    }
+   ],
+   "claim_zh": "陈吉宁是陈希推荐的红人，也是蔡奇在北京市的搭档，清除低端人口的支持者和执行者",
+   "claim_en": "[translation] Chen was a rising star recommended by Chen Xi, Cai Qi's partner in Beijing, and a supporter and executor of the 'clearing of the low-end population'.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-26",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "蔡慎坤 (独立时评人, X)",
+   "attribution_chain": [
+    "大纪元",
+    "蔡慎坤 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "at_risk_from_fall",
+    "a": "陈希; 蔡奇; 龚正",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "龚正",
+     "role": "subject",
+     "post_at_claim": "former 上海市长; 全国人大财经委副主任委员 from 2026-11-06"
+    }
+   ],
+   "claim_zh": "陈吉宁官宣落马，必然连累到陈希和蔡奇，还有刚刚卸任上海市长的龚正",
+   "claim_en": "[translation] Chen's announced fall will inevitably drag down Chen Xi, Cai Qi, and Gong Zheng, who just left the Shanghai mayoralty.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-27",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "杜文 (前内蒙古官员, X)",
+   "attribution_chain": [
+    "大纪元",
+    "杜文 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "other",
+   "relation": {
+    "kind": "implicated_with",
+    "a": "陈吉宁",
+    "b": "夏林茂 case"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "夏林茂",
+     "role": "associate",
+     "post_at_claim": "北京市委常委、副市长, investigated 2026-10-22"
+    }
+   ],
+   "claim_zh": "1. 涉及清华学弟北京常务副市长夏林茂案",
+   "claim_en": "[translation] 1. Involves the case of Xia Linmao, Tsinghua junior and Beijing executive vice-mayor.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-28",
+   "outlet": "epochtimes",
+   "doc_id": 900280331,
+   "speaker": "杜文 (前内蒙古官员, X)",
+   "attribution_chain": [
+    "大纪元",
+    "杜文 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "other",
+   "relation": {
+    "kind": "family_business",
+    "a": "陈吉宁",
+    "b": "李强家族 (benefit in Shanghai)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "李强",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "4. 涉及在上海为李强家族谋取经济利益问题",
+   "claim_en": "[translation] 4. Involves obtaining economic benefits for the Li Qiang family in Shanghai.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "note": "Inverts the 梁文江 account, in which Chen's fund allocations HURT the Li Qiang network.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894756.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-29",
+   "outlet": "secretchina",
+   "doc_id": 900283101,
+   "speaker": "看中国 (outlet voice), relaying 大纪元's 梁文江",
+   "attribution_chain": [
+    "看中国",
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "other_outlet",
+   "source_class": "unnamed_insider",
+   "claim_type": "detained",
+   "relation": {
+    "kind": "detained_by",
+    "a": "陈吉宁",
+    "b": "习近平 and 蔡奇 via 中央警卫局"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "accuser",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "李希",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "中共党魁习近平与中央办公厅主任蔡奇密谋，指挥中央警卫局突然抓捕陈吉宁",
+   "claim_en": "[translation] Xi and General Office director Cai Qi plotted and directed the Central Guard Bureau to seize Chen suddenly.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "A relay of claim 4, not an independent report.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.secretchina.com/news/gb/2026/11/26/1107995.html",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-30",
+   "outlet": "ntdtv",
+   "doc_id": 900280349,
+   "speaker": "新唐人 relaying 大纪元's 梁文江",
+   "attribution_chain": [
+    "新唐人",
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "other_outlet",
+   "source_class": "unnamed_insider",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "brought_down_by",
+    "a": "陈吉宁",
+    "b": "蔡奇; 丁薛祥; 李强 (配合)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "accuser",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "丁薛祥",
+     "role": "accuser",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "李强",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "此次对陈吉宁的阻击，主要由蔡奇和丁薛祥推动，李强配合",
+   "claim_en": "[translation] The strike on Chen was driven mainly by Cai Qi and Ding Xuexiang, with Li Qiang cooperating.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "A relay of claim 3. 新唐人 and 大纪元 share an affiliation; counted as one source.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.ntdtv.com/gb/2026/11/26/a104153779.html",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-31",
+   "outlet": "secretchina",
+   "doc_id": 900284792,
+   "speaker": "横河 (中国问题专家, writing in 大纪元)",
+   "attribution_chain": [
+    "看中国",
+    "大纪元",
+    "横河"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "faction_member",
+    "a": "陈吉宁",
+    "b": "陈希's 清华帮"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈吉宁应该属于原中央党校校长陈希的清华帮",
+   "claim_en": "[translation] Chen should belong to former Party School president Chen Xi's Tsinghua clique.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.secretchina.com/news/gb/2026/11/27/1108056.html",
+   "doc_date": "2026-11-27"
+  },
+  {
+   "claim_id": "chen-jining-2026-32",
+   "outlet": "secretchina",
+   "doc_id": 900283108,
+   "speaker": "看中国 (commentary)",
+   "attribution_chain": [
+    "看中国"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protege_of",
+    "a": "魏小东",
+    "b": "蔡奇"
+   },
+   "persons": [
+    {
+     "name_cn": "魏小东",
+     "role": "protege",
+     "post_at_claim": "北京市政协主席, investigated 2026-06"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "魏小东跻身北京市委常委，控制北京组织部，成为部长，实际上也为蔡奇官场布控人马，是蔡奇的马仔",
+   "claim_en": "[translation] Wei Xiaodong joined the Beijing standing committee and ran its organisation department, in effect placing people for Cai Qi; he was Cai Qi's henchman.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.secretchina.com/news/gb/2026/07/12/1101888.html",
+   "doc_date": "2026-07-12"
+  },
+  {
+   "claim_id": "chen-jining-2026-33",
+   "outlet": "secretchina",
+   "doc_id": 900283108,
+   "speaker": "看中国 (commentary), citing 京城风声",
+   "attribution_chain": [
+    "看中国",
+    "京城风声"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "none",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "at_risk",
+    "a": "陈希",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "陈希",
+     "role": "subject",
+     "post_at_claim": "中央党校校长 until 2026-06"
+    }
+   ],
+   "claim_zh": "陈希，“面临刑事追究，甚至可能进入秦城监狱”",
+   "claim_en": "[translation] Chen Xi 'faces criminal prosecution and may even enter Qincheng prison'.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "claim_date": "2026-07",
+   "corroboration": {
+    "status": "unresolved",
+    "official_doc_id": null,
+    "official_date": null,
+    "other_outlets": [
+     "ntdtv"
+    ],
+    "note": "No announcement on 陈希 as of 2026-11-29; 看中国 on 2026-10-01 (900280301) reported him at the National Day reception."
+   },
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.secretchina.com/news/gb/2026/07/12/1101888.html",
+   "doc_date": "2026-07-12"
+  },
+  {
+   "claim_id": "chen-jining-2026-34",
+   "outlet": "secretchina",
+   "doc_id": 900280301,
+   "speaker": "看中国 (outlet voice)",
+   "attribution_chain": [
+    "看中国"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protected_by",
+    "a": "陈希",
+    "b": "习近平"
+   },
+   "persons": [
+    {
+     "name_cn": "陈希",
+     "role": "protege",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "习近平",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈希似乎已经被习近平保了下来",
+   "claim_en": "[translation] Chen Xi seems to have been protected by Xi.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.secretchina.com/news/gb/2026/10/01/1105544.html",
+   "doc_date": "2026-10-01"
+  },
+  {
+   "claim_id": "chen-jining-2026-35",
+   "outlet": "epochtimes",
+   "doc_id": 900280334,
+   "speaker": "李燕铭 (大纪元 columnist), citing 消息人士 (2026-10-26 report)",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭",
+    "消息人士"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "recommended_by",
+    "a": "陈吉宁",
+    "b": "齐桥桥 (习近平's sister); 陈希"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "齐桥桥",
+     "role": "patron",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈吉宁的推荐人为习近平的姐姐齐桥桥、陈希",
+   "claim_en": "[translation] Chen's recommenders were Xi's elder sister Qi Qiaoqiao and Chen Xi.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/24/n14894630.htm",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-36",
+   "outlet": "epochtimes",
+   "doc_id": 900280334,
+   "speaker": "蒋罔正 (时评人), relayed by 李燕铭",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭",
+    "蒋罔正"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "broker_for",
+    "a": "魏小东",
+    "b": "闽江五虎: 蔡奇、黄坤明、何立峰、王小洪、陈希"
+   },
+   "persons": [
+    {
+     "name_cn": "魏小东",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "patron",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "黄坤明",
+     "role": "patron",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "何立峰",
+     "role": "patron",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "王小洪",
+     "role": "patron",
+     "post_at_claim": "国务委员、公安部长"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "魏小东是“闽江五虎”（蔡奇、黄坤明、何立峰、王小洪、陈希）的政治掮客",
+   "claim_en": "[translation] Wei Xiaodong was the political broker of the 'Five Tigers of the Min River' (Cai Qi, Huang Kunming, He Lifeng, Wang Xiaohong, Chen Xi).",
+   "hedge": "rumored",
+   "confidence": "high",
+   "note": "Explains why 黄坤明 and 何立峰 appear in 陈吉宁 rumours at all: through 魏小东, not through any documented tie to 陈吉宁.",
+   "claim_date": "2026-06-06",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/24/n14894630.htm",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-37",
+   "outlet": "epochtimes",
+   "doc_id": 900280334,
+   "speaker": "李燕铭, citing 消息人士 (2026-10-26 大纪元 report)",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭",
+    "消息人士"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "appointment",
+   "relation": {
+    "kind": "psc_shortlist",
+    "a": "丁薛祥; 陈吉宁; 张国清; 尹力; 李书磊; 刘国中",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "丁薛祥",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "张国清",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "尹力",
+     "role": "subject",
+     "post_at_claim": "北京市委书记"
+    },
+    {
+     "name_cn": "李书磊",
+     "role": "subject",
+     "post_at_claim": "中宣部部长"
+    },
+    {
+     "name_cn": "刘国中",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "有待考核的人选，按照顺序分别为：丁薛祥、陈吉宁、张国清、尹力、李书磊、刘国中",
+   "claim_en": "[translation] Candidates under assessment, in order: Ding Xuexiang, Chen Jining, Zhang Guoqing, Yin Li, Li Shulei, Liu Guozhong.",
+   "hedge": "reported",
+   "confidence": "high",
+   "claim_date": "2026-10-26",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/24/n14894630.htm",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-38",
+   "outlet": "epochtimes",
+   "doc_id": 900280320,
+   "speaker": "李燕铭 (大纪元 columnist)",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "other",
+   "relation": {
+    "kind": "implicated_with",
+    "a": "陈吉宁; 胡清",
+    "b": "习远平 (国际节能环保协会)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "胡清",
+     "role": "associate",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "习远平",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈吉宁、胡清母校清华大学环境学院及胡清曾任职的中国节能与习远平主掌的国际节能环保协会深度关联",
+   "claim_en": "[translation] Chen's and Hu Qing's alma mater and Hu Qing's former employer are deeply linked to Xi Yuanping's association.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895201.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-39",
+   "outlet": "epochtimes",
+   "doc_id": 900280320,
+   "speaker": "大包王朝 (social-media account), citing 知情人士, relayed by 李燕铭",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭",
+    "大包王朝",
+    "知情人士"
+   ],
+   "sourcing": "social_media",
+   "source_class": "unnamed_insider",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "at_risk",
+    "a": "陈吉宁; 习远平",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "习远平",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈吉宁与习远平将是最后的“大老虎”；半年之内，陈吉宁或进秦城监狱",
+   "claim_en": "[translation] Chen Jining and Xi Yuanping will be the last 'big tigers'; within half a year Chen may enter Qincheng.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "claim_date": "2025-11",
+   "corroboration": {
+    "status": "contradicted",
+    "official_doc_id": 900265582,
+    "official_date": "2026-11-24",
+    "other_outlets": [],
+    "note": "The fall came ~12 months after the post, outside its stated six-month window; nothing official on 习远平."
+   },
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14895201.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-40",
+   "outlet": "epochtimes",
+   "doc_id": 900283140,
+   "speaker": "李燕铭 (大纪元 columnist)",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "aligned_with",
+    "a": "陈吉宁",
+    "b": "江绵恒 (after 陈希's decline)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "江绵恒",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈吉宁很可能在陈希失势后，仕途危机之际，转向与江绵恒勾结",
+   "claim_en": "[translation] After Chen Xi lost power, Chen very likely turned to collude with Jiang Mianheng.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/26/n14895793.htm",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-41",
+   "outlet": "epochtimes",
+   "doc_id": 900284819,
+   "speaker": "李燕铭 (大纪元 columnist)",
+   "attribution_chain": [
+    "大纪元",
+    "李燕铭"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "subordinate_of",
+    "a": "胡海峰",
+    "b": "陈吉宁 (清华大学, 2009-2010)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "胡海峰",
+     "role": "protege",
+     "post_at_claim": "民政部副部长; 胡锦涛's son"
+    }
+   ],
+   "claim_zh": "胡海峰2009年10月至2010年4月任清华大学副秘书长，担任时任清华大学秘书长陈吉宁的副手",
+   "claim_en": "[translation] Hu Haifeng was Tsinghua deputy secretary-general Oct 2009 to Apr 2010, deputy to then secretary-general Chen Jining.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "note": "A career-overlap assertion, not a rumour; not in officials.db (胡海峰 absent).",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/27/n14896306.htm",
+   "doc_date": "2026-11-27"
+  },
+  {
+   "claim_id": "chen-jining-2026-42",
+   "outlet": "epochtimes",
+   "doc_id": 900280315,
+   "speaker": "沈栋 (《红色赌盘》 author), recounting 陈希",
+   "attribution_chain": [
+    "大纪元",
+    "沈栋 (X)",
+    "陈希 (as recalled)"
+   ],
+   "sourcing": "named",
+   "source_class": "named",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "not_protege_of",
+    "a": "陈吉宁",
+    "b": "陈希"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "大意就是，陈吉宁不是他选的",
+   "claim_en": "[translation] The gist was that Chen Jining was not his pick.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "note": "The only claim in the batch whose speaker gives a first-hand, named basis (a remembered conversation).",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/26/n14895321.htm",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-43",
+   "outlet": "epochtimes",
+   "doc_id": 900280315,
+   "speaker": "沈栋 (《红色赌盘》 author)",
+   "attribution_chain": [
+    "大纪元",
+    "沈栋 (X)"
+   ],
+   "sourcing": "named",
+   "source_class": "named",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protege_of",
+    "a": "陈吉宁",
+    "b": "刘延东 (as a check on 陈希)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "刘延东",
+     "role": "patron",
+     "post_at_claim": "former 副总理, died 2026-10-28"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "沈栋认为，是刘延东当年在清华扶持陈吉宁，有制衡陈希的意思。",
+   "claim_en": "[translation] Shen Dong believes it was Liu Yandong who backed Chen at Tsinghua, partly to counterbalance Chen Xi.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/26/n14895321.htm",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-44",
+   "outlet": "epochtimes",
+   "doc_id": 900280315,
+   "speaker": "蔡慎坤 (独立时评人)",
+   "attribution_chain": [
+    "大纪元",
+    "蔡慎坤 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protege_of",
+    "a": "陈吉宁",
+    "b": "陈希 (since the 1984 Tsinghua Youth League)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "此时清华大学团委书记就是陈希，所以两陈有很深的渊源",
+   "claim_en": "[translation] At that time the Tsinghua Youth League secretary was Chen Xi, so the two Chens go far back.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/26/n14895321.htm",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-45",
+   "outlet": "ntdtv",
+   "doc_id": 900280350,
+   "speaker": "蔡慎坤 (独立时评人)",
+   "attribution_chain": [
+    "新唐人",
+    "蔡慎坤 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "investigated",
+   "relation": {
+    "kind": "investigated_because_of",
+    "a": "陈吉宁",
+    "b": "陈希 (未交代 妄议接班人)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "五中全会闭幕后，也希望他主动交代和陈希妄议接班人的问题",
+   "claim_en": "[translation] After the plenum, [Xi] hoped he would confess the issue of improperly discussing the succession with Chen Xi.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.ntdtv.com/gb/2026/11/26/a104153760.html",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-46",
+   "outlet": "ntdtv",
+   "doc_id": 900280350,
+   "speaker": "蔡慎坤 (独立时评人)",
+   "attribution_chain": [
+    "新唐人",
+    "蔡慎坤 (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "at_risk",
+    "a": "another 政治局委员; possibly a sitting 政治局常委",
+    "b": null
+   },
+   "persons": [],
+   "claim_zh": "接下来还会有第二个，如果习近平感到明年连任受到威胁，甚至不排除拿下一个现任政治局常委",
+   "claim_en": "[translation] There will be a second; if Xi feels next year's re-appointment is threatened, even a sitting PSC member could be taken down.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.ntdtv.com/gb/2026/11/26/a104153760.html",
+   "doc_date": "2026-11-26"
+  },
+  {
+   "claim_id": "chen-jining-2026-47",
+   "outlet": "ntdtv",
+   "doc_id": 900280363,
+   "speaker": "陈破空 (美国资深政论人士)",
+   "attribution_chain": [
+    "新唐人",
+    "陈破空"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "at_risk_from_fall",
+    "a": "蔡奇; 陈希",
+    "b": "陈吉宁"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "蔡奇",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "陈希",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "陈吉宁的落马，很可能进一步波及政治局常委蔡奇，以及前中组部部长陈希",
+   "claim_en": "[translation] Chen's fall will very likely spread to PSC member Cai Qi and former organisation chief Chen Xi.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.ntdtv.com/gb/2026/11/24/a104153310.html",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-48",
+   "outlet": "epochtimes",
+   "doc_id": 900280328,
+   "speaker": "Isa (X account), relayed by 大纪元",
+   "attribution_chain": [
+    "大纪元",
+    "Isa (X)"
+   ],
+   "sourcing": "social_media",
+   "source_class": "none",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "at_risk",
+    "a": "陈吉宁",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "上海市委书记陈吉宁有很大麻烦，过关应该很难",
+   "claim_en": "[translation] Shanghai party secretary Chen Jining is in big trouble and will find it hard to get through.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "claim_date": "2026-06-03",
+   "corroboration": {
+    "status": "confirmed",
+    "official_doc_id": 900265582,
+    "official_date": "2026-11-24",
+    "other_outlets": [],
+    "note": "Confirmed as to the outcome. The 2026-06-03 post is known only from 大纪元's retrospective (dated 2026-11-25); the post itself is not held, so its 174-day lead is unverified."
+   },
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/25/n14894861.htm",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-49",
+   "outlet": "epochtimes",
+   "doc_id": 900283153,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "excluded_from_post",
+    "a": "王沪宁; 石泰峰; 李鸿忠",
+    "b": "21st Politburo/PSC"
+   },
+   "persons": [
+    {
+     "name_cn": "王沪宁",
+     "role": "subject",
+     "post_at_claim": "政治局常委、全国政协主席"
+    },
+    {
+     "name_cn": "石泰峰",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "李鸿忠",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "政治局常委王沪宁、政治局委员石泰峰和李鸿忠，可能因其它航天系案件受到牵连，传言已在二十一大前提前出局",
+   "claim_en": "[translation] Wang Huning, Shi Taifeng and Li Hongzhong may be implicated in other aerospace-system cases and are rumoured to be out before the 21st Congress.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "claim_date": "2026-11-10",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/10/n14886248.htm",
+   "doc_date": "2026-11-10"
+  },
+  {
+   "claim_id": "chen-jining-2026-50",
+   "outlet": "epochtimes",
+   "doc_id": 900283153,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "next_to_fall",
+   "relation": {
+    "kind": "excluded_from_post",
+    "a": "黄坤明",
+    "b": "retention after the 21st Congress"
+   },
+   "persons": [
+    {
+     "name_cn": "黄坤明",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "那黄坤明虽然年龄超了，明年很有可能他连任，但是现在出问题了，就不能让他连任",
+   "claim_en": "[translation] Huang Kunming, though over age, might well have stayed on next year, but now there is a problem and he cannot.",
+   "hedge": "rumored",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/10/n14886248.htm",
+   "doc_date": "2026-11-10"
+  },
+  {
+   "claim_id": "chen-jining-2026-51",
+   "outlet": "epochtimes",
+   "doc_id": 900283153,
+   "speaker": "梁文江 (化名), described as 接近高层的消息人士",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "investigated",
+   "relation": {
+    "kind": "subordinate_investigated",
+    "a": "何立峰",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "何立峰",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "包括何立峰，现在查何立峰下面那个人。",
+   "claim_en": "[translation] Including He Lifeng: they are now investigating the man under He Lifeng.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/10/n14886248.htm",
+   "doc_date": "2026-11-10"
+  },
+  {
+   "claim_id": "chen-jining-2026-52",
+   "outlet": "epochtimes",
+   "doc_id": 900283152,
+   "speaker": "梁文江 (化名)",
+   "attribution_chain": [
+    "大纪元",
+    "梁文江 (化名)"
+   ],
+   "sourcing": "anonymous",
+   "source_class": "unnamed_insider",
+   "claim_type": "investigated",
+   "relation": {
+    "kind": "family_business",
+    "a": "荣丽",
+    "b": "马兴瑞 (Huawei funds)"
+   },
+   "persons": [
+    {
+     "name_cn": "荣丽",
+     "role": "subject",
+     "post_at_claim": "马兴瑞's wife (per this source)"
+    },
+    {
+     "name_cn": "马兴瑞",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "配合查马兴瑞他老婆荣丽",
+   "claim_en": "[translation] [Ren Zhengfei and Meng Wanzhou were called in] to assist the probe into Ma Xingrui's wife Rong Li.",
+   "hedge": "reported",
+   "confidence": "high",
+   "note": "The only corpus text giving 荣丽's identity; establishes the referent of the user's 'Rong Li' for this outlet only.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.epochtimes.com/gb/26/11/14/n14888806.htm",
+   "doc_date": "2026-11-14"
+  },
+  {
+   "claim_id": "chen-jining-2026-53",
+   "outlet": "bbc",
+   "doc_id": 900280275,
+   "speaker": "BBC中文 (outlet voice)",
+   "attribution_chain": [
+    "BBC中文"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "network_decline",
+    "a": "陈希's 清华系",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "以原中组部部长陈希为核心的“清华系”官员网络接连失势、多人出事",
+   "claim_en": "[translation] The 'Tsinghua' network centred on former organisation chief Chen Xi has lost ground, with several members in trouble.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.bbc.com/zhongwen/articles/ck7v27vn9659o/simp",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-54",
+   "outlet": "bbc",
+   "doc_id": 900280275,
+   "speaker": "BBC中文 (outlet voice)",
+   "attribution_chain": [
+    "BBC中文"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "patron_protege",
+   "relation": {
+    "kind": "protege_of",
+    "a": "陈吉宁",
+    "b": "陈希"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "陈希",
+     "role": "patron",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "仕途被外界视为获陈希一路提携",
+   "claim_en": "[translation] His career is seen by outsiders as having been promoted all the way by Chen Xi.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.bbc.com/zhongwen/articles/ck7v27vn9659o/simp",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-55",
+   "outlet": "bbc",
+   "doc_id": 900280275,
+   "speaker": "BBC中文 (outlet voice)",
+   "attribution_chain": [
+    "BBC中文"
+   ],
+   "sourcing": "analysis",
+   "source_class": "none",
+   "claim_type": "other",
+   "relation": {
+    "kind": "partner_in_office",
+    "a": "魏小东",
+    "b": "陈吉宁 (北京市委常委班子)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    },
+    {
+     "name_cn": "魏小东",
+     "role": "associate",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "彼时也与陈吉宁同为北京市委常委班子同僚",
+   "claim_en": "[translation] At the time he was also Chen Jining's colleague on the Beijing standing committee.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "note": "A co-tenure statement (no relation beyond it); officials.db lacks 魏小东.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.bbc.com/zhongwen/articles/ck7v27vn9659o/simp",
+   "doc_date": "2026-11-24"
+  },
+  {
+   "claim_id": "chen-jining-2026-56",
+   "outlet": "voa",
+   "doc_id": 900280270,
+   "speaker": "虞平 (美国法律学者)",
+   "attribution_chain": [
+    "美国之音",
+    "虞平"
+   ],
+   "sourcing": "analysis",
+   "source_class": "named",
+   "claim_type": "other",
+   "relation": {
+    "kind": "motive",
+    "a": "习近平",
+    "b": "陈吉宁 (loyalty)"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "最大的问题可能是所谓的“忠诚度”的问题",
+   "claim_en": "[translation] The biggest problem may be so-called 'loyalty'.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "note": "source_class named: the speaker is named, but gives no basis beyond analysis.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.voachinese.com/a/china-probes-shanghai-party-chief-chen-jining-20261124/8227524.html",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-57",
+   "outlet": "voa",
+   "doc_id": 900280270,
+   "speaker": "虞平 (美国法律学者)",
+   "attribution_chain": [
+    "美国之音",
+    "虞平"
+   ],
+   "sourcing": "analysis",
+   "source_class": "named",
+   "claim_type": "investigated",
+   "relation": {
+    "kind": "prior_knowledge",
+    "a": "陈吉宁",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "陈吉宁受到调查的消息其实已经在中共内部流传几个月时间了",
+   "claim_en": "[translation] News of the investigation had in fact circulated inside the Party for months.",
+   "hedge": "asserted",
+   "confidence": "high",
+   "note": "Conflicts with 梁文江 (大纪元): 'not, as rumoured, investigated months earlier'.",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.voachinese.com/a/china-probes-shanghai-party-chief-chen-jining-20261124/8227524.html",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-58",
+   "outlet": "rfa",
+   "doc_id": 900280266,
+   "speaker": "矢板明夫 (印太战略智库)",
+   "attribution_chain": [
+    "自由亚洲电台",
+    "矢板明夫"
+   ],
+   "sourcing": "analysis",
+   "source_class": "named",
+   "claim_type": "other",
+   "relation": {
+    "kind": "close_to",
+    "a": "陈吉宁",
+    "b": "习近平"
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "陈吉宁过去被视为与习近平关系较近、行事低调的技术官僚",
+   "claim_en": "[translation] Chen had been seen as a low-key technocrat relatively close to Xi.",
+   "hedge": "reported",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.rfa.org/mandarin/yataibaodao/2026/11/25/chen-ji-ning-under-scrutiny/",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-59",
+   "outlet": "rfa",
+   "doc_id": 900280266,
+   "speaker": "曾伟峯 (政治大学国关中心)",
+   "attribution_chain": [
+    "自由亚洲电台",
+    "曾伟峯"
+   ],
+   "sourcing": "analysis",
+   "source_class": "named",
+   "claim_type": "appointment",
+   "relation": {
+    "kind": "retained",
+    "a": "蔡奇; 王沪宁",
+    "b": "21st PSC"
+   },
+   "persons": [
+    {
+     "name_cn": "蔡奇",
+     "role": "subject",
+     "post_at_claim": ""
+    },
+    {
+     "name_cn": "王沪宁",
+     "role": "subject",
+     "post_at_claim": ""
+    }
+   ],
+   "claim_zh": "我们可以研判将来续任者可能仍以习的核心圈如蔡奇以及风险较低的职位如王沪宁等人",
+   "claim_en": "[translation] We can judge that those staying on will likely still be Xi's inner circle such as Cai Qi, and low-risk posts such as Wang Huning.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "note": "Opposite forecast to 大纪元's 梁文江 on both 蔡奇 (claims 9-10) and 王沪宁 (claim on 900283153).",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.rfa.org/mandarin/yataibaodao/2026/11/25/chen-ji-ning-under-scrutiny/",
+   "doc_date": "2026-11-25"
+  },
+  {
+   "claim_id": "chen-jining-2026-60",
+   "outlet": "dw",
+   "doc_id": 900284778,
+   "speaker": "王智盛 (台湾中央警察大学), via 《联合日报》",
+   "attribution_chain": [
+    "德国之声",
+    "联合日报",
+    "王智盛"
+   ],
+   "sourcing": "analysis",
+   "source_class": "named",
+   "claim_type": "factional",
+   "relation": {
+    "kind": "purge_target",
+    "a": "potential successors",
+    "b": null
+   },
+   "persons": [
+    {
+     "name_cn": "陈吉宁",
+     "role": "subject",
+     "post_at_claim": "中央政治局委员、上海市委书记 (under investigation from 2026-11-24)"
+    }
+   ],
+   "claim_zh": "习近平以所谓打贪腐肃清潜在的政治威胁，已从原来的派系、军方，扩散到现在被外界认为可能的接班人",
+   "claim_en": "[translation] Xi's anti-graft removal of political threats has spread from factions and the military to perceived successors.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.dw.com/zh/%E9%99%88%E5%90%89%E5%AE%81%E5%8F%97%E8%B0%83%E6%9F%A5-%E4%B8%AD%E5%85%B1%E6%9D%83%E6%96%97%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%A4%A7%E6%9D%83%E5%9C%A8%E6%8F%A1/a-80076794",
+   "doc_date": "2026-11-27"
+  },
+  {
+   "claim_id": "chen-jining-2026-61",
+   "outlet": "dw",
+   "doc_id": 900284778,
+   "speaker": "王智盛 (台湾中央警察大学)",
+   "attribution_chain": [
+    "德国之声",
+    "联合日报",
+    "王智盛"
+   ],
+   "sourcing": "analysis",
+   "source_class": "named",
+   "claim_type": "appointment",
+   "relation": {
+    "kind": "succession_skips",
+    "a": "60后",
+    "b": "70后"
+   },
+   "persons": [],
+   "claim_zh": "未来习近平的政治继承可能会跳过“60后”，往“70后”的梯队去看",
+   "claim_en": "[translation] Xi's succession may skip the 1960s cohort and look to the 1970s cohort.",
+   "hedge": "speculative",
+   "confidence": "high",
+   "extracted_by": "hand:claude",
+   "extracted_at": "2026-11-29",
+   "quote_verified": true,
+   "quote_where": "body",
+   "url": "https://www.dw.com/zh/%E9%99%88%E5%90%89%E5%AE%81%E5%8F%97%E8%B0%83%E6%9F%A5-%E4%B8%AD%E5%85%B1%E6%9D%83%E6%96%97%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%A4%A7%E6%9D%83%E5%9C%A8%E6%8F%A1/a-80076794",
+   "doc_date": "2026-11-27"
+  }
+ ],
+ "ties": [
+  {
+   "a": "陈吉宁",
+   "b": "陈希",
+   "body": "清华大学",
+   "years": "1998-2008",
+   "kind": "same institution's leadership",
+   "source": "officials.db + recalled",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "overlaps: 清华大学 1998-2008, 123 months. 陈吉宁's records start in 1998, so his 1980s student and Youth League years (蔡慎坤's 1984 团委 claim) are not covered"
+    }
+   ],
+   "claims_bearing": "claims 2, 7, 25, 31, 35, 44 and 54 assert Chen Xi patronage; 42-43 (沈栋) deny it. Co-tenure is documented; patronage is not."
+  },
+  {
+   "a": "陈吉宁",
+   "b": "蔡奇",
+   "body": "北京市 (市长 / 市委书记); 北京冬奥组委",
+   "years": "2017-2022",
+   "kind": "same leadership team",
+   "source": "officials.db + corpus",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "overlaps: 北京市委 2017-2022, 61 months; 北京2022年冬奥会和冬残奥会组织委员会 2018-2022, 57 months"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900110206,
+     "quote": "蔡奇书记作出了重要批示，陈吉宁代市长做了专题部署",
+     "verified": true,
+     "where": "body",
+     "site": "bj",
+     "url": "https://www.beijing.gov.cn/zhengce/zcjd/201905/t20190523_78078.html",
+     "doc_date": "2017-09-27"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "蔡奇",
+   "body": "北京市 2017 安全隐患 / 疏解整治 campaign (the '清除低端人口' episode)",
+   "years": "2017",
+   "kind": "same campaign, official names",
+   "source": "corpus",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900110155,
+     "quote": "安全隐患大排查、大清理、大整治专项行动",
+     "verified": true,
+     "where": "body",
+     "site": "bj",
+     "url": "https://www.beijing.gov.cn/zhengce/zcjd/201905/t20190523_78181.html",
+     "doc_date": "2017-11-21"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900109812,
+     "quote": "陈吉宁同志在全市生活性服务业品质提升工作交流推进电视电话会议上的讲话精神，结合疏解整治促提升工作",
+     "verified": true,
+     "where": "body",
+     "site": "bj",
+     "url": "https://www.beijing.gov.cn/zhengce/zcjd/201905/t20190523_78540.html",
+     "doc_date": "2018-05-10"
+    }
+   ],
+   "note": "The corpus documents the 2017-11 40-day 大排查大清理大整治 action and 陈吉宁's link to 疏解整治促提升. 低端人口 is the critics' term and appears in no official text held; that 陈吉宁 'executed' the evictions is 蔡慎坤's claim (claim 25), not a record."
+  },
+  {
+   "a": "陈吉宁",
+   "b": "王小洪",
+   "body": "北京市政府",
+   "years": "2017-2020",
+   "kind": "same municipal government",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "overlaps: 北京市政府 2017-2020, 35 months (王小洪 as 副市长、公安局长)"
+    }
+   ],
+   "note": "王小洪 is one of 蒋罔正's 闽江五虎 (claim 36); this is the only documented 陈吉宁 tie to that list besides 蔡奇 and 陈希."
+  },
+  {
+   "a": "陈吉宁",
+   "b": "胡和平",
+   "body": "清华大学",
+   "years": "1998-2013",
+   "kind": "same institution's leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "overlaps: 清华大学 1998-2013, 188 months"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "朱忠明",
+   "body": "上海市 (市委书记 / 市委副书记、市长)",
+   "years": "2024-2026",
+   "kind": "same leadership team",
+   "source": "corpus",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900136712,
+     "quote": "市委书记陈吉宁，市委副书记、代市长朱忠明",
+     "verified": true,
+     "where": "body",
+     "site": "shb_edu",
+     "url": "https://edu.sh.gov.cn/xwzx_bsxw/20260910/7e25f7154d284a55a508c809ad1d05d9.html",
+     "doc_date": "2026-09-10"
+    }
+   ],
+   "note": "朱忠明 is not in officials.db."
+  },
+  {
+   "a": "陈吉宁",
+   "b": "陈杰 (Shanghai)",
+   "body": "上海市",
+   "years": "2025-2026 in the corpus",
+   "kind": "same municipal leadership",
+   "source": "corpus",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12695617,
+     "quote": "上海市委书记陈吉宁",
+     "verified": true,
+     "where": "body",
+     "site": "most",
+     "url": "https://www.most.gov.cn/kjbgz/202509/t20250921_194759.html",
+     "doc_date": "2025-09-21"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 12695617,
+     "quote": "上海市副市长陈杰",
+     "verified": true,
+     "where": "body",
+     "site": "most",
+     "url": "https://www.most.gov.cn/kjbgz/202509/t20250921_194759.html",
+     "doc_date": "2025-09-21"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "李政 (Shanghai)",
+   "body": "上海市",
+   "years": "2023 (副市长) to 2026 (市委常委)",
+   "kind": "same municipal leadership",
+   "source": "corpus",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12690193,
+     "quote": "副市长李政出席市政府新闻发布会",
+     "verified": true,
+     "where": "body",
+     "site": "sh",
+     "url": "https://www.shanghai.gov.cn/nw12344/20230615/328ea17db94546ac8e8709f567bec705.html",
+     "doc_date": "2023-06-15"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900211412,
+     "quote": "上海市委常委、浦东新区区委书记李政",
+     "verified": true,
+     "where": "body",
+     "site": "stdaily",
+     "url": "https://www.stdaily.com/web/gdxw/2026-11/06/content_609971.html",
+     "doc_date": "2026-11-06"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "龚正",
+   "body": "上海市 (市委书记 / 市长)",
+   "years": "2022-2026 [recalled]",
+   "kind": "same leadership team",
+   "source": "recalled",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "MISSED: both have open-ended 上海市委 rows, but 龚正's began 2020-07, more than 5 years before the crawl, so compute_overlaps caps it at 2 years (to 2022-07) and finds no overlap with 陈吉宁 (from 2022-10)"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "魏小东",
+   "body": "北京市委常委会",
+   "years": "2017-2022 (per BBC and 大纪元)",
+   "kind": "same standing committee",
+   "source": "outlet assertion only",
+   "evidence": [
+    {
+     "label": "outlet_text",
+     "doc_id": 900280275,
+     "quote": "彼时也与陈吉宁同为北京市委常委班子同僚",
+     "note": "BBC中文",
+     "verified": true,
+     "where": "body",
+     "site": "bbc",
+     "url": "https://www.bbc.com/zhongwen/articles/ck7v27vn9659o/simp",
+     "doc_date": "2026-11-24"
+    }
+   ],
+   "note": "魏小东 is not in officials.db; no PRC document held places them together."
+  },
+  {
+   "a": "陈吉宁",
+   "b": "夏林茂",
+   "body": "北京市 (mayor / 东城区委书记, later 市委常委、副市长)",
+   "years": "2019-2022",
+   "kind": "subordinate jurisdiction",
+   "source": "corpus",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 900108236,
+     "quote": "东城区委书记夏林茂",
+     "verified": true,
+     "where": "body",
+     "site": "bj",
+     "url": "https://www.beijing.gov.cn/zhengce/zcjd/202008/t20200831_1993572.html",
+     "doc_date": "2020-08-31"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900282521,
+     "quote": "夏林茂被免去北京市副市长职务",
+     "verified": true,
+     "where": "title",
+     "site": "bjd",
+     "url": "https://xinwen.bjd.com.cn/content/s6b094619e4b039a8e2f41cff.html",
+     "doc_date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "戴彬彬",
+   "body": "北京市人民政府 (mayor / 秘书长)",
+   "years": "2021-2022",
+   "kind": "direct subordinate",
+   "source": "corpus",
+   "evidence": [
+    {
+     "label": "corpus",
+     "doc_id": 12685447,
+     "quote": "任命戴彬彬为北京市人民政府秘书长",
+     "verified": true,
+     "where": "body",
+     "site": "bj",
+     "url": "https://www.beijing.gov.cn/zhengce/zfwj/zfwj2016/szfwj/202110/t20211008_2507736.html",
+     "doc_date": "2021-10-08"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 900149748,
+     "quote": "省领导蒿慧杰、张伟、李钧、戴彬彬",
+     "note": "still listed among 陕西 省领导 on 2026-09-23",
+     "verified": true,
+     "where": "body",
+     "site": "hanzhong",
+     "url": "http://www.hanzhong.gov.cn/hzszf/szfxx/202609/2d92f434cad048b3bb21441c60b6d1c0.shtml",
+     "doc_date": "2026-09-23"
+    }
+   ]
+  },
+  {
+   "a": "陈吉宁",
+   "b": "李强 / 李希 / 刘国中 / 马兴瑞 / 黄坤明 / 丁薛祥 / 何立峰 / 张国清 / 尹力 / 李书磊",
+   "body": "20th 中央政治局",
+   "years": "2022-2026",
+   "kind": "same central body (every member shares it)",
+   "source": "officials.db + corpus",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "overlaps: 中央政治局 2022-2026 for each named except 何立峰 (0 career records)"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 539350,
+     "quote": "在主席台就座的还有：马兴瑞、王毅、尹力、石泰峰、刘鹤、刘国中、许其亮、孙春兰、李书磊、杨晓渡、何卫东、何立峰、张又侠、张国清、陈文清、陈吉宁、陈敏尔、胡春华、袁家军、黄坤明",
+     "verified": true,
+     "where": "body",
+     "site": "heyuan",
+     "url": "http://www.gov.cn/xinwen/2023-03/06/content_5744885.htm",
+     "doc_date": "2023-03-06"
+    }
+   ],
+   "note": "No documented tie between 陈吉宁 and 刘国中, 李希, 何立峰, 黄坤明, 丁薛祥 or 李强 OTHER than this shared body."
+  },
+  {
+   "a": "陈吉宁",
+   "b": "刘延东",
+   "body": "none documented",
+   "years": "",
+   "kind": "none",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "刘延东's records end 2015 (副总理); no shared organization key with 陈吉宁"
+    }
+   ],
+   "note": "沈栋's co-appearances (2013 Washington, 2014 Jerusalem) are outlet-only."
+  },
+  {
+   "a": "李强",
+   "b": "蔡奇",
+   "body": "浙江省委; 浙江省政府",
+   "years": "2010-2014",
+   "kind": "same provincial leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "浙江省委 2010-2014; 浙江省政府 2013-2014"
+    }
+   ]
+  },
+  {
+   "a": "李强",
+   "b": "黄坤明",
+   "body": "浙江省委",
+   "years": "2007-2013",
+   "kind": "same provincial leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "浙江省委 2007-2013"
+    }
+   ]
+  },
+  {
+   "a": "蔡奇",
+   "b": "黄坤明",
+   "body": "浙江省委",
+   "years": "2010-2013",
+   "kind": "same provincial leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "浙江省委 2010-2013"
+    }
+   ]
+  },
+  {
+   "a": "李强",
+   "b": "龚正",
+   "body": "浙江省委; 上海市委",
+   "years": "2012-2015; 2020-2022",
+   "kind": "same leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "浙江省委 2012-2015; 上海市委 2020-2022"
+    }
+   ]
+  },
+  {
+   "a": "蔡奇",
+   "b": "龚正",
+   "body": "浙江省委",
+   "years": "2012-2014",
+   "kind": "same provincial leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "浙江省委 2012-2014"
+    }
+   ]
+  },
+  {
+   "a": "蔡奇",
+   "b": "王小洪",
+   "body": "北京市政府",
+   "years": "2016-2017",
+   "kind": "same municipal government",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "北京市政府 2016-2017"
+    }
+   ]
+  },
+  {
+   "a": "丁薛祥",
+   "b": "李希",
+   "body": "上海市委",
+   "years": "2011-2013",
+   "kind": "same municipal standing committee",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "上海市委 2011-2013"
+    }
+   ]
+  },
+  {
+   "a": "李希",
+   "b": "马兴瑞",
+   "body": "广东省委",
+   "years": "2017-2021",
+   "kind": "same provincial leadership",
+   "source": "officials.db + corpus",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "广东省委 2017-2021"
+    },
+    {
+     "label": "corpus",
+     "doc_id": 164698,
+     "quote": "广东省省长马兴瑞",
+     "verified": true,
+     "where": "body",
+     "site": "gd",
+     "url": "http://www.gd.gov.cn/gkmlpt/content/0/164/post_164698.html",
+     "doc_date": "2018-12-07"
+    }
+   ]
+  },
+  {
+   "a": "刘国中",
+   "b": "胡和平",
+   "body": "陕西省委",
+   "years": "2017-2020",
+   "kind": "same provincial leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "陕西省委 2017-2020; 陕西省政府 2017-2018"
+    }
+   ]
+  },
+  {
+   "a": "陈希",
+   "b": "胡和平",
+   "body": "清华大学",
+   "years": "1986-1990; 1996-2008",
+   "kind": "same institution's leadership",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "清华大学 1986-1990, 1996-2008"
+    }
+   ]
+  },
+  {
+   "a": "何立峰",
+   "b": "any",
+   "body": "",
+   "years": "",
+   "kind": "not computable",
+   "source": "officials.db",
+   "evidence": [
+    {
+     "label": "officials.db",
+     "note": "0 career records"
+    }
+   ],
+   "note": "The 闽江五虎 claim (蔡奇, 黄坤明, 何立峰, 王小洪, 陈希 as a Fujian group) cannot be tested here; only 蔡奇-王小洪 (北京市政府) and the 浙江 ties of 蔡奇-黄坤明 are documented, neither in Fujian."
+  }
+ ],
+ "ties_meta": {
+  "reading": "A tie is co-presence (same body, same years) from officials.db overlaps or a corpus document. It is not evidence of patronage, alliance or enmity.",
+  "officials_db_limits": [
+   "何立峰 and 李干杰 have 0 career records",
+   "open-ended posts begun more than 5 years before the crawl are capped at 2 years (this drops 陈吉宁-龚正 in Shanghai)",
+   "朱忠明, 李政, the Shanghai 陈杰, 魏小东, 胡海峰, 戴彬彬, 夏林茂, 陈宇剑 are absent",
+   "the snapshot predates 2026 personnel moves"
+  ]
+ },
+ "forecasts": [
+  {
+   "id": "F1",
+   "claims": [
+    17
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "梁文江 (化名)",
+   "prediction": "戴彬彬 is announced under investigation, or removed as 陕西省副省长, by 2027-05-31.",
+   "baseline": "corpus: still listed among 陕西 省领导 on 2026-09-23 (900149748); removed as 公安厅长 in 2026-01 per 大纪元 (not checked in corpus).",
+   "resolve": "a CCDI / Xinhua / 陕西 notice in the corpus naming him (title search 戴彬彬)."
+  },
+  {
+   "id": "F2",
+   "claims": [
+    18
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "梁文江 (化名)",
+   "prediction": "At least one of: 陈吉宁's secretary, the 上海市国资委 director, the 上海 住建 head, or the 上海 金融管理 head is announced under investigation by 2027-05-31.",
+   "baseline": "none announced as of 2026-11-29 [corpus, not searched name-by-name; the office-holders were not identified].",
+   "resolve": "any 上海市纪委监委 or CCDI notice naming the holder of one of those posts."
+  },
+  {
+   "id": "F3",
+   "claims": [
+    15,
+    16,
+    21,
+    38
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "梁文江; 蒋罔正; 杜文",
+   "prediction": "The first disciplinary disposal notice for 陈吉宁 mentions relatives (亲属 / 家属 / 配偶) profiting from his position.",
+   "baseline": "马兴瑞's notice did (per 大纪元); type-(a) notices commonly do.",
+   "resolve": "text of the 双开 / disposal notice when published; void if none by 2027-12-31."
+  },
+  {
+   "id": "F4",
+   "claims": [
+    11,
+    12,
+    13
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "梁文江 (化名)",
+   "prediction": "The disposal notice cites violations of 民主集中制 or a 一言堂 / 独断专行 style (the 'centralised power in Shanghai committees' account).",
+   "rival": "蔡慎坤 (claim 45) implies 妄议 (improper discussion of succession) wording instead; 杜文 (claim 28) implies benefits to the 李强 family.",
+   "resolve": "presence of 民主集中制 / 独断专行 / 一言堂 vs 妄议党中央 / 政治野心 in the notice; void if none by 2027-12-31."
+  },
+  {
+   "id": "F5",
+   "claims": [
+    9,
+    10,
+    26,
+    47,
+    59
+   ],
+   "outlets": [
+    "epochtimes",
+    "ntdtv",
+    "rfa"
+   ],
+   "prediction": "蔡奇 is NOT re-elected to the 21st Politburo Standing Committee.",
+   "sides": {
+    "at risk (yes)": [
+     "epochtimes (梁文江, 蔡慎坤)",
+     "ntdtv (陈破空)"
+    ],
+    "retained (no)": [
+     "rfa (曾伟峯)"
+    ]
+   },
+   "baseline": "蔡奇 was born 1955 (officials.db) and is 72 in 2027, so the 68 age convention alone predicts exit; this forecast does NOT discriminate unless he is retained. Score the rfa side on retention.",
+   "resolve": "21st CC first plenum list."
+  },
+  {
+   "id": "F6",
+   "claims": [
+    9
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "梁文江 (化名)",
+   "prediction": "蔡奇 is not elected 国家副主席 at the 15th NPC first session (2028-03).",
+   "resolve": "NPC election result."
+  },
+  {
+   "id": "F7",
+   "claims": [
+    49,
+    59
+   ],
+   "outlets": [
+    "epochtimes",
+    "rfa"
+   ],
+   "prediction": "王沪宁, 石泰峰 and 李鸿忠 are all absent from the 21st Politburo.",
+   "sides": {
+    "out (yes)": [
+     "epochtimes (梁文江)"
+    ],
+    "王沪宁 retained (no)": [
+     "rfa (曾伟峯)"
+    ]
+   },
+   "baseline": "all three were born 1955-1956 and pass the age convention; exit is the default, so only an early removal (before the congress) or a retention is informative.",
+   "resolve": "an announcement before the congress; else the 21st CC first plenum list."
+  },
+  {
+   "id": "F8",
+   "claims": [
+    33
+   ],
+   "outlets": [
+    "secretchina"
+   ],
+   "source": "看中国, 京城风声 (2026-07)",
+   "prediction": "陈希 is announced under investigation by 2027-06-30.",
+   "baseline": "no announcement as of 2026-11-29; seen at the 2026-09-30 reception per 看中国 (900280301).",
+   "resolve": "CCDI / Xinhua notice."
+  },
+  {
+   "id": "F9",
+   "claims": [
+    46
+   ],
+   "outlets": [
+    "ntdtv",
+    "epochtimes"
+   ],
+   "source": "蔡慎坤; 陈破空",
+   "prediction": "Another sitting member of the 20th Politburo is announced under investigation before the 21st Congress opens.",
+   "baseline": "4 members announced in about 13 months (2025-10 to 2026-11), so a yes is close to the base rate and weakly informative.",
+   "resolve": "Xinhua notice."
+  },
+  {
+   "id": "F10",
+   "claims": [
+    46
+   ],
+   "outlets": [
+    "ntdtv"
+   ],
+   "source": "蔡慎坤",
+   "prediction": "A sitting Politburo Standing Committee member is removed or announced under investigation before the 21st Congress.",
+   "baseline": "no PSC member removed in office since the 18th Congress; a yes would be a strong signal.",
+   "resolve": "Xinhua notice."
+  },
+  {
+   "id": "F11",
+   "claims": [
+    26
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "蔡慎坤",
+   "prediction": "龚正 is announced under investigation or removed from 全国人大财经委 by 2027-06-30.",
+   "resolve": "NPC / CCDI notice."
+  },
+  {
+   "id": "F12",
+   "claims": [
+    51
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "梁文江 (化名)",
+   "prediction": "何立峰 is announced under investigation or leaves the vice-premiership before the 15th NPC (2028-03).",
+   "resolve": "Xinhua notice."
+  },
+  {
+   "id": "F13",
+   "claims": [
+    24
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "王钢蛋 (X), citing 内部大佬",
+   "prediction": "If 朱忠明, 李政 and 陈杰 were the complainants, none of the three is announced under investigation by 2027-06-30 and 朱忠明 remains 市长 or is promoted.",
+   "baseline": "all three still in post after the fall [corpus 900284022, 900211412, 900279163].",
+   "note": "implied by the claim, not stated by it; direction inferred.",
+   "resolve": "notices in the corpus."
+  },
+  {
+   "id": "F14",
+   "claims": [
+    20,
+    37
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "蒋罔正; 李燕铭 shortlist",
+   "prediction": "刘国中 enters the 21st PSC (he is cast as the winning side of a contest with 陈吉宁).",
+   "note": "direction inferred from 'contest'; the post does not say who won.",
+   "resolve": "21st CC first plenum list."
+  },
+  {
+   "id": "F15",
+   "claims": [
+    37
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "消息人士 via 大纪元 (2026-10-26)",
+   "prediction": "Every new 21st PSC member except the two named holdovers is drawn from the list 丁薛祥、张国清、尹力、李书磊、刘国中 or its reserves 袁家军、陈敏尔、陈文清.",
+   "resolve": "21st CC first plenum list; score as share of new members on the list."
+  },
+  {
+   "id": "F16",
+   "claims": [
+    61
+   ],
+   "outlets": [
+    "epochtimes",
+    "dw"
+   ],
+   "source": "梁文江 (conditional); 王智盛 (dw)",
+   "prediction": "The next 上海市委书记 is born in 1970 or later.",
+   "baseline": "as of 2026-11-29 no successor is named; 朱忠明 acted for the committee on 2026-11-27 [corpus 900284022]. No 20th Politburo member is a 70后, so a yes would be unprecedented.",
+   "note": "梁文江 frames this as a signal (a 70后 pick means Xi is arranging succession), not as a prediction; 王智盛 predicts succession skips the 60后. Recorded so both can be read against the outcome.",
+   "resolve": "appointment notice; record birth year."
+  },
+  {
+   "id": "F17",
+   "claims": [
+    39
+   ],
+   "outlets": [
+    "epochtimes"
+   ],
+   "source": "大包王朝 (2025-11)",
+   "prediction": "习远平 is announced under investigation by 2027-12-31.",
+   "baseline": "very low prior; the same post's six-month timing for 陈吉宁 already failed.",
+   "resolve": "official notice."
+  }
+ ],
+ "summary": {
+  "claims": 61,
+  "quotes_verified": 61,
+  "documents": 23,
+  "by_outlet": {
+   "epochtimes": 43,
+   "secretchina": 5,
+   "ntdtv": 4,
+   "bbc": 3,
+   "voa": 2,
+   "rfa": 2,
+   "dw": 2
+  },
+  "by_claim_type": {
+   "patron_protege": 14,
+   "factional": 13,
+   "next_to_fall": 11,
+   "other": 10,
+   "appointment": 5,
+   "investigated": 4,
+   "detained": 3,
+   "policy_internal": 1
+  },
+  "by_source_class": {
+   "unnamed_insider": 29,
+   "none": 24,
+   "named": 8
+  },
+  "by_sourcing": {
+   "anonymous": 25,
+   "analysis": 17,
+   "social_media": 15,
+   "other_outlet": 2,
+   "named": 2
+  },
+  "by_outlet_and_source_class": {
+   "epochtimes": {
+    "unnamed_insider": 27,
+    "none": 14,
+    "named": 2
+   },
+   "secretchina": {
+    "unnamed_insider": 1,
+    "none": 4
+   },
+   "ntdtv": {
+    "unnamed_insider": 1,
+    "none": 3
+   },
+   "bbc": {
+    "none": 3
+   },
+   "voa": {
+    "named": 2
+   },
+   "rfa": {
+    "named": 2
+   },
+   "dw": {
+    "named": 2
+   }
+  },
+  "persons_by_outlet": {
+   "陈吉宁": {
+    "epochtimes": 34,
+    "secretchina": 2,
+    "ntdtv": 3,
+    "bbc": 3,
+    "voa": 2,
+    "rfa": 1,
+    "dw": 1
+   },
+   "蔡奇": {
+    "epochtimes": 12,
+    "secretchina": 2,
+    "ntdtv": 2,
+    "rfa": 1
+   },
+   "陈希": {
+    "epochtimes": 9,
+    "secretchina": 3,
+    "ntdtv": 2,
+    "bbc": 2
+   },
+   "李强": {
+    "epochtimes": 7,
+    "ntdtv": 1
+   },
+   "胡清": {
+    "epochtimes": 4
+   },
+   "魏小东": {
+    "epochtimes": 2,
+    "secretchina": 1,
+    "bbc": 1
+   },
+   "丁薛祥": {
+    "epochtimes": 2,
+    "ntdtv": 1
+   },
+   "李希": {
+    "epochtimes": 2,
+    "secretchina": 1
+   },
+   "刘国中": {
+    "epochtimes": 3
+   },
+   "习远平": {
+    "epochtimes": 3
+   },
+   "何立峰": {
+    "epochtimes": 3
+   },
+   "黄坤明": {
+    "epochtimes": 3
+   },
+   "张国清": {
+    "epochtimes": 2
+   },
+   "朱忠明": {
+    "epochtimes": 2
+   },
+   "荣丽": {
+    "epochtimes": 2
+   },
+   "马兴瑞": {
+    "epochtimes": 2
+   },
+   "王沪宁": {
+    "epochtimes": 1,
+    "rfa": 1
+   },
+   "戴彬彬": {
+    "epochtimes": 1
+   },
+   "李政": {
+    "epochtimes": 1
+   },
+   "陈杰": {
+    "epochtimes": 1
+   },
+   "龚正": {
+    "epochtimes": 1
+   },
+   "夏林茂": {
+    "epochtimes": 1
+   },
+   "习近平": {
+    "secretchina": 1
+   },
+   "齐桥桥": {
+    "epochtimes": 1
+   },
+   "王小洪": {
+    "epochtimes": 1
+   },
+   "尹力": {
+    "epochtimes": 1
+   },
+   "李书磊": {
+    "epochtimes": 1
+   },
+   "江绵恒": {
+    "epochtimes": 1
+   },
+   "胡海峰": {
+    "epochtimes": 1
+   },
+   "刘延东": {
+    "epochtimes": 1
+   },
+   "石泰峰": {
+    "epochtimes": 1
+   },
+   "李鸿忠": {
+    "epochtimes": 1
+   }
+  },
+  "evidence_quotes_verified": 27,
+  "forecasts": 17
+ }
+}

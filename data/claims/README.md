@@ -3,7 +3,7 @@
 A place for CLAIMS extracted from the overseas claims-only sources (finmedia tier 7,
 `crawlers/claims_outlets.py`: RFA, VOA, BBC, DW, 看中国, 大纪元, 新唐人, 联合早报,
 端传媒), and from any other stored document whose content is an outlet's assertion
-rather than an official act. **No extraction has been done yet**; this file fixes the
+rather than an official act. First batch: `chen-jining-2026.json` (61 claims, 2026-11-29); this file fixes the
 shape so that hand- and model-extracted claims land in one comparable format.
 
 ## Why claims are kept separate
@@ -75,3 +75,47 @@ document set the batch covers) and `notes`.
   normalised, or stitched from two passages. A claim with no quotable sentence is not recorded.
 - **Count claims by outlet, not in aggregate.** The outlets differ; a pooled "share of claims
   later confirmed" mixes a public broadcaster with movement-affiliated outlets and means little.
+
+## Verifying a batch
+
+    python3 scripts/rnd/claims/verify_claims.py data/claims/<batch>.json --ssh root@104.236.88.45
+    python3 scripts/rnd/claims/verify_claims.py data/claims/<batch>.json --db documents.db --check
+    python3 -m pytest tests/test_claims_verifier.py
+
+The verifier re-reads every cited document read-only and requires each `claim_zh` (and
+each `quote` of an evidence item labelled `corpus` or `outlet_text`) to be an exact
+substring of the stored title or body, and each claim's `outlet` to equal the
+document's `site_key`. It checks the enums below, rejects a `confirmed` corroboration
+without an `official_doc_id`, and rejects a forecast pointing at a missing claim. It
+stamps `url`, `doc_date`, `quote_where`, `quote_verified` and a derived `summary`, and
+exits 1 writing nothing on any failure. Do not hand-edit the stamped fields.
+
+## Extensions (added with `chen-jining-2026`)
+
+Claim fields:
+
+| field | type | meaning |
+|---|---|---|
+| `source_class` | enum, required | the coarse answer to "does the claim name a source": `named` (an identifiable person on the record, speaking from stated knowledge or as a named analyst), `unnamed_insider` (化名 / 消息人士 / 知情人士 / an account citing 内部大佬), `none` (no source: the outlet's own voice, or a commentator asserting without one) |
+| `relation` | object, optional | the claimed relation in machine form: `{"kind": ..., "a": ..., "b": ...}`. Kinds used so far: `recommended_by`, `protege_of`, `not_protege_of`, `faction_member`, `protected_by`, `subordinate_of`, `partner_in_office`, `brought_down_by`, `beneficiary_of_fall`, `reported_on`, `complaint_channel`, `rival_interest`, `rival_of`, `aligned_with`, `broker_for`, `implicated_with`, `family_business`, `detained`, `detained_by`, `summoned_by`, `at_risk`, `at_risk_from_fall`, `slated_for_post`, `excluded_from_post`, `retained`, `psc_shortlist`, `psc_vote`, `kompromat_on_family`, `investigated_because_of`, `subordinate_investigated`, `prior_knowledge`, `motive`, `close_to`, `network_decline`, `purge_target`, `succession_skips`. `a` and `b` are free text (names, or names joined with `; `) |
+
+`sourcing` gains `social_media`: a post by an X / Telegram / YouTube account (pseudonymous
+or a named commentator) that the outlet relays. Whether that account cites an insider is
+carried by `source_class`.
+
+Top-level sections a batch may carry beside `claims`:
+
+- `names_resolved[]`: `{name, name_cn?, status, identity, officials_db_id, evidence[], note?}`.
+  `status` says how a name was tied to a person (`resolved`, `resolved_in_corpus`,
+  `candidate, identity inferred`, `candidate, unverified`, ...). Never resolve a
+  romanised name silently.
+- `ties[]`: documented co-tenure, `{a, b, body, years, kind, source, evidence[], note?}`.
+  A tie is co-presence, never patronage.
+- `forecasts[]`: pre-registered, checkable predictions implied by the claims:
+  `{id, claims[] (claim numbers, the suffix of claim_id), outlets[], source?, prediction,
+  sides?, baseline?, note?, resolve}`. Add `outcome` / `resolved_on` / `evidence` when one
+  resolves; never edit `prediction` after the fact.
+
+Evidence label `outlet_text`: a quote-verified sentence from a claims outlet, used where
+the only text for a fact is an outlet's (e.g. 胡清's identity). It is verified as a quote,
+and it remains an outlet assertion, never a record.
