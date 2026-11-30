@@ -455,3 +455,106 @@ T3 rev3 and T4 from the sourcing files, applies the system rules and overrides),
 people.com.cn channels, two Xinhua regional hosts, m.news.cctv.com and www.mod.gov.cn.
 
 Anything learned after this commit is appended as Revision 4.
+
+## Revision 4, 2026-11-30: results of the 2017-2022 extension
+
+Run once, after the Revision 3 commit (f415211), by `build_restructuring_test.py --extended`;
+output `data/purges/restructuring_results_ext.json`. Every number in this section is
+**[inferred]**, computed from the frozen inputs, whose own labels are given in Revision 3. The
+quote check passed with 0 failures (70 corpus, 27 officials.db, 176 scratch db).
+
+### 4.1 P6, the extended pooled test: null, as predicted
+
+193 persons; censoring leaves 190 eligible at 6 months, 180 at 12 and 162 at 24.
+
+| window, forward | n | H | E | excess per person (95% CI) | p, common shift | p, Poisson-binomial |
+|---|---|---|---|---|---|---|
+| 6 months | 190 | 20 | 27.3 | −0.04 (−0.09 to 0.03) | 0.82 | 0.95 |
+| **12 months (primary)** | **180** | **48** | **49.4** | **−0.01 (−0.11 to 0.10)** | **0.61** | 0.63 |
+| 24 months | 162 | 81 | 74.3 | +0.04 (−0.07 to 0.15) | 0.12 | 0.16 |
+
+**P6 held.** Adding 127 falls, 109 of them below the Central Committee, leaves the answer of 2.2
+unchanged: falls are not followed by restructuring of the fallen official's own system more
+often than the calendar predicts. The reverse direction is also at base (33 of 180 against 35.5
+at 12 months). Persons with a change on one side only split 40 after and 25 before at 12 months
+(sign test p = 0.08), a lean toward "after" that does not reach the pre-registered standard.
+
+The new tier alone is flat: T4, 28 of 109 against 31.6 at 12 months (−0.03, p shift 0.89) and
+51 against 51.1 at 24. So is PROV, the bulk of it (24 of 109 against 29.0 at 12 months).
+
+**The span rule of 3.2 point 1 mattered, in the direction stated before the run.** With every
+person on the 2012-11 span (`ext_all_uniform_span`) the same falls read as an excess: +0.07 at 12
+months (48 against 34.8, p shift 0.08) and +0.14 at 24 (81 against 58.8, p shift 0.04). That
+excess is a property of the sampling window, which holds two provincial rounds in six years
+against two in thirteen, not of the falls.
+
+### 4.2 P7, the confirmatory out-of-sample rank test: inconclusive
+
+`oos_top`: the 17 new persons at 正部级 or above with a fall in 2017-01 to 2022-12, on that span.
+
+| window, forward | n | H | E | excess (95% CI) | p, common shift | p, Poisson-binomial | reverse H / E |
+|---|---|---|---|---|---|---|---|
+| 12 months | 17 | 10 | 5.1 | +0.29 (−0.01 to 0.53) | 0.07 | 0.01 | 4 / 3.7 |
+| **24 months (primary)** | **17** | **12** | **8.1** | **+0.23 (−0.03 to 0.43)** | **0.25** | 0.04 | 7 / 7.0 |
+
+By the pre-registered rule (supported if excess ≥ +0.15 AND p shift ≤ 0.10; refuted if excess
+≤ 0) the primary cell is **inconclusive**: the excess clears the bar, the clustering-robust p does
+not. **P7 as predicted ("not supported") held, but only in its weaker branch:** the direction of
+the 2.4 lead replicated out of sample, and the test that respects the clustering of falls could
+not distinguish it from calendar alignment. The secondary contrast against the 103 new 副部级
+falls on the same span (`oos_rest`, +0.02 at 24 months) is positive at every window
+(difference in excess +0.18, +0.31, +0.21 at 6, 12 and 24 months; one-sided label-permutation p
+0.03, 0.006, 0.05), with the exchangeability caveat of 2.4 point 5.
+
+**Where the top-rank hits fall, which is the reason the common-shift p stays high:**
+
+| fall | top-rank persons | hits at 24 months |
+|---|---|---|
+| 2017-03 to 2018-09 | 孙怀山, 王三运, 项俊波, 吴爱英, 王建平, 田修思, 鲁炜, 刘新齐, 努尔·白克力 | 9 of 9 (the 2017-07 to 2018-03 changes and, for 努尔·白克力, the 2019-12 pipeline company) |
+| 2019-01 to 2021-02 | 赵正永, 秦光荣, 胡怀邦, 王富玉 | 0 of 4 |
+| 2021-10 to 2022-07 | 傅政华, 沈德咏, 肖亚庆, 盛光祖 | 3 of 4 (the 2023 plan; 盛光祖's TRANSPORT is not tagged by it) |
+
+Every top-rank hit is a fall in the eighteen months before a comprehensive plan, and every
+top-rank fall in the middle of the term misses. That is the pattern the prediction named (P7,
+reason) and point 4 of 2.4 described. What makes rank look predictive is that **the top falls
+are bunched in the run-up to a Party congress**: 8 of the 17 fell in 2017, against 13 of the 103
+副部级 falls [inferred]. The 18th Central Committee's own members were removed before the 19th
+Congress and confirmed at its last plenum, and the 2018 plan followed five months later. Rank
+and timing within the term are confounded in these data, and the common-shift null, which keeps
+the bunching, cannot separate them. Three of the nine 2017 hits rest on the plenum-fallback date
+(吴爱英, 王建平, 田修思); without them 9 of 14 hit against 7.0 expected [inferred, exploratory].
+
+### 4.3 P8 and the other cells
+
+- **P8 held**: of 38 new falls between 2019-01 and 2021-02, one has an own-system change within
+  12 months (云公民, SOE, 2019-12 pipeline company).
+- The original tiers with their 18 new rows (`ext_T1_T2_T3`): +0.03 at 12 months (p shift 0.41),
+  +0.13 at 24 (30 of 53 against 23.3, p shift 0.03). The 24-month cell is driven by the new
+  18-7 and 19-7 expellees (`ext_T3_rev3_only`: 13 of 14 hit within 24 months against 5.8
+  expected), who are the same pre-congress bunch as in 4.2. It is a secondary cell and is read
+  the same way.
+- Central systems other than MIL and PROV: +0.19 at 24 months (26 of 44 against 17.7, p shift
+  0.01); in this sample central officials, too, are concentrated in 2017 and 2021-22.
+- **The military hand-check candidate (3.2 point 6) is decisive for MIL, not for the pool.**
+  With the October 2026 academy decision counted, MIL at 12 months goes from 8 of 23 (−0.05) to
+  16 of 23 against 9.5 (+0.28, p shift 0.14), because it lands exactly 12 months after the
+  2025-10-17 cluster; the pooled 12-month cell goes from −0.01 to +0.03 (p shift 0.19). Under the
+  section 1.4 rule it stays excluded, so section 2.5 stands with a qualification: the MND did
+  announce a CMC structural decision in the twelfth month, below the level the rule counts.
+- Dropping the four fallback-dated persons, or using corpus-verified events only, moves the
+  12-month pooled excess by at most 0.005.
+
+### 4.4 Headline
+
+- **With 2017 to 2022 added, the pooled answer is still null**: 48 of 180 falls followed within
+  12 months by an own-system restructuring against 49.4 expected, excess −0.01 (−0.11 to 0.10),
+  p 0.61 [inferred].
+- **The rank lead of 2.4 replicates in direction out of sample but not in significance**: 12 of
+  17 new 正部级+ falls followed within 24 months against 8.1 expected, excess +0.23, p 0.25 on
+  the clustering-robust null; inconclusive by the pre-registered rule [inferred].
+- **The data point to timing, not rank**: every top-rank hit is a fall shortly before a
+  comprehensive plan, every mid-term top-rank fall misses, and top-rank falls are bunched before
+  congresses. Separating rank from term timing needs top-rank falls in mid-term years, and the
+  record has few: 4 in 2019 to 2021 here [inferred].
+- **Not a census**, as Revision 3 says: Wikipedia-enumerated CCDI cases at 副部级+, no PLA
+  officers below the CC, and 13 Fifth Plenum expellees still undated.
