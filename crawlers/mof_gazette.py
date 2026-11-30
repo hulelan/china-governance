@@ -718,26 +718,30 @@ def _title_sim(a: str, b: str) -> float:
 def _held_candidates(ref: sqlite3.Connection, docs: list[SplitDoc]) -> list[tuple]:
     """Rows of the reference corpus that could be one of `docs`: same 文号 year and
     number (document_number formats vary: full-width digits, [] brackets, so the
-    canonical comparison happens in Python), or the exact same title."""
-    likes = set()
-    for d in docs:
-        m = re.search(r"((?:19|20)\d{2})\D*?(\d+)号$", d.wenhao or "")
-        if m:
-            likes.add(f"%{m.group(1)}%{m.group(2)}号%")
-    rows: list[tuple] = []
-    likes = sorted(likes)
-    for i in range(0, len(likes), 200):
-        chunk = likes[i:i + 200]
-        q = " OR ".join("document_number LIKE ?" for _ in chunk)
-        rows += ref.execute(
-            f"SELECT id, site_key, title, document_number, url FROM documents WHERE {q}",
-            chunk).fetchall()
+    canonical comparison happens in Python), or the exact same title.
+
+    Index-only on purpose: the live documents.db is ~16 GB, and a LIKE over
+    document_number in a table scan read it at ~10 MB/s (measured 2026-11-30: ~25
+    minutes per pass). `document_number > ''` is answered from idx_documents_docnum
+    (rowid + 文号, a covering scan), the title test from idx_documents_lens.
+    """
+    wanted = {d.wenhao for d in docs if d.wenhao}
+    ids = set()
+    for rid, dn in ref.execute("SELECT id, document_number FROM documents WHERE document_number > ''"):
+        if norm_wenhao(dn) in wanted:
+            ids.add(rid)
     titles = sorted({d.title for d in docs})
     for i in range(0, len(titles), 400):
         chunk = titles[i:i + 400]
         q = ",".join("?" for _ in chunk)
+        ids.update(r[0] for r in ref.execute(f"SELECT id FROM documents WHERE title IN ({q})", chunk))
+    rows: list[tuple] = []
+    ids = sorted(ids)
+    for i in range(0, len(ids), 400):
+        chunk = ids[i:i + 400]
+        q = ",".join("?" for _ in chunk)
         rows += ref.execute(
-            f"SELECT id, site_key, title, document_number, url FROM documents WHERE title IN ({q})",
+            f"SELECT id, site_key, title, document_number, url FROM documents WHERE id IN ({q})",
             chunk).fetchall()
     return rows
 
