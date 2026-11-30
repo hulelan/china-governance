@@ -183,7 +183,10 @@ SITES = {
         # <div class="common"><h2>…<p>…, and the share pop-up's instruction
         # line precedes it; both were being stored as body text.
         "body_cut": (r'<body\b', r'id="jb_report"|class="statement"'),
-        "para_drop": r'^打开微信，点击底部的“发现”|^使用“扫一扫”即可将网页分享至朋友圈',
+        # The third is the AI-summary pop-up's disclaimer (div.privacyText), which
+        # the long-line fallback picks up on short flashes (2026-11-29).
+        "para_drop": (r'^打开微信，点击底部的“发现”|^使用“扫一扫”即可将网页分享至朋友圈'
+                      r'|^前述内容由第一财经“星翼大模型”智能生成'),
         "art_re": r'https?://(?:www|m)\.yicai\.com/news/\d{6,}\.html',
         "date_url": None,
         "date_pats": (r"'actime',\s*'(\d{4})-(\d{2})-(\d{2})",
@@ -620,7 +623,13 @@ def cut_html(html: str, cfg: dict) -> str:
         e = re.search(bc[1], rest)
         if e:
             rest = rest[:e.start()]
-    return "<div " + rest            # the start marker usually ends mid-tag
+    # Close a trailing <p> the end marker left open. chinanews prints its last
+    # paragraph as `<p>…(完)<div class="adEditor">` with no </p>, so the cut
+    # left an unclosed <p> that _PARA cannot match and the article's closing
+    # paragraph was silently dropped: 171 of 474 saved chinanews pages,
+    # measured 2026-11-29. A spare </p> can only pair with an open <p> after
+    # the last closed one, i.e. text that IS inside the container.
+    return "<div " + rest + "</p>"   # the start marker usually ends mid-tag
 
 
 def site_body(html: str, cfg: dict) -> str:
