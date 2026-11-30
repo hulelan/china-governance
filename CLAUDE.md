@@ -895,10 +895,22 @@ Tables: `officials`, `career_records`, `overlaps`.
   Known limits: narrative biographies (pre-1980s figures) parse poorly; ministry-level keys
   are coarse (two people in different departments of 财政部 "overlap"); some pages are the
   WRONG PERSON (黎明 640 and 张杰 are the singers), unmeasured.
-  **Open-ended cap hides CURRENT co-tenure (found 2026-11-29):** a post with no end that began more
-  than 5 years before the crawl counts only 2 years, so 龚正's 上海市长 (from 2020-07) ends 2022-07 and
-  陈吉宁-龚正 in Shanghai (2022-2026) is absent from `overlaps`. Also: the officials.db 陈杰 (id 2113)
-  is the 同济 / 哈工大 陈杰, not 上海副市长 陈杰; 何立峰 and 李干杰 have 0 career records.
+  **Open-ended cap hides CURRENT co-tenure (found 2026-11-29, FIXED 2026-11-30):** a post with no end
+  that began more than 5 years before the crawl counted only 2 years, so 陈吉宁-龚正 in Shanghai
+  (2022-2026) was absent. `compute_overlaps.current_flags` now runs such a post to the bio's OWN
+  crawl date when it is the official's last dated line, an explicit open range with no bracketed
+  end of its own, begun <= 10 years before the crawl, holder <= 70, AND the page cites a source
+  <= 24 months old (`page_freshness`; without that gate half the extensions were stale bios:
+  王作安, 王安顺, 江泽林, 王晓初). Measured on the live file: +9 overlap rows, 0 removed, 11 extended.
+  **Disambiguation (2026-11-30):** 196 of the 2,155 stored pages are Baike DISAMBIGUATION lists, not
+  bios, and all parse to 0 records (何立峰, 李干杰, 夏林茂; 16 are 20th CC). `pick_cc_lemma` resolves
+  43 of the 196 from the stored list alone; the rest need a row in
+  `data/officials/baike_overrides.csv` ((name, birth year) -> lemma URL; also pins 张杰 / 黎明 away
+  from the singers). id 2113 陈杰 IS the seed's man (b.1965, 20th CC alternate, 同济 / 哈工大); the
+  Shanghai 副市长 陈杰 (b.1969) is a separate, non-CC row, which needed the officials table's
+  `name_cn UNIQUE` replaced by (name_cn, birth_year). **baike.baidu.com returns HTTP 403 + 百度安全验证
+  to the crawler from BOTH the droplet and the Mac (2026-11-30)**; pages were read in a browser and
+  loaded with `scripts/rnd/officials/add_from_capture.py`. Rebuilt copy: `/root/cg-officials/officials.new.db`.
 - **Seed input**: `~/Downloads/CPC_Elite_Leadership_Database.xlsx` (manual,
   Mac-local, NOT in the repo). The crawler reads this list to know whom to crawl.
 - **NOT part of the daily pipeline** — `daily_sync.sh` only checkpoints it, never

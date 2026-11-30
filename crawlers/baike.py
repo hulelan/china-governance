@@ -168,10 +168,71 @@ def load_members_from_excel(conn):
     return len(member_info)
 
 
-def fetch_baike_page(name_cn, birth_year=None):
-    """Fetch a Baidu Baike page for a person. Returns (url, html, career_text) or None."""
+OVERRIDES_PATH = Path(__file__).parent.parent / "data" / "officials" / "baike_overrides.csv"
+
+
+def load_overrides(path=OVERRIDES_PATH):
+    """{(name_cn, birth_year): baike_url} from data/officials/baike_overrides.csv.
+
+    The bare /item/<name> URL is whatever Baike thinks the name means today: the
+    singer for 张杰 and 黎明, a disambiguation list for 何立峰. A row here pins the
+    person by lemma id. Keyed by (name, birth year) because names collide (two 陈杰).
+    """
+    import csv
+    if not Path(path).exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {(r["name_cn"], int(r["birth_year"])): r["baike_url"] for r in csv.DictReader(f)}
+
+
+_DISAMBIG_LINK = re.compile(
+    r'href="/item/[^"/]+/(\d+)\?fromModule=disambiguation"[^>]*>.*?'
+    r'class="contentItemChildText[^"]*">([^<]*)<', re.S)
+
+
+def is_disambiguation_shell(html):
+    """True for a page that is only a list of same-name lemmas (no bio paragraphs).
+
+    196 of the 2,155 pages stored on 2026-04-06 were such lists, and every one of
+    them parsed to 0 career records (何立峰, 李干杰, 夏林茂 among them).
+    """
+    return bool(html) and 'data-tag="paragraph"' not in html and "fromModule=disambiguation" in html
+
+
+def disambiguation_entries(html):
+    """[(lemma_id, description)] from a disambiguation shell, page order."""
+    seen, out = set(), []
+    for lid, desc in _DISAMBIG_LINK.findall(html or ""):
+        if lid not in seen:
+            seen.add(lid)
+            out.append((lid, desc.strip()))
+    return out
+
+
+_CC_DESC = re.compile(r"中央(?:政治局|委员|候补委员|书记处)|第[一二三四五六七八九十]+届中央|十[一二三四五六七八九]届中央|二十届中央")
+
+
+def pick_cc_lemma(entries):
+    """The one entry whose description names Central Committee membership, else None.
+
+    Refuses (None) when zero or several entries qualify: a guess here is how the
+    singers got in. The answer then belongs in data/officials/baike_overrides.csv.
+    """
+    hits = [lid for lid, desc in entries if _CC_DESC.search(desc)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def fetch_baike_page(name_cn, birth_year=None, overrides=None):
+    """Fetch a Baidu Baike page for a person. Returns (url, html, career_text) or None.
+
+    An override (name, birth year) -> URL wins over the bare /item/<name> URL. A
+    disambiguation shell is NOT stored as a bio: it is followed once to the single
+    entry naming CC membership, and otherwise the fetch fails loudly.
+    NOTE (2026-11-30): baike.baidu.com answers both the droplet and the Mac with
+    HTTP 403 + a 百度安全验证 page to this client; see data/officials/README.md.
+    """
     encoded = urllib.parse.quote(name_cn)
-    url = f"https://baike.baidu.com/item/{encoded}"
+    url = (overrides or {}).get((name_cn, birth_year)) or f"https://baike.baidu.com/item/{encoded}"
 
     import requests
     from bs4 import BeautifulSoup
@@ -181,6 +242,16 @@ def fetch_baike_page(name_cn, birth_year=None):
             return None
 
         html = resp.text
+        if is_disambiguation_shell(html):
+            lid = pick_cc_lemma(disambiguation_entries(html))
+            if not lid:
+                log.warning(f"{name_cn}: disambiguation page with no single CC entry; add an override")
+                return None
+            url = f"https://baike.baidu.com/item/{encoded}/{lid}"
+            resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
+            if resp.status_code != 200 or is_disambiguation_shell(resp.text):
+                return None
+            html = resp.text
         soup = BeautifulSoup(html, "html.parser")
 
         # Extract career/biography text
@@ -305,12 +376,13 @@ def crawl_officials(conn, limit=None):
     if limit:
         rows = rows[:limit]
 
+    overrides = load_overrides()
     log.info(f"Crawling {len(rows)} officials from Baidu Baike...")
     success = 0
     failed = 0
 
     for i, (official_id, name_cn, birth_year) in enumerate(rows):
-        result = fetch_baike_page(name_cn, birth_year)
+        result = fetch_baike_page(name_cn, birth_year, overrides)
 
         if result:
             url, html, career_text = result

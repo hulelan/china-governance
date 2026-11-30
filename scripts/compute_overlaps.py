@@ -12,9 +12,30 @@ Rules
   2018.01-2022.10) give ONE overlap row per colleague, not three.
 - Year-only dates sit mid-year (month 6); a same-year entry counts 6 months.
 - A post with no end (end_year NULL: "2022.10-", "至今", or a last narrative
-  "1975年1月，当选…") runs to the crawl date if it began within 5 years of it,
-  i.e. it is plausibly current. Otherwise the end is simply unknown (the page of
-  a long-retired official often stops on such a line) and it counts 2 years.
+  "1975年1月，当选…") runs to the crawl date when the bio gives EVIDENCE it is
+  current (`current_flags`, added 2026-11-30):
+    1. it sits on the official's LAST dated career line (no row of that
+       official, in any body, starts later, so nothing supersedes it),
+    2. the line is written as an explicit open range ("2020.07-", "2018.09--",
+       "2023年至今"), not a point-in-time narrative ("2021年10月，任…"), which
+       records an event and says nothing about whether the post is still held,
+    3. the line carries no end of its own ("（至2022年12月）", "（2022.07免）",
+       卸任 / 离任 / 退休), which pages often append to the open range,
+    4. it began at most CURRENT_MAX_MONTHS (10 years, two terms) before the crawl
+       and the holder is at most CURRENT_MAX_AGE at the crawl (birth year known),
+    5. the PAGE IS MAINTAINED: its newest cited source ("publishDate" in the
+       reference list) is at most FRESH_MAX_MONTHS before the crawl. Hand-checked
+       2026-11-30 on the 30 officials conditions 1-4 alone would extend: the
+       stale ones (王作安, 王安顺, 江泽林, 王晓初, 余欣荣: all left the post years
+       before the crawl) cite nothing recent or nothing at all, while 龚正's page
+       cites a 2024-12 report of the Shanghai government's division of work.
+       This drops some true positives (齐玉, 王文涛, 慎海雄: pages not maintained)
+       back to the conservative cap below, which is the side to err on.
+  Without that evidence the old conservative rule stands: a post begun within
+  5 years of the crawl runs to it; an older one counts 2 years (the page of a
+  long-retired official often stops on an open line nobody updated). The rule
+  this replaced capped 龚正's 2020.07- 上海市长 at 2022.07, so 陈吉宁 (上海市委书记
+  from 2022.10) and 龚正 never overlapped in Shanghai.
 - Rows of one official in one body that are at most 2 months apart are one tenure.
 - An overlap shorter than 6 months is kept only when both sides carry month-
   precise dates. With year-only or unknown-end dates a short overlap is usually
@@ -33,13 +54,27 @@ Usage:
 import argparse
 import re
 import sqlite3
+import sys
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 DB_PATH = Path(__file__).parent.parent / "officials.db"
 
 OPEN_ENDED_CAP_MONTHS = 60       # a post begun within this of the crawl is "current"
+CURRENT_MAX_MONTHS = 120         # evidence of currency: an open LAST line begun within this
+CURRENT_MAX_AGE = 70             # ... held by someone no older than this at the crawl
+FRESH_MAX_MONTHS = 24            # ... on a page citing a source this recent
+_OWN_END = re.compile(r"(?:至|到)\s*\d{4}|\d{4}(?:[.年]\d{1,2}月?)?\s*免|免职|卸任|离任|退休|去世|逝世")
+_PUBLISH = re.compile(r'"publishDate":"(\d{4})-(\d{2})')
+
+
+def page_freshness(html):
+    """Newest cited-source month on a stored Baike page (year*12+month), or None."""
+    ms = [int(y) * 12 + int(m) for y, m in _PUBLISH.findall(html or "")]
+    return max(ms) if ms else None
 UNKNOWN_END_MONTHS = 24          # otherwise the end is unknown: assume two years
 MERGE_GAP_MONTHS = 2
 MIN_FUZZY_OVERLAP = 6
@@ -71,10 +106,11 @@ def counts_for_overlap(org, position):
     return True
 
 
-def to_interval(sy, sm, ey, em, as_of):
+def to_interval(sy, sm, ey, em, as_of, current=False):
     """(start, end, fuzzy) in months since year 0, end exclusive; None if unusable.
 
     fuzzy = an endpoint is year-only or the end is unknown.
+    current = the bio gives evidence this open post is still held (`current_flags`).
     """
     if sy is None:
         return None
@@ -82,7 +118,7 @@ def to_interval(sy, sm, ey, em, as_of):
     fuzzy = sm is None
     if ey is None:
         fuzzy = True
-        if start + OPEN_ENDED_CAP_MONTHS >= as_of:
+        if (current and start < as_of) or start + OPEN_ENDED_CAP_MONTHS >= as_of:
             end = as_of
         else:
             end = start + UNKNOWN_END_MONTHS
@@ -126,25 +162,78 @@ def _year(months):
     return (months - 1) // 12
 
 
+def _ts_months(ts):
+    m = re.match(r"(\d{4})-(\d{2})", ts or "")
+    return int(m.group(1)) * 12 + int(m.group(2)) if m else None
+
+
 def crawl_as_of(conn):
     row = conn.execute("SELECT MAX(crawl_timestamp) FROM officials").fetchone()
-    ts = row[0] if row and row[0] else None
-    m = re.match(r"(\d{4})-(\d{2})", ts or "")
-    return int(m.group(1)) * 12 + int(m.group(2)) if m else 2026 * 12 + 4
+    return _ts_months(row[0] if row else None) or 2026 * 12 + 4
 
 
-def find_overlaps(rows, as_of):
-    """rows: (official_id, organization, position, province, sy, sm, ey, em).
+def crawl_as_of_by_official(conn):
+    """Each bio speaks for the day it was crawled, not for the newest crawl in the file.
+
+    Adding a handful of officials crawled in November must not move the "crawl
+    date" of 2,000 bios read in April (which would stretch every open post by
+    seven months).
+    """
+    return {i: m for i, ts in conn.execute("SELECT id, crawl_timestamp FROM officials")
+            if (m := _ts_months(ts))}
+
+
+def _start(sy, sm):
+    return sy * 12 + (sm or 6)
+
+
+def current_flags(rows, birth_years, as_of, as_of_by=None, fresh_by=None):
+    """One bool per row: is this an open post the bio shows as still held?
+
+    rows: (official_id, sy, sm, ey, em, raw_text). birth_years: {official_id: year}.
+    as_of_by: {official_id: crawl month}, overriding `as_of` per bio.
+    fresh_by: {official_id: newest cited-source month} (`page_freshness`).
+    See the module docstring for the five conditions.
+    """
+    from crawlers.baike_career import split_date_prefix
+    last = {}
+    for off, sy, sm, _ey, _em, _raw in rows:
+        if sy is not None:
+            last[off] = max(last.get(off, 0), _start(sy, sm))
+    flags = []
+    for off, sy, sm, ey, _em, raw in rows:
+        ok = False
+        if sy is not None and ey is None and _start(sy, sm) == last[off]:
+            p = split_date_prefix((raw or "").strip())
+            by = birth_years.get(off)
+            ao = (as_of_by or {}).get(off, as_of)
+            fresh = (fresh_by or {}).get(off)
+            ok = bool(p and p[4] and p[0] == sy and not _OWN_END.search(p[6])
+                      and 0 <= ao - _start(sy, sm) <= CURRENT_MAX_MONTHS
+                      and by and ao // 12 - by <= CURRENT_MAX_AGE
+                      and fresh and ao - fresh <= FRESH_MAX_MONTHS)
+        flags.append(ok)
+    return flags
+
+
+def find_overlaps(rows, as_of, as_of_by=None):
+    """rows: (official_id, organization, position, province, sy, sm, ey, em[, current]).
+
+    The optional 9th field marks an open post the bio shows as still held
+    (`current_flags`); it then runs to `as_of` however long ago it began.
+    as_of_by: {official_id: crawl month}, overriding `as_of` per bio.
 
     Returns [(off_a, off_b, organization, province, start_year, end_year, months)],
     off_a < off_b, one row per contiguous shared period in one body.
     """
     by_org = defaultdict(lambda: defaultdict(list))
     prov = defaultdict(set)
-    for off_id, org, pos, province, sy, sm, ey, em in rows:
+    for row in rows:
+        off_id, org, pos, province, sy, sm, ey, em = row[:8]
         if not counts_for_overlap(org, pos):
             continue
-        iv = to_interval(sy, sm, ey, em, as_of)
+        iv = to_interval(sy, sm, ey, em, (as_of_by or {}).get(off_id, as_of),
+                         current=len(row) > 8 and bool(row[8]))
         if iv is None:
             continue
         by_org[org][off_id].append(iv)
@@ -163,14 +252,22 @@ def find_overlaps(rows, as_of):
 
 
 def compute_overlaps(conn, dry_run=False):
-    rows = conn.execute("""
+    raw = conn.execute("""
         SELECT official_id, organization, position, province,
-               start_year, start_month, end_year, end_month
+               start_year, start_month, end_year, end_month, raw_text
         FROM career_records
         WHERE start_year IS NOT NULL
     """).fetchall()
-    print(f"Loaded {len(rows)} career records")
-    found = find_overlaps(rows, crawl_as_of(conn))
+    print(f"Loaded {len(raw)} career records")
+    as_of, as_of_by = crawl_as_of(conn), crawl_as_of_by_official(conn)
+    births = {i: int(b) for i, b in conn.execute("SELECT id, birth_year FROM officials")
+              if str(b or "").isdigit()}
+    fresh = {i: m for i, h in conn.execute("SELECT id, baike_html FROM officials WHERE baike_html != ''")
+             if (m := page_freshness(h))}
+    flags = current_flags([(r[0], r[4], r[5], r[6], r[7], r[8]) for r in raw], births, as_of, as_of_by, fresh)
+    rows = [r[:8] + (f,) for r, f in zip(raw, flags)]
+    print(f"Open posts shown as current by the bio: {sum(flags)}")
+    found = find_overlaps(rows, as_of, as_of_by)
     print(f"Found {len(found)} overlap records")
 
     if dry_run:
