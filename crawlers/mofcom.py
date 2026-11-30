@@ -41,6 +41,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from crawlers.press_text import div_text, html_to_text
 from crawlers.base import (
     REQUEST_DELAY,
     fetch,
@@ -85,7 +86,7 @@ SECTIONS = {
     },
     "xwfbh": {
         "name": "新闻发布会",
-        "source": "main",
+        "source": "press",      # rows are conference mini-sites, not articles: see crawl_press_section
         "page_id": "8b2070bd42444e2db135724c912e13d8",
         "referer": "/xwfbh/index.html",
     },
@@ -195,7 +196,7 @@ def _parse_main_listing(html: str) -> tuple[list[dict], int]:
 
 
 def _fetch_main_listing(page_no: int, page_id: str = "",
-                        referer: str = "/zwgk/zcfb/") -> tuple[list[dict], int]:
+                        referer: str = "/zwgk/zcfb/", parser=None) -> tuple[list[dict], int]:
     """Fetch one page from the main MOFCOM policy listing API.
 
     Returns (items, total_count).
@@ -221,7 +222,7 @@ def _fetch_main_listing(page_no: int, page_id: str = "",
     text = fetch(url, headers=headers)
     data = json.loads(text)
     html = data.get("data", {}).get("html", "")
-    return _parse_main_listing(html)
+    return (parser or _parse_main_listing)(html)
 
 
 def _extract_main_body(html: str) -> str:
@@ -759,7 +760,132 @@ def crawl_ec_zcfg_section(conn, fetch_bodies: bool = True):
 # Orchestration
 # ====================================================================
 
-def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True):
+
+# ====================================================================
+# 新闻发布会 (例行新闻发布会) — the column lists CONFERENCES, not articles
+# ====================================================================
+# Measured 2026-11-30 from the droplet, pageId 8b2070bd… (489 rows, 2006-):
+#   * rows carry NO [date] span, so _parse_main_listing (which requires one) parses
+#     every page to 0 rows. The date is in the title: 商务部召开例行新闻发布会（2026年6月25日）.
+#     Rows from 2007 say only （12月13日）, so the year comes from the URL's /art/<YYYY>/.
+#   * three URL shapes, three body templates:
+#       /xwfbzt/<y>/<slug>/index.html   mini-site; the transcript is a <table> inside
+#                                       <div class="art-con"> on that page itself
+#       /lsxwfbh/art/2023/art_<hex>.html  the 2008-2022 archive, RE-POSTED in 2023: the
+#                                       page holds only an <iframe src=/cms_files/
+#                                       filemanager/xwfbhzhibo/zhibo_<n>.html>, which is
+#                                       where the text is
+#       /xwfb/lxxwfbh/art/2007/…        an ordinary article (art-con)
+#   * TRAP: the /lsxwfbh/ URL year (2023) and the pages' <meta PubDate> (2024-06-05, the
+#     migration) are REPOST dates. Only the title's date is the conference date, so a
+#     PubDate never overrides it here (crawl_main_section lets PubDate win).
+PRESS_ROW_RE = re.compile(r'<a\s+href="([^"]+)"[^>]*title="([^"]+)"', re.S)
+_FULL_DATE_RE = re.compile(r"[（(](\d{4})年(\d{1,2})月(\d{1,2})日[）)]")
+_MD_DATE_RE = re.compile(r"[（(](\d{1,2})月(\d{1,2})日[）)]")
+_ZHIBO_RE = re.compile(r'<iframe[^>]+src="([^"]*/xwfbhzhibo/[^"]+)"', re.I)
+
+
+def press_date(title: str, url: str) -> str:
+    m = _FULL_DATE_RE.search(title)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    md, y = _MD_DATE_RE.search(title), re.search(r"/(?:art|xwfbzt)/(\d{4})/", url)
+    if md and y:
+        return f"{y.group(1)}-{int(md.group(1)):02d}-{int(md.group(2)):02d}"
+    return ""
+
+
+def parse_press_listing(html: str) -> tuple[list[dict], int]:
+    items = []
+    for href, title in PRESS_ROW_RE.findall(html):
+        url = href if href.startswith("http") else MAIN_BASE + href
+        url = url.replace("http://www.mofcom.gov.cn", MAIN_BASE)
+        title = re.sub(r"\s*[\r\n]+\s*", "", title).strip()
+        items.append({"url": url, "title": title, "date_str": press_date(title, url)})
+    total = re.search(r'count="(\d+)"', html)
+    return items, int(total.group(1)) if total else 0
+
+
+def press_body(html: str, fetcher=None) -> str:
+    """Transcript text of one conference page. `fetcher(url)->html` is used only
+    for the archive's iframe; pass None to stay offline (tests)."""
+    m = _ZHIBO_RE.search(html)
+    if m and fetcher is not None:
+        inner = fetcher(urllib.parse.urljoin(MAIN_BASE + "/", m.group(1)))
+        b = html_to_text(inner[inner.lower().find("<body"):] if "<body" in inner.lower() else inner)
+        if len(b) > 200:
+            return b
+    text = div_text(html, r"\bart-con\b")
+    text = text.replace("手动刷新", "").strip()
+    if len(text) > 200:
+        return text
+    return _extract_main_body(html)
+
+
+def crawl_press_section(conn, section_key: str, section: dict, fetch_bodies: bool = True,
+                        max_pages: int = 0) -> int:
+    """Walk the 新闻发布会 column. Incremental by default (stop after an all-held
+    page); MOFCOM_DEEP=1 or max_pages walks further."""
+    import os
+    name, page_id = section["name"], section["page_id"]
+    referer = section.get("referer", "/xwfbh/index.html")
+    deep = os.environ.get("MOFCOM_DEEP") == "1"
+    log.info(f"--- Section: {name} ({section_key}, press mini-sites) ---")
+
+    def _held(u):
+        return conn.execute("SELECT 1 FROM documents WHERE url = ? AND url != '' "
+                            "AND body_text_cn != ''", (u,)).fetchone() is not None
+
+    items, total = _fetch_main_listing(1, page_id, referer, parser=parse_press_listing)
+    pages = max(1, (total + MAIN_ROWS_PER_PAGE - 1) // MAIN_ROWS_PER_PAGE)
+    limit = pages if deep else (max_pages or pages)
+    log.info(f"  {total} conferences across {pages} pages (walking up to {limit})")
+    walk = list(items)
+    page = 1
+    while page < limit and (deep or max_pages or not all(_held(i["url"]) for i in items)):
+        page += 1
+        time.sleep(REQUEST_DELAY)
+        try:
+            items, _ = _fetch_main_listing(page, page_id, referer, parser=parse_press_listing)
+        except Exception as e:  # noqa: BLE001
+            log.warning(f"  page {page}: {e}")
+            continue
+        walk.extend(items)
+    stored = bodies = 0
+    ua = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
+    for item in walk:
+        if _held(item["url"]):
+            continue
+        existing = conn.execute("SELECT id FROM documents WHERE url = ? AND url != ''",
+                                (item["url"],)).fetchone()
+        doc_id = existing[0] if existing else next_id(conn)
+        body, raw = "", ""
+        if fetch_bodies:
+            try:
+                html = fetch(item["url"], headers=ua)
+                body = press_body(html, fetcher=lambda u: fetch(u, headers=ua))
+                raw = save_raw_html(SITE_KEY, doc_id, html) if html else ""
+            except Exception as e:  # noqa: BLE001
+                log.warning(f"  Failed to fetch {item['url']}: {e}")
+            time.sleep(REQUEST_DELAY)
+        store_document(conn, SITE_KEY, {
+            "id": doc_id, "title": item["title"], "publisher": "商务部",
+            "date_written": _parse_date(item["date_str"]), "date_published": item["date_str"],
+            "body_text_cn": body, "url": item["url"], "classify_main_name": name,
+            "raw_html_path": raw,
+        })
+        stored += 1
+        bodies += bool(body)
+        if stored % 20 == 0:
+            conn.commit()
+            log.info(f"  Progress: {stored} stored, {bodies} with transcript")
+    conn.commit()
+    log.info(f"  Done: {stored} conferences stored, {bodies} with transcript")
+    return stored
+
+
+def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True,
+              max_pages: int = 0):
     """Crawl all (or specified) MOFCOM sections."""
     if sections is None:
         sections = SECTIONS
@@ -771,6 +897,8 @@ def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True):
         source = section["source"]
         if source == "main":
             total += crawl_main_section(conn, fetch_bodies, key, section)
+        elif source == "press":
+            total += crawl_press_section(conn, key, section, fetch_bodies, max_pages=max_pages)
         elif source == "ec_list":
             total += crawl_ec_list_section(conn, key, section, fetch_bodies)
         elif source == "ec_zcfg":
@@ -800,6 +928,11 @@ def main():
         type=str,
         help="Path to SQLite database (default: documents.db)",
     )
+    parser.add_argument(
+        "--max-pages", type=int, default=0,
+        help="新闻发布会 only: walk this many listing pages regardless of what is held "
+             "(backfill; 33 pages = the whole column). Default: incremental",
+    )
     args = parser.parse_args()
 
     conn = init_db(Path(args.db) if args.db else None)
@@ -810,7 +943,7 @@ def main():
         return
 
     sections = {args.section: SECTIONS[args.section]} if args.section else None
-    crawl_all(conn, sections, fetch_bodies=not args.list_only)
+    crawl_all(conn, sections, fetch_bodies=not args.list_only, max_pages=args.max_pages)
     show_stats(conn)
     conn.close()
 

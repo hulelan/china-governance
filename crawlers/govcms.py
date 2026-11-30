@@ -81,7 +81,12 @@ SITES = {
         # NOTE this site was configured but absent from daily_sync.sh until this date,
         # which is why it sat at 153 documents.
         "sections": ["/zyxw/", "/wjbzhd/", "/fyrbt_673021/", "/wjbxw_new/",
-                     "/web/ziliao_674904/1179_674909/", "/web/ziliao_674904/zyjh_674906/"],
+                     "/web/ziliao_674904/1179_674909/", "/web/ziliao_674904/zyjh_674906/",
+                     # 吹风会 (added 2026-11-30). Its rows ARE plain t-date links
+                     # (./YYYYMM/t…shtml, 2019-02 to 2024-09: a low-volume series); the
+                     # 2026-11-25 "only nav links" reading came from sorting by date,
+                     # which put the ~19 驻外团处 nav links (2026-01-13) on top.
+                     "/web/wjdt_674879/cfhsl_674891/"],
     },
     "mct": {
         "name": "Ministry of Culture & Tourism (文旅部)",
@@ -353,7 +358,10 @@ SITES = {
         "name": "State Post Bureau (国家邮政局)",
         "base_url": "http://www.spb.gov.cn", "admin_level": "central",
         "sections": ["/gjyzj/c100009/c100010/common_list.shtml",
-                     "/gjyzj/c100001/c100007/common_list.shtml"],
+                     "/gjyzj/c100001/c100007/common_list.shtml",
+                     # 新闻发布会 (added 2026-11-30): quarterly 例行新闻发布会实录, ~4.9k chars;
+                     # probe: 9 rows, 3 held
+                     "/gjyzj/c106927/common_list.shtml"],
     },
     "caac": {
         # 中国民用航空局 — t-date dialect A. The homepage server-renders many t-date links
@@ -516,7 +524,9 @@ SITES = {
     # 国防部 (MND) — the CMC/PAP public window. mgfbw dialect (AC). Point at 文件 (real
     # 中共中央/国务院/军委 印发 policy), NOT jswj (military news). See source-access-map 2026-09-08.
     "mod": {"name": "国防部", "base_url": "http://www.mod.gov.cn", "admin_level": "central", "group": "city3",
-        "sections": ["/gfbw/fgwx/wj_213958/index.html"]},
+        # + 例行记者会 (added 2026-11-30; probe: 44 rows, 13 held, 1.3k-char transcripts;
+        # the 热点集萃 video rows have no text)
+        "sections": ["/gfbw/fgwx/wj_213958/index.html", "/gfbw/xwfyr/yzxwfb/index.html"]},
     "sm": {"name": "三明市", "base_url": "https://www.sm.gov.cn", "admin_level": "municipal", "group": "city2", "sections": ["/", "/zcjd/"]},
     "smx": {"name": "三门峡市", "base_url": "https://www.smx.gov.cn", "admin_level": "municipal", "group": "city2", "sections": ["/"]},
     "linyi": {"name": "临沂市", "base_url": "https://www.linyi.gov.cn", "admin_level": "municipal", "group": "city2", "sections": ["/"]},

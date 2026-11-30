@@ -26,6 +26,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
 
+from crawlers.press_text import div_text
 from crawlers.base import (
     REQUEST_DELAY,
     fetch,
@@ -72,6 +73,14 @@ SECTIONS = {
         "name": "标准",
         "path": "/ywgz/fgbz/bz/",
     },
+    # 新闻发布 (added 2026-11-30): the monthly 例行新闻发布会 答问实录 + 最新情况通报 and
+    # the other releases. 84 listing pages, so the NIGHTLY walk is capped at
+    # nightly_pages; an explicit --max-pages overrides the cap (backfill).
+    "xwfb": {
+        "name": "新闻发布",
+        "path": "/ywdt/xwfb/",
+        "nightly_pages": 2,
+    },
 }
 
 
@@ -109,9 +118,23 @@ def _get_pagination_info(html: str) -> tuple[int, str]:
     return total, page_id
 
 
+# The 要闻动态 columns (/ywdt/…) use a second template, a picture-list:
+#   <dt><a class="cjcx_biaobnan" href="./202611/t…shtml">TITLE</a>
+#       <span class="cjcx_shijian">2026-11-27</span></dt>
+# which the <span class="date"> pattern parses to 0 rows (measured on /ywdt/xwfb/).
+_CJCX_ROW_RE = re.compile(
+    r'<a\s+class="cjcx_biaobnan"\s+href="([^"]+)"[^>]*>([^<]+)</a>\s*'
+    r'<span\s+class="cjcx_shijian">(\d{4}-\d{2}-\d{2})</span>')
+
+
 def _parse_listing(html: str, base_url: str) -> list[dict]:
-    """Parse listing: <li><span class="date">YYYY-MM-DD</span><a href="...">Title</a></li>."""
+    """Parse listing: <li><span class="date">YYYY-MM-DD</span><a href="...">Title</a></li>,
+    or the 要闻动态 picture-list template (cjcx_biaobnan / cjcx_shijian)."""
     items = []
+    for href, title, date_str in _CJCX_ROW_RE.findall(html):
+        items.append({"url": urljoin(base_url, href), "title": title.strip(), "date_str": date_str})
+    if items:
+        return items
     for m in re.finditer(
         r'<li>\s*<span\s+class="date">(\d{4}-\d{2}-\d{2})</span>\s*'
         r'<a\s+href="([^"]+)"[^>]*>([^<]+)</a>\s*</li>',
@@ -132,7 +155,9 @@ def _extract_body(html: str) -> str:
     """Extract body text from div.content_body_box."""
     start = html.find('class="content_body_box"')
     if start == -1:
-        return ""
+        # 要闻动态 article template (新闻发布, measured 2026-11-30)
+        text = div_text(html, r"\bneiright_JPZ_GK_CP\b")
+        return text if len(text) > 20 else ""
     gt = html.find(">", start)
     if gt == -1:
         return ""
@@ -206,7 +231,8 @@ def _extract_doc_number(body_text: str) -> str:
     return ""
 
 
-def crawl_section(conn, section_key: str, section: dict, fetch_bodies: bool = True):
+def crawl_section(conn, section_key: str, section: dict, fetch_bodies: bool = True,
+                  max_pages: int = 0):
     """Crawl a single section."""
     name = section["name"]
     path = section["path"]
@@ -220,6 +246,9 @@ def crawl_section(conn, section_key: str, section: dict, fetch_bodies: bool = Tr
         return 0
 
     total_pages, page_id = _get_pagination_info(html)
+    cap = max_pages or section.get("nightly_pages", 0)
+    if cap:
+        total_pages = min(total_pages, cap)
     log.info(f"  {total_pages} listing pages (page_id={page_id})")
 
     all_items = _parse_listing(html, first_url)
@@ -293,7 +322,7 @@ def crawl_section(conn, section_key: str, section: dict, fetch_bodies: bool = Tr
     return stored
 
 
-def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True):
+def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True, max_pages: int = 0):
     """Crawl all (or specified) MEE sections."""
     if sections is None:
         sections = SECTIONS
@@ -301,7 +330,7 @@ def crawl_all(conn, sections: dict = None, fetch_bodies: bool = True):
     store_site(conn, SITE_KEY, SITE_CFG)
     total = 0
     for key, section in sections.items():
-        total += crawl_section(conn, key, section, fetch_bodies)
+        total += crawl_section(conn, key, section, fetch_bodies, max_pages=max_pages)
         time.sleep(REQUEST_DELAY)
 
     log.info(f"=== MEE total: {total} documents ===")
@@ -316,6 +345,9 @@ def main():
                         help="List URLs without fetching bodies")
     parser.add_argument("--db", type=str,
                         help="Path to SQLite database (default: documents.db)")
+    parser.add_argument("--max-pages", type=int, default=0,
+                        help="Walk at most N listing pages per section; overrides a "
+                             "section's nightly_pages cap (backfill)")
     args = parser.parse_args()
 
     conn = init_db(Path(args.db) if args.db else None)
@@ -326,7 +358,7 @@ def main():
         return
 
     sections = {args.section: SECTIONS[args.section]} if args.section else None
-    crawl_all(conn, sections, fetch_bodies=not args.list_only)
+    crawl_all(conn, sections, fetch_bodies=not args.list_only, max_pages=args.max_pages)
     show_stats(conn)
     conn.close()
 
