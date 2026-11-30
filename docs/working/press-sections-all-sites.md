@@ -150,4 +150,23 @@ Under `/mnt/cg_work/press_all/`, from the checkout at `/mnt/cg_work/press_all/co
 (`crawl_timestamp='seed'`, empty body) so only new rows were stored; `merge_db.py` skips every URL
 the target holds. Caps: `--limit 300` new docs per entry for tiers 1-2 (`--deep --max-pages 15`),
 `--limit 200` for tiers 3-5 (`--deep --max-pages 10`). Most columns are shallower than the cap.
-Row counts: see the hand-off report (filled in when the runs finished).
+
+| file | entries | new rows | with body | dates | URLs the live DB already holds |
+|---|---|---:|---:|---|---:|
+| `press_t12.db` | tiers 1-2 (14 sites) | 816 | 809 | 2020-12 to 2026-11 | 4 (stored by the nightly meanwhile; merge skips them) |
+| `press_t345.db` | tiers 3-5, first 32 | 1,360 | 1,351 | 2008-07 to 2026-11 | 0 |
+| `press_t345b.db` | tiers 3-5, the 8 added from pass 2 | 251 | 238 | 2019-10 to 2026-10 | 0 |
+
+Per site (new / with body): gz 299/299 (the 15-page cap bound it), jieyang 221, shantou 75/74,
+shanwei 55, zhanjiang 50, jiangmen 35, liaoning 16, heyuan 12, suzhou 11/5, sz 11, bj 9, sh 9,
+js 8, hunan 5; bjb_jtw 200 (the 200 cap bound it), jcgov 169, quanzhou 165, hbqj 131, tongliao
+129, huangshi 110, bynr 91, fj_sthjt 72, sm 46, jsrd 45, fj_fgw 44, xz_sft 30, gdct 30, js_sthjt
+29, taizhou_js 22/10, js_scjgj 21, xjyl 20, gdstats 20, wxd_binhu 20, js_kxjst 18, js_mzt 18,
+wxd_xinwu 18, linzhi 17, liuzhou 16, huaihua 15/14, szd_zjg 15, yinchuan 13, gdii 12, lasa
+11/3, wuxi 9, szd_wujiang 8, xjkz 8, wxd_jiangyin 7, ahsz 6, xlgl 6, wxd_yixing 6/5, gdwjw 5,
+xz_ylbzj 5, hn_zrzyt 2, tianmen 2. xinjiang 0 (all held).
+
+Bodiless rows are real: 苏州's `/xwfbsl/` (发布实录) pages are 8 KB shells with no transcript text,
+and 拉萨 / 泰州 mix video pages into the column. In tiers 1-2 only the Guangdong cities walked past
+page 0 (`index_2.html` on); bj, sh, js, hunan, suzhou and liaoning have script pagers, so their
+backfill is page 0 (5-16 rows each) and their archives are still owed.
