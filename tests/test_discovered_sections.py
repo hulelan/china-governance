@@ -183,6 +183,18 @@ def test_govcms_mwr_uppercase_p_statute_body():
     assert "第一条 为了加强长江河道采砂管理" in body and "第二条" in body
 
 
+MFA_OLD_TREATY = """<div class="news-title"><h1>亚洲基础设施投资银行协定</h1></div>
+<div class="news-main" id="News_Body_Txt_A"> <P style="FONT-FAMILY: arial; FONT-SIZE: 14px"> 本协定签署国一致同意：</P>
+<P style="FONT-FAMILY: arial; FONT-SIZE: 14px"> 考虑到在全球化背景下，区域合作在推动亚洲经济体持续增长及经济和社会发展方面具有重要意义；</P>
+<P style="FONT-FAMILY: arial; FONT-SIZE: 14px"> 认识到基础设施发展在推动区域互联互通和一体化方面具有重要意义，也有助于推进亚洲经济增长和社会发展；</P>
+<P style="FONT-FAMILY: arial; FONT-SIZE: 14px">第一章 宗旨、职能和成员资格</P></div>"""
+
+
+def test_govcms_mfa_pre2019_uppercase_body():
+    body = govcms._extract_body(MFA_OLD_TREATY)
+    assert body.startswith("本协定签署国一致同意") and "第一章" in body
+
+
 def test_govcms_dead_paths_replaced():
     moj = govcms.SITES["moj"]
     assert not any("flfggzxzfg" in s for s in moj["sections"])   # JS redirect to a search app

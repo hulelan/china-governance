@@ -589,4 +589,4 @@ sections:
     example_url: https://www.mfa.gov.cn/web/ziliao_674904/tytj_674911/tyfg_674913/202605/t20260514_11910416.shtml
     status: added
     found: 2026-11-30
-    note: "The triage URL tytj_674911/ is an 810-byte JS redirect to tyfg_674913/, which lists 59 t-date rows, 19 held."
+    note: "The triage URL tytj_674911/ is an 810-byte JS redirect to tyfg_674913/, which lists 59 t-date rows, 19 held. Pre-2019 treaty pages keep the body in div#News_Body_Txt_A with UPPERCASE <P> (341 of 424 bodiless until that container was added); 15 already-held mfa rows are bodiless, likely the same cause."

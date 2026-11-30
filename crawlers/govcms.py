@@ -1503,6 +1503,10 @@ _BODY_CONTAINERS = [
     r'class="[^"]*\bpages_content\b',        # 国家档案局 saac.gov.cn: "pages_content" isn't content-(box|main|body|text)
     r'class="[^"]*\bzoom\b',                 # Hanweb class="zoom" / "bt-content zoom" (江苏 depts); only id="zoom" was listed
     r'class="[^"]*\bdetail-article\b',       # 重庆公安局 gaj.cq.gov.cn: body div (usually only an attachment list, but take text when present)
+    # 外交部 pre-2019 pages (条约文件, 2026-11-30): div.news-main#News_Body_Txt_A holding
+    # UPPERCASE <P>, no TRS_UEDITOR, so 341 of 424 treaty rows read 0 chars. LAST, so
+    # newer mfa pages keep their TRS_UEDITOR body byte-for-byte.
+    r'id="News_Body_Txt_A"',
 ]
 # Hanweb/TRS CMSs delimit the editor body explicitly. Tried AFTER the known
 # containers (so existing sites keep their output) but BEFORE div-scoring, whose
