@@ -268,25 +268,39 @@ def test_ocr_issuer_misread_found_by_wenhao_and_fuzzy_title():
 
 
 # --- held-document dedup ---------------------------------------------------------------
-def _doc(n, title, wenhao):
-    return mg.SplitDoc(n, title, wenhao, "", "none", "x" * 100, None, None)
+def _doc(n, title, wenhao, date=""):
+    return mg.SplitDoc(n, title, wenhao, date, "day" if date else "none", "x" * 100, None, None)
 
 
 def test_find_held_wenhao_title_and_conflict():
     rows = [
-        (101, "mof", "财政部关于印发《清洁能源发展专项资金管理办法》的通知", "财建［２０２５］３５号", "u1"),
-        (102, "gov", "关于完全不同事项的通知", "财税〔2025〕10号", "u2"),
-        (103, "chinatax", "自然资源部 财政部关于做好运用地方政府专项债券支持土地储备有关工作的通知", "", "u3"),
+        (101, "mof", "财政部关于印发《清洁能源发展专项资金管理办法》的通知", "财建［２０２５］３５号", "u1", "2025-03-05"),
+        (102, "gov", "关于完全不同事项的通知", "财税〔2025〕10号", "u2", "2025-03-24"),
+        (103, "chinatax", "自然资源部 财政部关于做好运用地方政府专项债券支持土地储备有关工作的通知", "", "u3",
+         "2025-03-10"),
     ]
     docs = [
-        _doc(1, "财政部关于印发《清洁能源发展专项资金管理办法》的通知", "财建〔2025〕35号"),
-        _doc(2, "自然资源部、财政部关于做好运用地方政府专项债券支持土地储备有关工作的通知", "自然资发〔2025〕45号"),
-        _doc(3, "财政部、税务总局关于继续实施离岸贸易印花税优惠政策的通知", "财税〔2025〕10号"),
+        _doc(1, "财政部关于印发《清洁能源发展专项资金管理办法》的通知", "财建〔2025〕35号", "2025-03-03"),
+        _doc(2, "自然资源部、财政部关于做好运用地方政府专项债券支持土地储备有关工作的通知", "自然资发〔2025〕45号",
+             "2025-03-04"),
+        _doc(3, "财政部、税务总局关于继续实施离岸贸易印花税优惠政策的通知", "财税〔2025〕10号", "2025-03-24"),
     ]
     held = mg.find_held(None, docs, rows=rows)
     assert held[1][0][0] == 101 and held[1][0][5].startswith("wenhao+title")
     assert held[2][0][0] == 103 and held[2][0][5] == "title"
     assert held[3][0][5].startswith("wenhao_conflict"), "same 文号, different title: not held"
+
+
+def test_same_title_new_edition_is_not_held():
+    """Measured on the first live run: MOF reissued 《重点生态保护修复治理资金管理办法》
+    under one title as 财资环〔2021〕100号, 〔2024〕6号 and 〔2026〕7号, and a title-only
+    rule skipped the two new editions as already held."""
+    title = "财政部关于印发《重点生态保护修复治理资金管理办法》的通知"
+    rows = [(900111701, "mof", title, "财资环〔2021〕100号", "u", "2022-04-11"),
+            (5, "mof", title, "", "u5", "2021-12-30")]
+    held = mg.find_held(None, [_doc(1, title, "财资环〔2024〕6号", "2024-02-01")], rows=rows)
+    hows = sorted(m[5] for m in held[1])
+    assert all(h.startswith("title_other_edition") for h in hows), hows
 
 
 # --- end to end: refused issue stores nothing; rows carry the url fragment -------------

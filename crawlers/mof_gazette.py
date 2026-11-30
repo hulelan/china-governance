@@ -741,9 +741,25 @@ def _held_candidates(ref: sqlite3.Connection, docs: list[SplitDoc]) -> list[tupl
         chunk = ids[i:i + 400]
         q = ",".join("?" for _ in chunk)
         rows += ref.execute(
-            f"SELECT id, site_key, title, document_number, url FROM documents WHERE id IN ({q})",
+            f"SELECT id, site_key, title, document_number, url, date_published "
+            f"FROM documents WHERE id IN ({q})",
             chunk).fetchall()
     return rows
+
+
+TITLE_MATCH_DAYS = 60
+
+
+def _days_apart(a: str, b: str) -> float:
+    """Days between two YYYY-MM-DD-ish dates; inf when either is unknown, so an
+    undated held row can never be matched on its title alone."""
+    from datetime import date
+    try:
+        da = date.fromisoformat((a or "")[:10])
+        db = date.fromisoformat((b or "")[:10].replace("/", "-"))
+    except ValueError:
+        return float("inf")
+    return abs((da - db).days)
 
 
 def find_held(ref: sqlite3.Connection | None, docs: list[SplitDoc],
@@ -752,9 +768,13 @@ def find_held(ref: sqlite3.Connection | None, docs: list[SplitDoc],
 
     Same document = same canonical 文号 AND a similar title (>= 0.6, or containment):
     the 文号 is the identifier, the title guards against a mistyped or reused number.
-    A doc whose 文号 matches nothing can still match on an identical normalized title.
-    A shared 文号 with a dissimilar title is returned as `wenhao_conflict`, which the
-    caller reports and does NOT treat as held.
+    A doc can also match on an identical normalized title, but ONLY when the held
+    row carries no conflicting 文号 and is dated within TITLE_MATCH_DAYS of it:
+    MOF reissues 管理办法 under the SAME title as new editions (财资环〔2021〕100号 →
+    〔2024〕6号 → 〔2026〕7号 are all 《重点生态保护修复治理资金管理办法》的通知), and
+    a title-only rule skipped two new editions as "already held" on the first run.
+    Same title with a different 文号 is `title_other_edition`; a shared 文号 with a
+    dissimilar title is `wenhao_conflict`. Neither is treated as held.
     Returns {n: [(id, site_key, title, document_number, url, how), ...]}.
     """
     if rows is None:
@@ -762,17 +782,24 @@ def find_held(ref: sqlite3.Connection | None, docs: list[SplitDoc],
     out: dict[int, list[tuple]] = {}
     for d in docs:
         seen = set()
-        for rid, site, title, dn, url in rows:
+        for rid, site, title, dn, url, *rest in rows:
             if rid in seen:
                 continue
-            same_wh = bool(d.wenhao) and norm_wenhao(dn or "") == d.wenhao
+            ref_date = rest[0] if rest else ""
+            ref_wh = norm_wenhao(dn or "")
+            same_wh = bool(d.wenhao) and ref_wh == d.wenhao
             sim = _title_sim(d.title, title or "")
             if same_wh and sim >= 0.6:
                 how = f"wenhao+title({sim:.2f})"
             elif same_wh:
                 how = f"wenhao_conflict({sim:.2f})"
             elif norm_key(d.title) == norm_key(title or ""):
-                how = "title"
+                if ref_wh and d.wenhao and ref_wh != d.wenhao:
+                    how = f"title_other_edition({dn})"
+                elif _days_apart(d.date, ref_date) > TITLE_MATCH_DAYS:
+                    how = f"title_other_edition({ref_date})"
+                else:
+                    how = "title"
             else:
                 continue
             seen.add(rid)
@@ -819,7 +846,8 @@ def run_split(conn: sqlite3.Connection | None, years: list[int], *, pdf_dir: Pat
     """
     from crawlers.mof import SITE_CFG, SITE_KEY
     summary = {"issues": 0, "split": [], "refused": [], "docs": 0, "stored": 0,
-               "held_mof": [], "held_elsewhere": [], "wenhao_conflict": [], "already_in_db": 0,
+               "held_mof": [], "held_elsewhere": [], "wenhao_conflict": [], "other_edition": [],
+               "already_in_db": 0,
                "undated": [], "month_only": [], "rows": []}
     if issues is None:
         issues = discover_issues(years)
@@ -875,10 +903,12 @@ def run_split(conn: sqlite3.Connection | None, years: list[int], *, pdf_dir: Pat
                 summary["already_in_db"] += 1
                 continue
             tag = f"{iss.key}#{d.n} {d.wenhao or '-'} {d.title[:40]}"
-            conflicts = [m for m in matches if m[5].startswith("wenhao_conflict")]
-            real = [m for m in matches if not m[5].startswith("wenhao_conflict")]
+            not_same = ("wenhao_conflict", "title_other_edition")
+            conflicts = [m for m in matches if m[5].startswith(not_same)]
+            real = [m for m in matches if not m[5].startswith(not_same)]
             for m in conflicts:
-                summary["wenhao_conflict"].append((tag, m[0], m[1], m[2][:40]))
+                key = "wenhao_conflict" if m[5].startswith("wenhao_conflict") else "other_edition"
+                summary[key].append((tag, m[0], m[1], m[5], m[2][:40]))
             mof_held = [m for m in real if m[1] == SITE_KEY]
             if mof_held:
                 summary["held_mof"].append((tag, mof_held[0][0], mof_held[0][4], mof_held[0][5]))
@@ -944,6 +974,10 @@ def print_summary(s: dict) -> None:
         log.warning(f"  same 文号, dissimilar title (NOT treated as held): {len(s['wenhao_conflict'])}")
         for c in s["wenhao_conflict"]:
             log.warning(f"    {c}")
+    if s["other_edition"]:
+        log.info(f"  same title, another edition (NOT treated as held): {len(s['other_edition'])}")
+        for c in s["other_edition"]:
+            log.info(f"    {c}")
     log.info(f"  undated: {len(s['undated'])}; month-precision dates: {len(s['month_only'])}")
     for t in s["undated"]:
         log.warning(f"    UNDATED {t}")
