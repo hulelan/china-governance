@@ -187,6 +187,20 @@ run_weekly() {
     fi
 }
 
+# run_weekly_t <dow 1-7> <timeout_seconds> <name> <cmd...> — run_weekly with its own cap,
+# for the low-yield sites scheduled 2026-11-30 (a 30-min default cap on a site whose
+# measured run is 10 s only lets a hung host eat 30 min).
+run_weekly_t() {
+    local dow="$1"
+    local t="$2"
+    shift 2
+    if [ "$(date -u +%u)" = "$dow" ]; then
+        run_crawler_t "$t" "$@"
+    else
+        log "  Skipping $1 (weekly, runs on UTC weekday $dow)"
+    fi
+}
+
 # --- Phase 1: Crawl all sources ---
 log "Phase 1: Crawling..."
 
@@ -204,6 +218,24 @@ run_weekly 3 "ipc_court" python3 -m crawlers.ipc_court
 # pages each run and its newest held document in the one section ever crawled is April.
 run_weekly 1 "moe" python3 -m crawlers.moe
 
+# Sites the section registry marked "not scheduled" (2026-11-30): crawlers that work and
+# that no line of this file ran. Low-yield, so weekly and short-capped. Measured listing
+# runs from the droplet, 2026-11-30 (a held night costs about the listing):
+#   amr 7 s · cast 8 s · cass 14 s · isc 37 s (research institutes, govcms)
+#   sz_gazette (this + last year, list-only) 628 s for 430 rows, 34 connection resets on
+#   www.sz.gov.cn · govmirror (2023+, list-only) 33 s for 870 rows
+# The ones left off on purpose carry their reason in tests/test_section_registry.py.
+for site in amr cast cass isc; do
+    run_weekly_t 3 600 "govcms ($site, weekly)" python3 -m crawlers.govcms --site $site
+done
+run_weekly_t 2 1200 "sz_gazette (this + last year)" \
+    python3 -m crawlers.sz_gazette --year "$(( $(date -u +%Y) - 1 ))-$(date -u +%Y)"
+run_weekly_t 4 600 "govmirror (mohurd/mca/mnr/nhc via the gov.cn library)" \
+    python3 -m crawlers.govmirror
+# chinalawtranslate is NOT scheduled: every category request answered Cloudflare 520 from
+# the droplet on 2026-11-30 (66 of 66; 0 posts in 108 s) while the bare posts endpoint
+# answered 200. Reason in tests/test_section_registry.py.
+
 # TRS WCM central bodies (recordset dialect — see crawlers/trs.py)
 for site in nhsa nrta; do
     run_crawler "trs ($site)" python3 -m crawlers.trs --site $site
@@ -213,7 +245,8 @@ done
 # mfa + nea added 2026-11-25: both were CONFIGURED in govcms.SITES and never listed
 # here, so they were crawled by nobody (mfa sat at 153 docs, nea at 2). The section
 # registry (Phase 2c, /admin/sections) now flags any such site as "not scheduled".
-for site in mwr nbs mva mct mara mot cppcc jilin fujian hunan shenyang shandong jinan chinapeace liaoning xizang ningxia qingdao sasac tc260 cas cnao nsfc mem moj spc qstheory cma ncha natcm safe nfsra nia sfa spb caac sastind cnsa saac qinghai neac xinjiang mfa nea; do
+# cnipa + dangyuan added 2026-11-30 (configured, never scheduled; listing runs 3 s and 8 s).
+for site in mwr nbs mva mct mara mot cppcc jilin fujian hunan shenyang shandong jinan chinapeace liaoning xizang ningxia qingdao sasac tc260 cas cnao nsfc mem moj spc qstheory cma ncha natcm safe nfsra nia sfa spb caac sastind cnsa saac qinghai neac xinjiang mfa nea cnipa dangyuan; do
     run_crawler "govcms ($site)" python3 -m crawlers.govcms --site $site
 done
 # Provincial departments (tagged group=dept in SITES) — crawled as one group so

@@ -69,9 +69,9 @@ sections:
     name: 国务院政策例行吹风会 and 专题 briefing mini-sites (transcripts)
     path: /xinwen/<year>zccfh/<n>/ , /zhuanti/
     example_url: https://www.gov.cn/xinwen/2026zccfh/10/index.htm
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "75 rows of the 新闻发布 feed point at the index page of a per-briefing mini-site, which has no body; the transcript is a page inside it. The feed crawler now skips them rather than store bodiless rows. Needs a walker: open each index, follow its 文字实录 link. This is the State Council's own policy-briefing series, so it is the most valuable press gap still open."
+    note: "Added 2026-11-30: crawlers/gov.py crawl_briefing. The 新闻发布 feed routes its mini-site rows (/xinwen/<y>zccfh/<n>/ and /xinwen/gwylflkjz<n>/) to it nightly; `--briefings zccfh --years 2017-2026` / `--briefings gwylflkjz` walk them by number for the backfill. Transcript found via the 全部文字/查看全文 link (three templates: wzsl.htm online_list 2017-22, wzsl/ 2023, /zccfh/…/content_N.htm 2024-; early 2018 frames wz.htm). 2017 transcripts 404 at the source (3 rows stored title-only). The /zhuanti/<y>qglhzb/live/ 两会 pages (18 feed rows) are still skipped."
   - site_key: gov
     name: 要闻 video items (tv.cctv.com)
     path: tv.cctv.com/<date>/VIDE…
@@ -127,9 +127,9 @@ sections:
     name: 吹风会
     path: /web/wjdt_674879/cfhsl_674891/
     example_url: https://www.mfa.gov.cn/web/wjdt_674879/cfhsl_674891/
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Page is reachable (65 KB) but the lister finds only the nav links; its own rows are not in a shape govcms recognises. Needs a look at the row markup."
+    note: "Added 2026-11-30 to govcms mfa sections. The rows ARE plain t-date links (./YYYYMM/t…shtml; a scratch crawl of the page stored 54 rows: 27 吹风会 transcripts back to 2006, newest 2024-09, plus the ~19 nav pages, which are already held); the 2026-11-25 reading (nav links only) came from sorting by date, which put the 驻外团处 nav links on top."
 
   # ---------------------------------------------------------------- MOFCOM 商务部
   - site_key: mofcom
@@ -157,9 +157,9 @@ sections:
     name: 新闻发布会 / 例行新闻发布会 (press conference specials)
     path: /xwfbh/ , /xwfbzt/
     example_url: https://www.mofcom.gov.cn/xwfbzt/2026/swbzklxxwfbh2026n11y19r/index.html
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Listing API works (pageId 8b2070bd42444e2db135724c912e13d8, 488 conferences) but each row links to a per-conference mini-site (/xwfbzt/<year>/<slug>/index.html) with no date in the list, not to an article. Needs: a second row pattern + a walker that opens each mini-site and takes its transcript page."
+    note: "Added 2026-11-30: crawlers/mofcom.py section `xwfbh` source=press (crawl_press_section). Rows carry no [date] span, so the date comes from the title (year from /art/<YYYY>/ when the title has only month-day). Three body templates: /xwfbzt/ mini-site art-con table, /lsxwfbh/ 2023 re-post whose text is an <iframe> /cms_files/filemanager/xwfbhzhibo/zhibo_<n>.html, and plain 2007 articles. Backfill: 489 conferences, 489 with transcript, 2007-2026."
 
   # ---------------------------------------------------------------- NEA 国家能源局
   - site_key: nea
@@ -198,16 +198,16 @@ sections:
     example_url: https://www.nda.gov.cn/sjj/jgsz/jld/
     status: missing
     found: 2026-11-25
-    note: "One list per leader under /sjj/jgsz/jld/; the per-leader paths were not enumerated. Likely the same list/index_pc_N.html template (not probed)."
+    note: "Re-probed 2026-11-30: /sjj/jgsz/jld/ itself is a 404, so the per-leader paths must be found from a leader page link, not by walking the directory. Not done."
 
   # ---------------------------------------------------------------- MIIT 工信部
   - site_key: miit
     name: 新闻发布会
     path: /xwfb/xwfbh/
     example_url: https://www.miit.gov.cn/xwfb/xwfbh/gxbxwfbh/art/2026/art_213c82c9bf69441ab42252e6fcbc9f1f.html
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Reachable, 22 rows, transcripts 6-12k chars, 9 of 22 already held via the search API. crawlers/miit.py reads three search-API categories (51/183/163), not columns; adding a column needs either its category id or a jpaas column walk like samr's."
+    note: "NOT blocked: reachable from the droplet on 2026-11-30, bodies 6-12k chars. Added as crawlers/miit.py COLUMN_SECTIONS (xwfbh_bu 部新闻发布会 62 / xwfbh_gxb 国新办 96 / xwfbh_cfh 吹风会 25 / xwfbh_qt 其他 77) through the jpaas unit API named in each sub-column shell (webId 8d828e…, tplSetId 209741…, tagId 列表_1_list). Nightly reads page 1 (20 rows) of each; --max-pages 5 is the whole column. A few rows link to /xwfb/bldhd/ articles that now 404."
   - site_key: miit
     name: 科技司 文件发布 (and the other 司局 columns)
     path: /jgsj/kjs/wjfb/
@@ -246,16 +246,16 @@ sections:
     name: 新闻发布
     path: /xwdt/xwfb/
     example_url: https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261125_1409066.html
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Reachable, 25 rows on page 1, 0 held. crawlers/ndrc.py builds every URL as /xxgk/zcfb/<key>/, so a section outside that tree needs _section_url to take a full path. Small code change, not done."
+    note: "Added 2026-11-30: crawlers/ndrc.py sections `xwfb` (新闻发布, 40 pages, releases ~0.7k chars) and `wszb` (新闻发布会 = 网上直播, 20 pages). wszb rows are mini-sites whose transcript is <mini-site>/wzsl/wenzi.json; only 92 of 500 rows are on ndrc.gov.cn (372 china.com.cn, 33 gov.cn: 国新办 conferences the 委 attended, skipped). Nightly cap 2 / 1 pages; --max-pages overrides."
   - site_key: mee
     name: 新闻发布 (incl. 例行新闻发布会 transcripts)
     path: /ywdt/xwfb/
     example_url: https://www.mee.gov.cn/ywdt/xwfb/202611/t20261117_1186708.shtml
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Reachable, bodies ~2.9k chars, 0 held. crawlers/mee.py sections are {name, path}, so this is probably one entry; not added because the mee listing parser was not run against it."
+    note: "Added 2026-11-30: crawlers/mee.py section `xwfb` (nightly_pages 2, 84 pages / ~500 releases back to 2020-01). The /ywdt/ list is a picture-list template (cjcx_biaobnan + cjcx_shijian) and the article body sits in div.neiright_JPZ_GK_CP; both needed a second parser."
   - site_key: mot
     name: 新闻发布会
     path: /xinwen/xinwenfabuhui/
@@ -274,9 +274,9 @@ sections:
     name: 新闻发布会
     path: /gjyzj/c106927/
     example_url: http://www.spb.gov.cn/gjyzj/c106927/202609/403b0439797241f59fb1ffd7245193ec.shtml
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Reachable; 9 rows, quarterly transcripts ~4.9k chars, 3 held. Likely one govcms section entry (/gjyzj/c106927/common_list.shtml); not added, untested through crawl_site."
+    note: "Added 2026-11-30 to govcms spb sections (/gjyzj/c106927/common_list.shtml). Probe: 9 rows, 3 held, 4.9k-char transcripts; the 新闻发言人和新闻发布机构 row is a 19-char stub."
   - site_key: mem
     name: 新闻发布会
     path: /xw/xwfbh/
@@ -304,7 +304,7 @@ sections:
     example_url: https://www.cas.cn/xwfbh/
     status: missing
     found: 2026-11-25
-    note: "Reachable (11 KB), 0 article-shaped links."
+    note: "Re-probed 2026-11-30: the column is dormant. Its own rows are quarterly mini-sites ending 2018 (/xwfbh/201802/), the rest link to scio.gov.cn. Low value; left."
   - site_key: csrc
     name: 新闻发布会 and 新闻发言人答记者问
     path: /csrc/c100029/ , /csrc/c100028/
@@ -318,14 +318,14 @@ sections:
     example_url: https://www.court.gov.cn/zixun/gengduo/39.html
     status: missing
     found: 2026-11-25
-    note: "Reachable (16 KB, 1.6k CJK); article URLs are /zixun/xiangqing/<id>.html, a shape the audit's article test and govcms's lister do not count."
+    note: "Re-probed 2026-11-30: the list is server-rendered (20 rows, e.g. /zixun/xiangqing/518271.html 《…人民法庭规范化建设的意见》新闻发布会), but govcms has no dialect for /zixun/xiangqing/<id>.html. A dialect addition, not done."
   - site_key: mod
     name: 例行记者会 / 发言人谈话和答记者问
     path: /gfbw/xwfyr/
     example_url: http://www.mod.gov.cn/gfbw/xwfyr/yzxwfb/index.html
-    status: missing
+    status: added
     found: 2026-11-25
-    note: "Reachable (53 KB). mod is configured in govcms but not in daily_sync.sh; its article URL shape is not one govcms lists."
+    note: "Added 2026-11-30 to govcms mod sections (/gfbw/xwfyr/yzxwfb/index.html). Probe: 44 rows, 13 held, 1.3k-char transcripts; the 热点集萃 rows are video (no text). mod IS scheduled, through the city3 group."
   - site_key: 36kr
     name: whole site (RSS feed)
     path: /feed
@@ -353,4 +353,4 @@ sections:
     example_url: https://www.moe.gov.cn/jyb_xwfb/xw_fbh/
     status: missing
     found: 2026-11-25
-    note: "Reachable (26 KB). The crawler reads seven WAS-search channels and none of them is this column."
+    note: "Re-probed 2026-11-30: rows link to per-conference mini-sites /fbh/live/<year>/<id>/ (moe) and to scio.gov.cn /live/ pages; the WAS-search channels do not cover them. Needs a mini-site walker like gov.py crawl_briefing. Not done."

@@ -441,12 +441,15 @@ def main() -> None:
     p.add_argument("--dry-run", action="store_true", help="Don't write to DB")
     p.add_argument("--db", type=str, help="SQLite path (default documents.db)")
     args = p.parse_args()
-    crawl(
+    n = crawl(
         limit_per_cat=args.limit,
         only_category=args.category,
         dry_run=args.dry_run,
         db=args.db,
     )
+    if not n and not args.dry_run:
+        # every category failing (Cloudflare 520, 2026-11-30) used to exit 0 with "0 docs"
+        raise SystemExit("chinalawtranslate: 0 posts stored (all category requests failed?)")
 
 
 if __name__ == "__main__":
