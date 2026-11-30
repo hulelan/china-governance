@@ -262,6 +262,12 @@ run_crawler "govcms (city3 group)" python3 -m crawlers.govcms --group city3 --de
 # Feedback institutions (人大 议案建议办理, 政协 提案, provincial 人大; group=feedback). These are
 # the bottom-up-channel sources from docs/research/bottom-up-channel.md.
 run_crawler "govcms (feedback group)" python3 -m crawlers.govcms --group feedback
+# Press sections (新闻发布会 / 新闻发布 / 发布稿) of sub-national sites, crawled INTO the
+# sites their own crawlers own (crawlers/press.py; audit docs/working/press-sections-all-sites.md).
+# Page 0 of each column only. Provinces + big cities nightly; provincial departments, other
+# cities and districts weekly (press columns publish a few items a month).
+run_crawler_t 900 "press (provinces + big cities)" python3 -m crawlers.press --tier 1,2
+run_weekly_t 5 900 "press (depts, cities, districts)" python3 -m crawlers.press --tier 3,4,5
 
 for crawler in beijing shanghai jiangsu suzhou heilongjiang; do
     run_crawler "$crawler" python3 -m crawlers.$crawler

@@ -351,6 +351,19 @@ python3 scripts/discover_sections.py --write --budget 1500         # weekly (Sun
 python3 -m crawlers.govcms --group dept --only bjd_haidian,njd_gulou --deep --max-pages 5 --db X.db  # backfill a group subset
 python3 scripts/rnd/discovery/probe_section.py <list-url>         # DROPLET: rows / held / body lengths, writes nothing
 python3 scripts/rnd/discovery/press_section_audit.py --out p.csv  # DROPLET: press sections of every central site
+python3 scripts/rnd/discovery/press_section_audit.py --level provincial,municipal,district,department \
+    --probe --news-volume --workers 6 --out p.csv              # DROPLET: every other site (~450, ~1-2 h); --tier 1,2 narrows
+# Sub-national press sections (2026-11-30): crawlers/press.py is a REGISTRY of press columns
+# (新闻发布会 / 新闻发布 / 发布稿) crawled INTO the site_key their own crawler owns (gz stays
+# gkmlpt, sh stays shanghai): BORROWS_SITES = True tells build_section_registry to declare the
+# column on that site without making `press` its module. Listing/body/date are govcms's, behind
+# its zone breaker; per-entry dialects: `link_re` (北京 /shipin/Interviewlive/<n>.html),
+# `body_re` (北京's transcript in #interviewTextList), `include` / `exclude_title` (上海's hall
+# also links 发言人简介), `script_rows` (document.writeln lists). Audit + decisions:
+# docs/working/press-sections-all-sites.md. Nightly: --tier 1,2; weekly (Fri): --tier 3,4,5.
+python3 -m crawlers.press --list-sites
+python3 -m crawlers.press --site sh --probe          # page 0 through the entry filters + bodies, writes NOTHING
+python3 -m crawlers.press --tier 1,2 --deep --max-pages 15 --limit 300 --db X.db   # backfill, 300 new/entry
 python3 -m crawlers.mof                         # Ministry of Finance
 python3 -m crawlers.mee                         # Ministry of Ecology & Environment
 
