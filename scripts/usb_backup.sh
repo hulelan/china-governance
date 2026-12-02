@@ -70,7 +70,9 @@ while IFS=$'\t' read -r NAME SIZE URL; do
     echo "   $NAME already on disk"
   else
     echo "   downloading $NAME ($((SIZE / 1000000)) MB)"
-    curl -fsSL --retry 5 "$URL" | store_stream "$OUT"
+    # --http1.1: a multi-GB HTTP/2 stream from Spaces was reset mid-body (curl 92), which
+    # --retry does not cover
+    curl -fsSL --http1.1 --retry 5 "$URL" | store_stream "$OUT"
     GOT=$(stored_size "$OUT")
     [ "$GOT" = "$SIZE" ] || { echo "   SIZE MISMATCH for $NAME: $GOT vs $SIZE" >&2; exit 1; }
   fi
