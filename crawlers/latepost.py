@@ -47,6 +47,13 @@ PUBLISHER_SEGMENT = "0531M1CO"
 
 CST = timezone(timedelta(hours=8))
 
+# NetEase appends its own page chrome inside the same post_body container:
+# a `post_statement` div (特别声明 + Notice), a 阅读下一篇 rail, 相关推荐, and
+# the comment widget's inline <script>. The class name is the HTML cut; the
+# statement text below is the backstop if the class is ever renamed.
+STATEMENT_MARKER = "特别声明：以上内容"
+NOTICE_MARKER = "Notice: The content above"
+
 
 def _parse_date(date_str: str) -> int:
     """Convert ISO 8601 or YYYY-MM-DD date string to Unix timestamp at midnight CST."""
@@ -115,7 +122,8 @@ def _extract_article(html: str) -> dict:
             end_pos = len(html)
             for marker in ['<div class="post_recommends', '<div class="post_author',
                             '<div class="ndi_', '<div id="post_comment',
-                            '<div class="ep-', '<!-- post_body end']:
+                            '<div class="ep-', '<div class="post_statement',
+                            '<!-- post_body end']:
                 pos = html.find(marker, content_start)
                 if pos != -1 and pos < end_pos:
                     end_pos = pos
@@ -141,6 +149,11 @@ def _extract_article(html: str) -> dict:
             .replace("&quot;", '"')
             .strip()
         )
+        for marker in (STATEMENT_MARKER, NOTICE_MARKER):
+            cut = text.find(marker)
+            if cut != -1:
+                text = text[:cut].rstrip()
+                break
         if len(text) > 20:
             meta["body_text_cn"] = text
 

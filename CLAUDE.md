@@ -1634,7 +1634,12 @@ or add a site to the generic `crawlers/govcms.py` registry when its CMS matches 
 - **(2026-11-12) Two more chrome/title defects, found by the media-bias replication.** (a)
   `latepost`: 207 of 408 bodies carry a sidebar of OTHER outlets' headlines that
   `discourse_vocab.strip_chrome` does not cut (it handles guancha only); all 8 sampled latepost
-  corruption hits came from it. (b) The `mem` crawler truncates titles at ~25 characters, so two
+  corruption hits came from it. **FIXED 2026-12-22:** the sidebar is NetEase page chrome inside
+  the `post_body` container (post_statement div + 阅读下一篇 rail + comment script); all 476
+  bodies held it (673,386 chars). `crawlers/latepost.py` now stops at
+  `<div class="post_statement`, and `scripts/rnd/backfill/repair_latepost_bodies.py` cuts the
+  stored rows (audit `latepost_body_repairs`, reversible) — see
+  `docs/working/latepost-chrome-repair.md`. (b) The `mem` crawler truncates titles at ~25 characters, so two
   distinct ministry notices can share a title and collapse under title dedup. Unmeasured: how many
   other sites carry sidebar chrome; a per-site check of repeated non-article lines would find them.
 - **(2026-11-12) Central news hosted on a city portal is levelled as the city.** `jcgov`
